@@ -59,7 +59,6 @@ typography:
     fontFamily: "Figtree, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 600
-    letterSpacing: "0.02em"
   mono:
     fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
     fontSize: "0.9em"
@@ -163,14 +162,15 @@ components:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.millet}"
     rounded: "{rounded.panel}"
-    padding: "1rem 1.5rem"
+    padding: "1rem"
   door-ink-hover:
     backgroundColor: "{colors.leaf}"
+    textColor: "{colors.paper}"
   door-line:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
     rounded: "{rounded.panel}"
-    padding: "1rem 1.5rem"
+    padding: "1rem"
   door-line-hover:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.millet}"
@@ -197,18 +197,15 @@ components:
     textColor: "{colors.millet}"
   rail:
     backgroundColor: "{colors.millet}"
-    padding: "0.75rem clamp(1rem, 4vw, 3rem)"
+    padding: "0.5rem clamp(1rem, 4vw, 3rem)"
   rail-step:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.field}"
-    height: "2.75rem"
+    backgroundColor: "color-mix(in oklab, {colors.ink} 55%, {colors.millet})"
+    rounded: "999px"
+    height: "6px"
   rail-step-current:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.millet}"
   rail-step-done:
     backgroundColor: "{colors.leaf}"
-    textColor: "{colors.paper}"
   test-panel:
     backgroundColor: "{colors.millet}"
     textColor: "{colors.ink}"
@@ -235,10 +232,10 @@ The system refuses the dark maker landing with a spinning model beside a headlin
 **Key Characteristics:**
 - Four spot inks (millet, ink, leaf, sky) on packet white. Every other tone is a tint mixed from those inks.
 - Scale contrast only: a wordmark up to 17rem against 13px utility labels.
-- Printed rules (1px, 2px, 3px solid; 2px dashed perforation) carry structure instead of shadows.
+- Printed rules (1px, 2px, 3px solid) carry structure instead of shadows.
 - Stamped, outlined, uppercase panel labels that are themselves the section headings.
 - One die-cut window, arched at the top, holding the draggable feeder on flat sky.
-- Crimped heat-seal edges close the packet: under the packet front and on top of the footer.
+- Crimped heat-seal edges close the packet: under the fold strip, under the packet front and on top of the footer.
 - Motion is a small set of printed gestures (the window opens, the page turns, the bird pecks, a ticked step is stamped). Each one means something, and all of them stop under reduced motion.
 
 ## Colors
@@ -278,7 +275,7 @@ A litho palette of four flat inks on warm packet stock, with tints mixed from th
 
 **Display Font:** Bricolage Grotesque (with Figtree, sans-serif), self-hosted variable woff2, weights 200 to 800.
 **Body Font:** Figtree (with system-ui, sans-serif), self-hosted variable woff2, weights 300 to 900, with an italic.
-**Label/Mono Font:** the platform monospace stack (ui-monospace, SF Mono, Menlo, Consolas), for code and folder names.
+**Label/Mono Font:** the platform monospace stack (ui-monospace, SF Mono, Menlo, Consolas), for code.
 
 **Character:** Bricolage is the packet's printed name: chunky, inky and a bit quirky at huge sizes. Figtree is the small print on the back: friendly, plain and very legible. Body text uses tabular figures so prices and numbers line up.
 
@@ -290,12 +287,12 @@ A litho palette of four flat inks on warm packet stock, with tints mixed from th
 - **Title** (Bricolage 700, 1.3rem to 1.75rem, line-height 1.08): step titles, docs section heads, fieldset legends (1.25rem, 800).
 - **Step numeral** (Bricolage 800, 3.25rem, 2.5rem under 560px, line-height 0.9, leaf): the counters of the four steps.
 - **Arrival headline** (Bricolage 800, clamp(2.25rem, 5vw, 4rem), -0.03em, max 14ch): the heading beside the message card.
-- **Door title** (Bricolage 800, 1.375rem, line-height 1.1): the two doors on the packet front. The door text under it is Figtree 500 0.9375rem.
+- **Door title** (Bricolage 800, clamp(1.0625rem, 1.5vw, 1.375rem) so French titles stay on one line, line-height 1.1): the two doors on the packet front. The door text under it is Figtree 500 0.9375rem.
 - **Body** (Figtree 400, 1.0625rem, line-height 1.6): all prose. Docs articles cap at 70ch, step text at 52ch.
 - **Body large** (Figtree 400, 1.1875rem, line-height 1.65): the owner guide reading column. Guide titles are Bricolage 800 clamp(2.5rem, 8vw, 4rem), step headings clamp(1.75rem, 5vw, 2.25rem) with a leaf numeral at 1.6em.
 - **Packed line** (Bricolage 800, clamp(1.125rem, 2.4vw, 1.5rem), line-height 1.2): the "Packed for the season" tagline in the footer.
 - **Label** (Figtree 800, 0.875rem, 0.08em, uppercase): stamped panel labels. The variety line uses 700, 0.8125rem, 0.06em, uppercase.
-- **Caption** (Figtree 600, 0.8125rem, 0.02em): the window caption and the net-weight line.
+- **Caption** (Figtree 600, 0.8125rem): small print labels.
 
 ### Named Rules
 **The One Giant Rule.** One element per page is enormous, and on the landing page it is the wordmark. Everything else steps down hard to labels and body. Scale contrast does the hierarchy, not colour or weight noise.
@@ -327,9 +324,7 @@ The system is flat. There are no drop shadows anywhere. Depth comes from printin
 ### Named Rules
 **The Flat Litho Rule.** Nothing floats. Separate things with ink rules, tint panels and colour bands. No `box-shadow` for elevation, no blur, no visible gradients. A gradient may appear only as a mask that cuts a crimped edge; it never shows as colour.
 
-**The Perforation Rule.** The fold strip ends in a 2px dashed rule (millet mixed 70% into ink), the line you tear to open the packet. Dashed rules belong to that edge only.
-
-**The Crimp Rule.** A heat-sealed crimp closes the packet at two places only: the bottom of the packet front and the top of the footer. It is a CSS mask of conic-gradient teeth, 14px wide, with half a tooth of extra padding so no content is cut. Do not crimp other bands.
+**The Crimp Rule.** A heat-sealed crimp closes the packet at three places only: the bottom of the fold strip, the bottom of the packet front and the top of the footer. It is a CSS mask of conic-gradient teeth, 14px wide, with half a tooth of extra padding so no content is cut. Do not crimp other bands.
 
 ## Shapes
 
@@ -354,7 +349,7 @@ Pill-shaped and inky, like a rubber stamp on card.
 ### Doors
 Two large links on the packet front that sort visitors: "I have a feeder" goes to the guide, "I want to build one" goes to the docs.
 - **Shape:** 14px radius, 2px ink border, 1rem by 1.5rem padding. A Bricolage 800 title over a Figtree 500 line of text.
-- **Ink door:** ink fill, millet title, paper text. Hover turns the fill and border leaf.
+- **Ink door:** ink fill, millet title, paper text. Hover turns the fill and border leaf and the title paper (millet on leaf is below AA).
 - **Outlined door:** transparent with ink text. Hover fills ink, with a millet title and paper text.
 - **Transition:** colour only, 160ms on the ease-out curve. Side by side, stacked under 560px.
 
@@ -380,7 +375,7 @@ Two large links on the packet front that sort visitors: "I have a feeder" goes t
 - **Checkbox:** native, 1.25rem, tinted leaf through `accent-color`.
 
 ### Navigation
-- **Fold strip:** the packet's top fold. Ink band, millet brand (bird mark plus Bricolage 800 1.125rem name), paper links in Figtree 600 0.95rem (Guide, Build, Settings, GitHub), then the language switch at the end. Hover and current page show a 2px millet underline bar. A dashed millet perforation runs along the bottom edge. Under 560px the brand name and the GitHub link hide.
+- **Fold strip:** the packet's top fold. Ink band, millet brand (bird mark plus Bricolage 800 1.125rem name), paper links in Figtree 600 0.95rem (Guide, Build, Settings, GitHub), then the language switch at the end. Hover and current page show a 2px millet underline bar. A crimp of 14px teeth closes the bottom edge. Under 560px the brand name and the GitHub link hide.
 - **Language switch (FR | EN):** a two-cell toggle with a 2px border (millet mixed 70% into ink), 8px radius, cells 2.5rem wide and 32px high, Figtree 700 0.8125rem, 0.04em. Paper text by default, millet text on hover. The pressed cell is millet with ink text (`aria-pressed`).
 - **Guide tabs:** three pages as one segmented strip that always stays on one line. 2px ink border, 12px radius, 2px ink dividers, 48px cells, Figtree 700 0.9375rem. The current page is filled ink with millet text.
 - **Docs index:** numbered list on the millet card. The current page gets a thicker underline (0.16em).
@@ -389,7 +384,7 @@ Two large links on the packet front that sort visitors: "I have a feeder" goes t
 The back of the packet as a rail: the reader always sees which step they are on and what comes next.
 - **Band:** a full-bleed millet band that sticks to the top of the viewport. It follows the step on screen (the last section whose top passed 40% of the viewport height).
 - **Now:** on the left, "3/8" in Bricolage 800 1.5rem and the step name in Figtree 700, cut with an ellipsis.
-- **Bars:** on the right, one 6px round bar per step, 4px apart, inside a 44px-high tap target. Pale ink by default, leaf when done, ink and 1.6× taller for the step on screen.
+- **Bars:** on the right, one 6px round bar per step, 4px apart, inside a 44px-high tap target. Ink mixed 55% into millet by default (3:1 on the band), leaf when done, ink and 1.6× taller for the step on screen.
 - **Stamp:** when a step is ticked, its bar is stamped once (280ms, from scale 1.25 and -6deg to rest).
 - **Steps below:** each step opens on a 2px ink rule with a leaf numeral. A done step fades its title and numeral to Faded Ink and shows a leaf "done" label with a quiet undo button.
 
@@ -435,7 +430,7 @@ The price sits between two 2px ink rules: a Bricolage 800 value followed by a Fi
 - **Do** use leaf for focus rings (3px, 3px offset) on paper and millet, and millet for focus rings on ink and leaf bands.
 - **Do** set links and labels on millet in ink. Leaf links go on paper only.
 - **Do** keep motion to the named gestures (window opens, page turn, peck, stamp, listening ring, card tilt), give each one a meaning, and turn all of them off under reduced motion.
-- **Do** close the packet with a crimp at the bottom of the packet front and the top of the footer only.
+- **Do** close the packet with a crimp under the fold strip, at the bottom of the packet front and at the top of the footer only.
 - **Do** draw step pictograms as flat inline SVG on a 48px grid with a 2.5px round stroke, in leaf.
 - **Do** label a rendered picture as a rendered example, as the arrival note does.
 

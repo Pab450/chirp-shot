@@ -225,7 +225,7 @@
       },
       "mono": {
         "displayName": "Mono",
-        "purpose": "Code, folder names."
+        "purpose": "Code."
       },
       "body-large": {
         "displayName": "Body Large",
@@ -248,9 +248,9 @@
     ],
     "rules": [
       {
-        "name": "perforation",
-        "value": "2px dashed color-mix(in oklab, var(--millet) 70%, var(--ink))",
-        "purpose": "Bottom edge of the fold strip only."
+        "name": "crimp",
+        "value": "mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%",
+        "purpose": "Bottom of the fold strip, bottom of the packet front, top of the footer."
       },
       {
         "name": "hairline",
@@ -302,7 +302,7 @@
       {
         "name": "stamp",
         "value": "280ms from scale(1.25) rotate(-6deg) to none",
-        "purpose": "A rail chip is stamped when its guide step is ticked."
+        "purpose": "A rail bar is stamped when its guide step is ticked."
       },
       {
         "name": "listen",
@@ -432,9 +432,9 @@
       "name": "Fold Strip",
       "kind": "nav",
       "refersTo": "fold",
-      "description": "Top navigation drawn as the packet top fold with a perforated edge, ending in the FR | EN switch. The bird pecks on brand hover.",
+      "description": "Top navigation drawn as the packet top fold with a crimped edge, ending in the FR | EN switch. The bird pecks on brand hover.",
       "html": "<header class=\"ds-fold\"><a class=\"ds-fold-brand\" href=\"#\"><svg class=\"ds-bird\" width=\"28\" height=\"28\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M8 19c0-5 3.6-9 8.5-9 3.1 0 5.4 1.6 6.5 4l3 1-3 1.4c-.6 4.3-4.2 7.6-8.7 7.6H8z\" fill=\"currentColor\"/><circle cx=\"19.5\" cy=\"14.2\" r=\"1.3\" fill=\"#172235\"/><path d=\"M13 23.2v3.3M17 23.2v3.3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span>chirp-shot</span></a><ul class=\"ds-fold-links\"><li><a href=\"#\" aria-current=\"page\">Guide</a></li><li><a href=\"#\">Build</a></li><li><a href=\"#\">Settings</a></li><li><a href=\"#\">GitHub</a></li></ul><div class=\"ds-lang\" role=\"group\" aria-label=\"Language\"><button type=\"button\" aria-pressed=\"true\">FR</button><button type=\"button\" aria-pressed=\"false\">EN</button></div></header>",
-      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-fold { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.75rem clamp(1rem, 4vw, 3rem); background:var(--ink); color:var(--paper); border-bottom:2px dashed color-mix(in oklab, var(--millet) 70%, var(--ink)); font-family:var(--text); } .ds-fold-brand { display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--display); font-weight:800; font-size:1.125rem; text-decoration:none; color:var(--millet); } .ds-fold-links { display:flex; margin-left:auto !important; gap:clamp(0.75rem, 3vw, 2rem); margin:0; padding:0; list-style:none; font-weight:600; font-size:0.95rem; } .ds-fold-links a { color:inherit; text-decoration:none; padding-block:0.25rem; border-bottom:2px solid transparent; } .ds-fold-links a:hover, .ds-fold-links a[aria-current='page'] { border-bottom-color:var(--millet); } .ds-fold a:focus-visible { outline:3px solid var(--millet); outline-offset:3px; border-radius:4px; } .ds-lang { display:inline-grid; grid-auto-flow:column; border:2px solid color-mix(in oklab, var(--millet) 70%, var(--ink)); border-radius:8px; overflow:hidden; } .ds-lang button { min-width:2.5rem; min-height:32px; padding:0 0.5rem; border:0; background:transparent; color:var(--paper); font:700 0.8125rem/1 var(--text); letter-spacing:0.04em; cursor:pointer; } .ds-lang button[aria-pressed='true'] { background:var(--millet); color:var(--ink); } .ds-lang button:hover:not([aria-pressed='true']) { color:var(--millet); } .ds-lang button:focus-visible { outline:3px solid var(--millet); outline-offset:3px; } .ds-fold-brand:hover .ds-bird { animation:ds-peck 520ms var(--ease-out); transform-origin:30% 80%; } @keyframes ds-peck { 0%,100% { transform:rotate(0); } 30% { transform:rotate(18deg); } 45% { transform:rotate(4deg); } 60% { transform:rotate(16deg); } } @media (prefers-reduced-motion: reduce) { .ds-fold-brand:hover .ds-bird { animation:none; } }"
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-fold { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.75rem clamp(1rem, 4vw, 3rem); background:var(--ink); color:var(--paper); padding-bottom:calc(0.75rem + 7px); mask:conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; font-family:var(--text); } .ds-fold-brand { display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--display); font-weight:800; font-size:1.125rem; text-decoration:none; color:var(--millet); } .ds-fold-links { display:flex; margin-left:auto !important; gap:clamp(0.75rem, 3vw, 2rem); margin:0; padding:0; list-style:none; font-weight:600; font-size:0.95rem; } .ds-fold-links a { color:inherit; text-decoration:none; padding-block:0.25rem; border-bottom:2px solid transparent; } .ds-fold-links a:hover, .ds-fold-links a[aria-current='page'] { border-bottom-color:var(--millet); } .ds-fold a:focus-visible { outline:3px solid var(--millet); outline-offset:3px; border-radius:4px; } .ds-lang { display:inline-grid; grid-auto-flow:column; border:2px solid color-mix(in oklab, var(--millet) 70%, var(--ink)); border-radius:8px; overflow:hidden; } .ds-lang button { min-width:2.5rem; min-height:32px; padding:0 0.5rem; border:0; background:transparent; color:var(--paper); font:700 0.8125rem/1 var(--text); letter-spacing:0.04em; cursor:pointer; } .ds-lang button[aria-pressed='true'] { background:var(--millet); color:var(--ink); } .ds-lang button:hover:not([aria-pressed='true']) { color:var(--millet); } .ds-lang button:focus-visible { outline:3px solid var(--millet); outline-offset:3px; } .ds-fold-brand:hover .ds-bird { animation:ds-peck 520ms var(--ease-out); transform-origin:30% 80%; } @keyframes ds-peck { 0%,100% { transform:rotate(0); } 30% { transform:rotate(18deg); } 45% { transform:rotate(4deg); } 60% { transform:rotate(16deg); } } @media (prefers-reduced-motion: reduce) { .ds-fold-brand:hover .ds-bird { animation:none; } }"
     },
     {
       "name": "Stamp",
@@ -466,7 +466,7 @@
       "refersTo": "door-ink",
       "description": "The two doors on the packet front: the ink door to the owner guide, the outlined door to the build docs.",
       "html": "<nav class=\"ds-ground ds-doors\" aria-label=\"Where to start\"><a class=\"ds-door ds-door-ink\" href=\"#\"><span class=\"ds-door-title\">I have a feeder</span><span class=\"ds-door-text\">Set it up in eight steps.</span></a><a class=\"ds-door ds-door-line\" href=\"#\"><span class=\"ds-door-title\">I want to build one</span><span class=\"ds-door-text\">Parts, print, firmware, server.</span></a></nav>",
-      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--millet); padding:1.5rem; font-family:var(--text); } .ds-doors { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.75rem; } .ds-door { display:grid; align-content:start; gap:0.25rem; padding:1rem 1.5rem; border:2px solid var(--ink); border-radius:var(--radius); text-decoration:none; transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out); } .ds-door-title { font-family:var(--display); font-size:1.375rem; font-weight:800; line-height:1.1; } .ds-door-text { font-size:0.9375rem; font-weight:500; } .ds-door-ink { background:var(--ink); color:var(--millet); } .ds-door-ink .ds-door-text { color:var(--paper); } .ds-door-ink:hover { background:var(--leaf); border-color:var(--leaf); } .ds-door-line { color:var(--ink); } .ds-door-line:hover { background:var(--ink); color:var(--millet); } .ds-door-line:hover .ds-door-text { color:var(--paper); } .ds-door:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; }"
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--millet); padding:1.5rem; font-family:var(--text); } .ds-doors { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.75rem; } .ds-door { display:grid; align-content:start; gap:0.25rem; padding:1rem; border:2px solid var(--ink); border-radius:var(--radius); text-decoration:none; transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out); } .ds-door-title { font-family:var(--display); font-size:clamp(1.0625rem, 1.5vw, 1.375rem); font-weight:800; line-height:1.1; } .ds-door-text { font-size:0.9375rem; font-weight:500; } .ds-door-ink { background:var(--ink); color:var(--millet); } .ds-door-ink .ds-door-text { color:var(--paper); } .ds-door-ink:hover { background:var(--leaf); border-color:var(--leaf); color:var(--paper); } .ds-door-line { color:var(--ink); } .ds-door-line:hover { background:var(--ink); color:var(--millet); } .ds-door-line:hover .ds-door-text { color:var(--paper); } .ds-door:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; }"
     },
     {
       "name": "Message Card",
@@ -488,9 +488,9 @@
       "name": "Step Rail",
       "kind": "custom",
       "refersTo": "rail",
-      "description": "Sticky millet band of step chips: ink is current, leaf is done, a ticked chip is stamped.",
-      "html": "<nav class=\"ds-rail\" aria-label=\"Steps\"><ol><li><a class=\"ds-chip ds-chip-done\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12.5l4.5 4.5L19.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-vh\">Step 1, done</span></a></li><li><a class=\"ds-chip ds-chip-done\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12.5l4.5 4.5L19.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-vh\">Step 2, done</span></a></li><li><a class=\"ds-chip ds-chip-current\" href=\"#\" aria-current=\"step\">3</a></li><li><a class=\"ds-chip\" href=\"#\">4</a></li><li><a class=\"ds-chip\" href=\"#\">5</a></li><li><a class=\"ds-chip\" href=\"#\">6</a></li><li><a class=\"ds-chip\" href=\"#\">7</a></li><li><a class=\"ds-chip\" href=\"#\">8</a></li></ol></nav>",
-      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-rail { padding:0.75rem 1rem; background:var(--millet); color:var(--ink); } .ds-rail ol { display:grid; grid-template-columns:repeat(8, minmax(0, 1fr)); gap:clamp(0.25rem, 1.5vw, 0.5rem); margin:0; padding:0; list-style:none; } .ds-chip { display:grid; place-items:center; height:2.75rem; border:2px solid var(--ink); border-radius:10px; font-family:var(--display); font-size:1.125rem; font-weight:800; text-decoration:none; color:var(--ink); } .ds-chip-current { background:var(--ink); color:var(--millet); } .ds-chip-done { background:var(--leaf); border-color:var(--leaf); color:var(--paper); animation:ds-stamp 280ms var(--ease-out); } .ds-chip:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; } .ds-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; } @keyframes ds-stamp { from { transform:scale(1.25) rotate(-6deg); } to { transform:none; } } @media (prefers-reduced-motion: reduce) { .ds-chip-done { animation:none; } }"
+      "description": "Sticky millet band: the current step count and name, then one thin bar per step. Ink is current, leaf is done, a ticked bar is stamped.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Steps\"><p class=\"ds-now\"><strong>3/8</strong> Connect it to Wi-Fi</p><ol class=\"ds-bars\"><li class=\"ds-bar ds-bar-done\"></li><li class=\"ds-bar ds-bar-done\"></li><li class=\"ds-bar ds-bar-current\" aria-current=\"step\"></li><li class=\"ds-bar\"></li><li class=\"ds-bar\"></li><li class=\"ds-bar\"></li><li class=\"ds-bar\"></li><li class=\"ds-bar\"></li></ol></nav>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-rail { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:1rem; padding:0.5rem 1rem; background:var(--millet); color:var(--ink); font-family:var(--text); } .ds-now { margin:0; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .ds-now strong { font-family:var(--display); font-weight:800; font-size:1.5rem; margin-right:0.5rem; } .ds-bars { display:flex; gap:4px; margin:0; padding:0; list-style:none; } .ds-bar { width:2rem; height:6px; border-radius:999px; background:color-mix(in oklab, var(--ink) 55%, var(--millet)); } .ds-bar-done { background:var(--leaf); animation:ds-stamp 280ms var(--ease-out); } .ds-bar-current { background:var(--ink); transform:scaleY(1.6); } @keyframes ds-stamp { from { transform:scale(1.25) rotate(-6deg); } to { transform:none; } } @media (prefers-reduced-motion: reduce) { .ds-bar-done { animation:none; } }"
     },
     {
       "name": "Test Panel",
@@ -531,7 +531,7 @@
     "keyCharacteristics": [
       "Four spot inks (millet, ink, leaf, sky) on packet white. Every other tone is a tint mixed from those inks.",
       "Scale contrast only: a wordmark up to 17rem against 13px utility labels.",
-      "Printed rules (1px, 2px, 3px solid; 2px dashed perforation) carry structure instead of shadows.",
+      "Printed rules (1px, 2px, 3px solid) carry structure instead of shadows.",
       "Stamped, outlined, uppercase panel labels that are themselves the section headings.",
       "One die-cut window, arched at the top, holding the draggable feeder on flat sky.",
       "Crimped heat-seal edges close the packet: under the packet front and on top of the footer.",
@@ -565,7 +565,7 @@
       },
       {
         "name": "The Bricolage Is Printed Rule",
-        "body": "Headings, the wordmark, numerals, prices, legends, door titles, rail chip numbers, the footer tagline and the docs index title use Bricolage. Body, buttons, labels, tabs and table cells use Figtree.",
+        "body": "Headings, the wordmark, numerals, prices, legends, door titles, the rail step count, the footer tagline and the docs index title use Bricolage. Body, buttons, labels, tabs and table cells use Figtree.",
         "section": "typography"
       },
       {
@@ -579,13 +579,8 @@
         "section": "elevation"
       },
       {
-        "name": "The Perforation Rule",
-        "body": "The fold strip ends in a 2px dashed rule (millet mixed 70% into ink), the line you tear to open the packet. Dashed rules belong to that edge only.",
-        "section": "elevation"
-      },
-      {
         "name": "The Crimp Rule",
-        "body": "A heat-sealed crimp closes the packet at two places only: the bottom of the packet front and the top of the footer. It is a CSS mask of conic-gradient teeth, 14px wide, with half a tooth of extra padding so no content is cut. Do not crimp other bands.",
+        "body": "A heat-sealed crimp closes the packet at three places only: the bottom of the fold strip, the bottom of the packet front and the top of the footer. It is a CSS mask of conic-gradient teeth, 14px wide, with half a tooth of extra padding so no content is cut. Do not crimp other bands.",
         "section": "elevation"
       }
     ],

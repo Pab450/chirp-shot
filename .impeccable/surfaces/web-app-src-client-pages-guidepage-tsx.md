@@ -15,11 +15,11 @@ Audience: a non-technical owner, often older, reading on a phone next to the fee
 
 THESIS: the back of the seed packet as a step rail: you always see which step you are on and what comes next. Refuses the docs-sidebar layout and the one-step-per-screen wizard.
 
-OWN-WORLD: the four inks; the rail is a millet band of eight ink-outlined chips (ink = current, leaf = done, stamped when ticked); paper reading column at 19px; millet test panel; segmented ink tabs.
+OWN-WORLD: the four inks; the rail is a millet band of eight thin bars (ink = current, leaf = done, stamped when ticked) next to the current step name; paper reading column at 19px; millet test panel; segmented ink tabs.
 
 STORY: the reader sees "Set up your feeder", what to prepare, then 8 numbered steps; ticks each one (kept on the phone); at step 7 starts the test and sees "last contact" change; ends with "Wait for the birds".
 
-FIRST VIEWPORT: language link top right, three segmented tabs, title, two intro lines, the "Have ready" panel, the rail of 8 chips at the fold.
+FIRST VIEWPORT: language link top right, three segmented tabs, title, two intro lines, the "Have ready" panel, the rail of 8 bars at the fold.
 
 FORM: Step rail with ticks, candidate 6 of 7 on my ordered list; seed:283dcb7c946b2149.
 
