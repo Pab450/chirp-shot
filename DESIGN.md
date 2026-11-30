@@ -249,13 +249,13 @@ A litho palette of four flat inks on warm packet stock, with tints mixed from th
 - **Millet Yellow** (#f2c230): the packet front ground, the docs index card, the text of the primary button and the ink door title, the brand in the fold strip, the step rail band, the guide test panel, the pressed language cell, the folder rules on the leaf strip, and text selection. It is the colour a visitor remembers.
 
 ### Secondary
-- **Leaf Green** (#2f6b3f): the doing colour. Step numerals, the step pictograms, the "How it works" stamp, the message sender line, text links on paper, the primary button and ink door hover, done chips on the step rail, the guide "all done" band, the listening ring, focus rings, the range thumb and fill, checkbox accent, the caret, success notices and the "connected" status dot. It also fills the repository strip as a full-bleed band.
+- **Leaf Green** (#2f6b3f): the doing colour. Step numerals, the step pictograms, the "How it works" stamp, the message sender line, text links on paper, the primary button and ink door hover, done bars on the step rail, the guide "all done" band, the listening ring, focus rings, the range thumb and fill, checkbox accent, the caret, success notices and the "connected" status dot. It also fills the repository strip as a full-bleed band.
 
 ### Tertiary
 - **Window Sky** (#9cc7e0): reserved for the die-cut window behind the 3D feeder. It appears nowhere else.
 
 ### Neutral
-- **Ink Navy** (#172235): all text, the fold strip and footer bands, button and door outlines, form strokes, the window frame, the message card border, the current guide tab and current rail chip, and heavy rules. Links on millet are set in ink.
+- **Ink Navy** (#172235): all text, the fold strip and footer bands, button and door outlines, form strokes, the window frame, the message card border, the current guide tab and current rail bar, and heavy rules. Links on millet are set in ink.
 - **Packet White** (#fbf8ef): the page stock behind the packet back, docs, settings and form fields; text on ink and leaf bands.
 - **Faded Ink** (#424b5a): ink mixed 78% into paper. Secondary prose, hints, the net-weight line, the arrival text and message time, done step titles in the guide, disabled text.
 - **Ink Rule** (#c3c4c3): ink mixed 22% into paper. Hairline table rules, disabled borders, the range track, the disabled range thumb.
@@ -300,7 +300,7 @@ A litho palette of four flat inks on warm packet stock, with tints mixed from th
 ### Named Rules
 **The One Giant Rule.** One element per page is enormous, and on the landing page it is the wordmark. Everything else steps down hard to labels and body. Scale contrast does the hierarchy, not colour or weight noise.
 
-**The Bricolage Is Printed Rule.** Headings, the wordmark, numerals, prices, legends, door titles, rail chip numbers, the footer tagline and the docs index title use Bricolage. Body, buttons, labels, tabs and table cells use Figtree.
+**The Bricolage Is Printed Rule.** Headings, the wordmark, numerals, prices, legends, door titles, the rail step count, the footer tagline and the docs index title use Bricolage. Body, buttons, labels, tabs and table cells use Figtree.
 
 **The Large Print Rule.** The owner guide is read on a phone by people who may not see small type well. Its body is 19px (1.1875rem) at line-height 1.65, one instruction per line, and its main buttons are full width at 56px.
 
@@ -333,7 +333,7 @@ The system is flat. There are no drop shadows anywhere. Depth comes from printin
 
 ## Shapes
 
-Corners are soft but printed. Panels, doors, the test panel, the "all done" band and the window base use a 14px radius. Fields, notices, code blocks, rail chips, the message photo and the QR frame use 10px. The guide tabs use 12px and the language switch 8px. Stamps use 6px. Inline code uses 4px. Buttons, range tracks and status dots are fully round. Borders are solid ink at 2px for controls, fieldsets, stamps and the price band. Table hairlines are 1px Ink Rule.
+Corners are soft but printed. Panels, doors, the test panel, the "all done" band and the window base use a 14px radius. Fields, notices, code blocks, the message photo and the QR frame use 10px. The guide tabs use 12px and the language switch 8px. Stamps use 6px. Inline code uses 4px. Buttons, range tracks and status dots are fully round. Borders are solid ink at 2px for controls, fieldsets, stamps and the price band. Table hairlines are 1px Ink Rule.
 
 The signature silhouette is the die-cut window: an arch on top (40% / 46% elliptical radii on the top corners) over a 14px-radius base. It is flat sky inside, with no decorative shapes drawn in it.
 
@@ -387,9 +387,10 @@ Two large links on the packet front that sort visitors: "I have a feeder" goes t
 
 ### Step Rail (guide signature)
 The back of the packet as a rail: the reader always sees which step they are on and what comes next.
-- **Band:** a full-bleed millet band that sticks to the top of the viewport, 0.75rem by gutter padding, one equal column per step.
-- **Chips:** 2.75rem high, 2px ink border, 10px radius, Bricolage 800 1.125rem numbers. Ink text on millet by default. The current step is filled ink with millet text. A done step is filled leaf with a paper tick.
-- **Stamp:** when a step is ticked, its chip is stamped once (280ms, from scale 1.25 and -6deg to rest).
+- **Band:** a full-bleed millet band that sticks to the top of the viewport. It follows the step on screen (the last section whose top passed 40% of the viewport height).
+- **Now:** on the left, "3/8" in Bricolage 800 1.5rem and the step name in Figtree 700, cut with an ellipsis.
+- **Bars:** on the right, one 6px round bar per step, 4px apart, inside a 44px-high tap target. Pale ink by default, leaf when done, ink and 1.6× taller for the step on screen.
+- **Stamp:** when a step is ticked, its bar is stamped once (280ms, from scale 1.25 and -6deg to rest).
 - **Steps below:** each step opens on a 2px ink rule with a leaf numeral. A done step fades its title and numeral to Faded Ink and shows a leaf "done" label with a quiet undo button.
 
 ### Test Panel
@@ -414,7 +415,7 @@ Motion is a short list of printed gestures. Each has one meaning and one trigger
 - **Window opens:** the die-cut window clip-path reveal on load (900ms).
 - **Page turn:** a React view transition (`update="page-turn"`) wraps the main area. It is a short cross-fade only: the old page fades out in 90ms, the new page fades in over 160ms. Nothing moves, so the content never jumps. The fold strip and the footer stay still.
 - **Peck:** the bird mark in the fold strip pecks once when the brand is hovered or focused (520ms).
-- **Stamp:** a rail chip is stamped when its step is ticked (280ms).
+- **Stamp:** a rail bar is stamped when its step is ticked (280ms).
 - **Listening ring:** a leaf ring breathes around the status dot (1.6s loop) only while test mode runs. The loop exists in no other state.
 - **Message card:** the tilted card straightens on hover (300ms).
 - **Reduced motion:** view transitions are off, the listening ring is hidden, and every other animation and transition runs in 1ms.

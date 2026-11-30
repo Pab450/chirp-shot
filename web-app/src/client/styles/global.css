@@ -1015,45 +1015,86 @@ code {
   border-radius: 4px;
 }
 
-/* The step rail: one chip per step, sticky under the fold strip while reading. */
+/* The step rail: sticky while reading, it names the step on screen and shows one bar per step. */
 .rail {
   position: sticky;
   top: 0;
   z-index: 2;
   margin: 0 calc(var(--gutter) * -1) var(--space-6);
-  padding: var(--space-3) var(--gutter);
+  padding: var(--space-2) var(--gutter);
   background: var(--millet);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
 }
 
-.rail ol {
-  display: grid;
-  gap: clamp(0.25rem, 1.5vw, 0.5rem);
+.rail__now {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+}
+
+.rail__count {
+  flex: 0 0 auto;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rail__title {
+  overflow: hidden;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* One bar per step: leaf when done, ink while you read it, a pale ink line otherwise. */
+.rail__bars {
+  display: flex;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* The guide spaces list items apart; the rail bars must stay on one line. */
+.rail__bars li + li {
+  margin-top: 0;
+}
+
 .rail__step {
-  display: grid;
-  place-items: center;
-  height: 2.75rem;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  font-family: var(--display);
-  font-size: 1.125rem;
-  font-weight: 800;
-  text-decoration: none;
+  display: block;
+  /* The visible bar is thin; the padding keeps a 44px-high tap target. */
+  padding: 19px 0;
+  width: clamp(14px, 3.5vw, 28px);
 }
 
-.rail__step--current {
-  background: var(--ink);
-  color: var(--millet);
+.rail__step::before {
+  content: "";
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 28%, var(--millet));
+  transition:
+    background-color 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
 }
 
-.rail__step--done {
+.rail__step--done::before {
   background: var(--leaf);
-  border-color: var(--leaf);
-  color: var(--paper);
+}
+
+.rail__step--current::before {
+  background: var(--ink);
+  transform: scaleY(1.6);
+}
+
+.rail__step:hover::before {
+  background: var(--ink);
 }
 
 .step {
@@ -1475,7 +1516,7 @@ code {
 }
 
 /* A ticked step is stamped: a short press, like an ink stamp. */
-.rail__step--done {
+.rail__step--done::before {
   animation: stamp 280ms var(--ease-out);
 }
 

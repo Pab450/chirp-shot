@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import Markdown, { type Components } from "react-markdown";
 import { Link, Navigate, NavLink, useLocation, useParams } from "react-router";
 import rehypeSlug from "rehype-slug";
@@ -16,6 +16,7 @@ import {
   type GuidePageKey,
 } from "../guide/guidePages.js";
 import { GUIDE_TEXT } from "../guide/guideText.js";
+import { useStepInView } from "../guide/useStepInView.js";
 import { useStepProgress } from "../guide/useStepProgress.js";
 import { useLanguage } from "../i18n/language.js";
 import { NotFoundPage } from "./NotFoundPage.js";
@@ -106,6 +107,9 @@ function SetupSteps({ language, steps, components }: { language: GuideLanguage; 
   const text = GUIDE_TEXT[language];
   const { done, toggle } = useStepProgress();
   const current = steps.findIndex((_step, index) => !done.has(index));
+  const ids = useMemo(() => steps.map((step) => step.id), [steps]);
+  const reading = useStepInView(ids, Math.max(current, 0));
+  const readingStep = steps[reading];
 
   const markDone = (index: number) => {
     if (!done.has(index)) toggle(index);
@@ -115,17 +119,23 @@ function SetupSteps({ language, steps, components }: { language: GuideLanguage; 
 
   return (
     <>
+      {/* The rail follows the step on screen: its name on the left, one bar per step on the right. */}
       <nav className="rail" aria-label={text.stepsLabel}>
-        <ol style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+        <p className="rail__now" aria-live="polite">
+          <span className="rail__count">
+            {reading + 1}/{steps.length}
+          </span>
+          <span className="rail__title">{readingStep?.title}</span>
+        </p>
+        <ol className="rail__bars">
           {steps.map((step, index) => (
             <li key={step.id}>
               <a
                 href={`#${step.id}`}
-                className={done.has(index) ? "rail__step rail__step--done" : index === current ? "rail__step rail__step--current" : "rail__step"}
-                aria-current={index === current ? "step" : undefined}
+                className={["rail__step", done.has(index) ? "rail__step--done" : "", index === reading ? "rail__step--current" : ""].filter(Boolean).join(" ")}
+                aria-current={index === reading ? "step" : undefined}
                 title={step.title}
               >
-                <span aria-hidden="true">{done.has(index) ? <CheckIcon /> : index + 1}</span>
                 <span className="visually-hidden">
                   {text.stepOf(index + 1, steps.length)}: {step.title}
                   {done.has(index) ? ` (${text.done})` : ""}
