@@ -1,8 +1,11 @@
-import { Component, lazy, Suspense, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { useLanguage } from "../i18n/language.js";
 import { SITE_TEXT } from "../i18n/siteText.js";
 
 const FeederViewer = lazy(() => import("./FeederViewer.js"));
+
+// The window opens once per visit: coming back to the home page must not replay the reveal.
+let windowHasOpened = false;
 
 class ViewerBoundary extends Component<{ children: ReactNode; failedText: string }, { failed: boolean }> {
   override state = { failed: false };
@@ -25,9 +28,13 @@ function supportsWebGL(): boolean {
 /** The die-cut window of the packet: it shows the live feeder model. */
 export function FeederWindow() {
   const text = SITE_TEXT[useLanguage().language].window;
+  const [reveal] = useState(() => !windowHasOpened);
+  useEffect(() => {
+    windowHasOpened = true;
+  }, []);
   return (
     <figure className="window">
-      <div className="window__stage" role="img" aria-label={text.label}>
+      <div className={reveal ? "window__stage window__stage--reveal" : "window__stage"} role="img" aria-label={text.label}>
         {supportsWebGL() ? (
           <ViewerBoundary failedText={text.failed}>
             <Suspense fallback={<p className="window__note">{text.loading}</p>}>

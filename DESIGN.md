@@ -412,7 +412,7 @@ The arched window on the packet front holds the live GLB feeder on flat sky. A 6
 ### Motion
 Motion is a short list of printed gestures. Each has one meaning and one trigger. All of them use the ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)) unless noted.
 - **Window opens:** the die-cut window clip-path reveal on load (900ms).
-- **Page turn:** a React view transition (`update="page-turn"`) wraps the main area. The old page fades and lifts 12px (160ms, ease-in). The new page is revealed from the top by a clip-path and settles 18px (420ms). The fold strip and footer do not move.
+- **Page turn:** a React view transition (`update="page-turn"`) wraps the main area. It is a short cross-fade only: the old page fades out in 90ms, the new page fades in over 160ms. Nothing moves, so the content never jumps. The fold strip and the footer stay still.
 - **Peck:** the bird mark in the fold strip pecks once when the brand is hovered or focused (520ms).
 - **Stamp:** a rail chip is stamped when its step is ticked (280ms).
 - **Listening ring:** a leaf ring breathes around the status dot (1.6s loop) only while test mode runs. The loop exists in no other state.

@@ -291,8 +291,8 @@
       },
       {
         "name": "page-turn",
-        "value": "old: 160ms ease-in fade and -12px lift; new: 420ms clip-path inset(0 0 100% 0) to inset(0) with an 18px settle",
-        "purpose": "React <ViewTransition update=\"page-turn\"> around <main>. The packet turns over along its seal; fold strip and footer stay still."
+        "value": "90ms fade out, 160ms fade in, no movement",
+        "purpose": "React <ViewTransition update=\"page-turn\"> around <main>. A short cross-fade, nothing moves; fold strip and footer stay still."
       },
       {
         "name": "peck",
