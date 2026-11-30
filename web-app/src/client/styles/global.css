@@ -53,6 +53,9 @@
   --ink-rule: color-mix(in oklab, var(--ink) 22%, var(--paper));
   --millet-pale: color-mix(in oklab, var(--millet) 22%, var(--paper));
   --leaf-pale: color-mix(in oklab, var(--leaf) 12%, var(--paper));
+  --signal-red: #b3261e;
+  --signal-red-pale: #fbe3df;
+  --signal-red-deep: #8c1d16;
 
   --display: "Bricolage Grotesque", "Figtree", sans-serif;
   --text: "Figtree", system-ui, sans-serif;
@@ -140,6 +143,8 @@ code {
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: -1px;
+  border: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -200,6 +205,11 @@ code {
   border: 2px solid color-mix(in oklab, var(--millet) 70%, var(--ink));
   border-radius: 8px;
   overflow: hidden;
+  flex: none;
+}
+
+.language-switch button:focus-visible {
+  outline-offset: -3px;
 }
 
 .language-switch button {
@@ -407,6 +417,8 @@ code {
 .door--ink:hover {
   background: var(--leaf);
   border-color: var(--leaf);
+  /* Millet on leaf is 3.8:1, below AA for this size: paper reads at 6:1. */
+  color: var(--paper);
 }
 
 .door--line {
@@ -721,7 +733,8 @@ code {
 }
 
 .folders a {
-  color: var(--millet);
+  /* Paper, not millet: millet on the leaf strip is 3.8:1, below AA. */
+  color: var(--paper);
   font-size: 1.125rem;
   font-weight: 700;
 }
@@ -869,7 +882,8 @@ code {
   margin-top: var(--space-1);
 }
 
-.docs__article blockquote {
+.docs__article blockquote,
+.guide blockquote {
   margin: var(--space-5) 0;
   padding: var(--space-3) var(--space-5);
   background: var(--millet-pale);
@@ -886,7 +900,8 @@ code {
   line-height: 1.5;
 }
 
-.docs__article :not(pre) > code {
+.docs__article :not(pre) > code,
+.guide :not(pre) > code {
   padding: 0.1em 0.35em;
   background: var(--leaf-pale);
   border-radius: 4px;
@@ -943,13 +958,17 @@ code {
   margin-bottom: var(--space-6);
 }
 
-/* Three pages as one segmented strip: always one line, even on a small phone. */
+/* Three pages as one segmented strip: always one row; a long label wraps inside its cell on a small phone. */
 .guide__tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 2px solid var(--ink);
   border-radius: 12px;
   overflow: hidden;
+}
+
+.guide__tabs a:focus-visible {
+  outline-offset: -3px;
 }
 
 .guide__tabs a {
@@ -1000,19 +1019,6 @@ code {
 
 .guide li + li {
   margin-top: var(--space-2);
-}
-
-.guide blockquote {
-  margin: var(--space-5) 0;
-  padding: var(--space-3) var(--space-5);
-  background: var(--millet-pale);
-  border-radius: 10px;
-}
-
-.guide :not(pre) > code {
-  padding: 0.1em 0.35em;
-  background: var(--leaf-pale);
-  border-radius: 4px;
 }
 
 /* The step rail: sticky while reading, it names the step on screen and shows one bar per step. */
@@ -1078,7 +1084,8 @@ code {
   display: block;
   height: 6px;
   border-radius: 999px;
-  background: color-mix(in oklab, var(--ink) 28%, var(--millet));
+  /* 55% ink: a pending bar must reach 3:1 on millet to be seen. */
+  background: color-mix(in oklab, var(--ink) 55%, var(--millet));
   transition:
     background-color 200ms var(--ease-out),
     transform 200ms var(--ease-out);
@@ -1284,7 +1291,7 @@ code {
 }
 
 .panel-form input[aria-invalid="true"] {
-  border-color: #b3261e;
+  border-color: var(--signal-red);
 }
 
 .panel-form input[type="range"] {
@@ -1364,7 +1371,7 @@ code {
   margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #b3261e;
+  color: var(--signal-red);
 }
 
 .notice {
@@ -1380,8 +1387,8 @@ code {
 }
 
 .notice--error {
-  background: #fbe3df;
-  color: #8c1d16;
+  background: var(--signal-red-pale);
+  color: var(--signal-red-deep);
 }
 
 .status-line {
@@ -1404,13 +1411,14 @@ code {
 }
 
 .status-dot--disconnected {
-  background: #b3261e;
+  background: var(--signal-red);
 }
 
 .qr {
   justify-self: start;
   margin-block: var(--space-3);
   padding: var(--space-2);
+  /* Pure white: phone cameras read a QR code best on full contrast. */
   background: #fff;
   border: 2px solid var(--ink);
   border-radius: 10px;
@@ -1460,8 +1468,8 @@ code {
   }
 
   .fold__links {
-    gap: var(--space-3);
-    font-size: 0.875rem;
+    gap: var(--space-2);
+    font-size: 0.8125rem;
   }
 
   .fold__github {
