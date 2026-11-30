@@ -1,0 +1,38 @@
+# Secrets and local config: only the *.example files are committed
+.env
+.env.*
+!.env.example
+firmware/include/config.h
+
+# Runtime data (WhatsApp session, settings, downloaded models)
+web-app/data/
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.pio/
+
+# Blender autosaves
+*.blend1
+*.blend@
+
+# Impeccable working files (decision pages, screenshots, mocks)
+.impeccable/decision/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/config.local.json
+
+# Local tooling
+.claude/
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+
+# Intermediate exports for the Blender scene (rebuilt by export-parts.sh)
+3d-model/blender/parts/
+.playwright-mcp/
