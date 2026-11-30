@@ -25,6 +25,7 @@ Facultatif : pour peindre la mangeoire, appliquez dans cet ordre :
 1. Placez l'ESP32-CAM sur la carte de programmation ESP32-CAM-MB.
 2. Suivez les instructions du [firmware](../../firmware/README.md) (en anglais).
 3. Retirez la carte de programmation. Elle ne va pas dans la mangeoire.
+4. Soudez les fils directement sur les broches de l'ESP32-CAM. N'utilisez pas de connecteurs Dupont : le boîtier laisse 12 mm derrière les broches, trop peu pour un connecteur et le pli du fil.
 
 ## 4. Régler la mise au point de la caméra
 
@@ -75,7 +76,7 @@ Testez la mangeoire complète dehors pendant plusieurs jours avant l'installatio
 - [ ] La batterie reste chargée pendant le test en extérieur.
 - [ ] Aucune buée n'apparaît derrière la fenêtre de la caméra.
 - [ ] Les photos sont nettes et bien exposées.
-- [ ] Le couvercle, la fenêtre de la caméra et le trou des fils sont scellés au silicone.
+- [ ] Le couvercle, la fenêtre de la caméra, le dôme du détecteur, la collerette du bouchon USB et le trou des fils sont scellés au silicone.
 - [ ] Les sachets de gel de silice sont dans le boîtier.
 - [ ] Le bot publie les photos dans le vrai groupe WhatsApp.
 - [ ] Le signal Wi-Fi est bon contre la fenêtre, à l'emplacement prévu.

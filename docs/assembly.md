@@ -25,6 +25,7 @@ Optional: to paint the feeder, apply these in order:
 1. Put the ESP32-CAM on the ESP32-CAM-MB programming board.
 2. Follow the [firmware](../firmware/README.md) instructions.
 3. Remove the programming board. It does not go into the feeder.
+4. Solder the wires straight onto the ESP32-CAM pins. Do not use Dupont plugs: the box leaves 12 mm behind the pins, too little for a plug and its wire bend.
 
 ## 4. Tune the camera focus
 
@@ -75,7 +76,7 @@ Test the complete feeder outdoors for several days before the final installation
 - [ ] The battery stays charged during the outdoor test.
 - [ ] No fog appears behind the camera window.
 - [ ] The photos are sharp and well exposed.
-- [ ] The lid, the camera window and the wire hole are sealed with silicone.
+- [ ] The lid, the camera window, the motion sensor dome, the USB plug flange and the wire hole are sealed with silicone.
 - [ ] The silica gel sachets are in the box.
 - [ ] The bot posts photos in the real WhatsApp group.
 - [ ] The Wi-Fi signal is good against the window, at the planned location.
