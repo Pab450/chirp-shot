@@ -5,6 +5,8 @@ import type { Logger } from "pino";
 import type { Messenger, WhatsAppGroup, WhatsAppStatus } from "./messenger.js";
 
 const RECONNECT_DELAY_MS = 5_000;
+// Baileys sets no limit on media uploads: one stalled upload would block the sighting queue for good.
+const MEDIA_UPLOAD_TIMEOUT_MS = 60_000;
 
 /**
  * WhatsApp linked device through Baileys (unofficial WhatsApp Web API).
@@ -82,7 +84,7 @@ export class BaileysMessenger implements Messenger {
   }
 
   async sendImage(groupId: string, jpeg: Buffer, caption: string): Promise<void> {
-    await this.connectedSocket().sendMessage(groupId, { image: jpeg, caption });
+    await this.connectedSocket().sendMessage(groupId, { image: jpeg, caption }, { mediaUploadTimeoutMs: MEDIA_UPLOAD_TIMEOUT_MS });
   }
 
   async sendText(groupId: string, text: string): Promise<void> {
