@@ -1,4 +1,4 @@
-// Box lid: gasket groove underneath, screw bosses and the two roof rails on top.
+// Box lid: gasket groove underneath, screw bosses on top. The house and its roof cover it.
 // Printed with the flat underside on the bed. No support needed.
 include <params.scad>
 use <helpers.scad>
@@ -10,12 +10,14 @@ module box_lid() {
         union() {
             linear_extrude(height = lid_thickness) rounded_rect(lid_size, lid_corner_radius);
             lid_bosses();
-            roof_rails();
         }
         gasket_groove();
         lid_pilot_holes();
-        rail_pilot_holes();
     }
+}
+
+module box_lid_in_place() {
+    translate([0, 0, lid_z]) box_lid();
 }
 
 module lid_bosses() {
@@ -37,25 +39,4 @@ module gasket_groove() {
         square([gasket_centreline[0] - gasket_groove_width, gasket_centreline[1] - gasket_groove_width],
                center = true);
     }
-}
-
-// Wedge rails. Their top face is the roof plane: low at the back, high at the front.
-module roof_rails() {
-    back = box_outer[1] / 2;
-    for (side = [-1, 1])
-        translate([side * roof_rail_x, 0, 0]) extrude_along_x(roof_rail_width)
-            polygon([
-                [-back, 0],
-                [ back, 0],
-                [ back, lid_thickness + rail_height(back)],
-                [-back, lid_thickness + rail_height(-back)]
-            ]);
-}
-
-// Pilot holes for the roof screws, square to the roof plane.
-module rail_pilot_holes() {
-    for (side = [-1, 1], y = roof_screw_y)
-        translate([side * roof_rail_x, y, lid_thickness + rail_height(y)])
-            rotate([-roof_tilt, 0, 0]) translate([0, 0, -rail_pilot_depth])
-                cylinder(d = m3_pilot_d, h = rail_pilot_depth + 1);
 }

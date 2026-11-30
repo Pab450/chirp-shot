@@ -3,7 +3,7 @@
 #
 # 1. tests/fit_checks.scad passes with the default parameters.
 # 2. The same checks fail when a parameter is broken on purpose (proves the asserts can fail).
-# 3. Every part exports to a non-empty STL that fits the print bed.
+# 3. Every part exports to a non-empty STL that lies on the bed (z = 0) and fits the print bed.
 # 4. The assembly evaluates without errors or warnings.
 #
 # OpenSCAD exits 0 even when an assert fails, so this script reads its output instead.
@@ -55,9 +55,13 @@ negative_cases=(
     "camera_to_perch=120|camera to perch is 120 mm"
     "box_wall=2|box wall 2 mm is under 3 mm"
     "battery_holder_size=[95,21,19]|battery holder does not fit inside the box"
-    "roof_size=[120,120]|roof is smaller than 130 x 130 mm"
-    "roof_size=[230,230]|roof (230 x 230 mm) does not fit the print bed"
+    "house_wall=2|house wall 2 mm is under 3 mm"
+    "roof_tilt=40|roof tilt 40 is outside 25 to 35 degrees"
+    "roof_back_overhang=10|roof overhang 10 mm is under 20 mm (back)"
+    "roof_side_overhang=50|roof back (226 x"
     "panel_pocket_depth=3|solar panel must stand proud of its pocket"
+    "fixing_point_x=20|fixing points are too close"
+    "chimney_y=-2|chimney touches the ridge board"
 )
 for negative_case in "${negative_cases[@]}"; do
     override="${negative_case%%|*}"
@@ -89,7 +93,7 @@ while read -r part; do
         fail "$part.stl is missing or empty"
         continue
     fi
-    # Prints: facet_count size_x size_y size_z
+    # Prints: facet_count size_x size_y size_z lowest_z
     stats="$(awk '
         $1 == "facet" { facets++ }
         $1 == "vertex" {
@@ -100,11 +104,17 @@ while read -r part; do
             }
             seen = 1
         }
-        END { printf "%d %.1f %.1f %.1f\n", facets, high[1] - low[1], high[2] - low[2], high[3] - low[3] }
+        END { printf "%d %.1f %.1f %.1f %.3f\n", facets, high[1] - low[1], high[2] - low[2], high[3] - low[3], low[3] }
     ' "$stl_file")"
-    read -r facets size_x size_y size_z <<< "$stats"
+    read -r facets size_x size_y size_z low_z <<< "$stats"
     if [ "$facets" -eq 0 ]; then
         fail "$part.stl has no facets"
+        continue
+    fi
+    # Print orientation: the part must stand on the bed, not float above it or sink into it.
+    on_bed="$(awk -v z="$low_z" 'BEGIN { print (z > -0.01 && z < 0.01) ? "yes" : "no" }')"
+    if [ "$on_bed" = "no" ]; then
+        fail "$part.stl does not lie on the bed: its lowest point is at z = $low_z mm"
         continue
     fi
     fits="$(awk -v x="$size_x" -v y="$size_y" -v z="$size_z" -v bx="$bed_x" -v by="$bed_y" -v bz="$bed_z" \

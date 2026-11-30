@@ -1,5 +1,7 @@
 // Electronics box: holds the battery, the ESP32-CAM, the charger, the booster and the PIR.
-// Printed upright, open side up. No support needed.
+// It hides inside the house. Its camera boss goes through the front wall of the house and
+// becomes the front window.
+// Printed upright, open side up. No support needed: the boss has a 45 degree underside.
 include <params.scad>
 use <helpers.scad>
 
@@ -10,7 +12,8 @@ module electronics_box() {
         union() {
             box_shell();
             box_posts();
-            camera_boss();
+            camera_boss_solid(0, 0);
+            esp32cam_riser_block();
         }
         box_cavity();
         post_holes();
@@ -21,13 +24,17 @@ module electronics_box() {
     }
 }
 
+module electronics_box_in_place() {
+    translate([0, 0, box_z]) electronics_box();
+}
+
 module box_shell() {
     linear_extrude(height = box_outer[2])
         rounded_rect([box_outer[0], box_outer[1]], box_corner_radius);
 }
 
 // Square posts on the left and right walls. One long M3 screw per post, driven from under
-// the seed tray, clamps tray, box and lid together.
+// the base, clamps base, box and lid together.
 module box_posts() {
     for (centre = box_post_centres)
         translate([centre[0] - box_post_size / 2, centre[1] - box_post_size / 2, 0])
@@ -39,24 +46,37 @@ module post_holes() {
         translate([centre[0], centre[1], -1]) cylinder(d = m3_clearance_d, h = box_outer[2] + 2);
 }
 
+// The cavity leaves the riser under the ESP32-CAM in place.
 module box_cavity() {
-    translate(box_inner_min) cube([box_inner[0], box_inner[1], box_inner[2] + 1]);
+    difference() {
+        translate(box_inner_min) cube([box_inner[0], box_inner[1], box_inner[2] + 1]);
+        esp32cam_riser_block();
+    }
 }
 
-// Boss around the camera window, with a 45 degree rain visor on top.
-// It starts at z = 0, so nothing overhangs when printing.
-module camera_boss() {
+module esp32cam_riser_block() {
+    translate([esp32cam_riser[0], esp32cam_riser[1], esp32cam_riser[2]])
+        cube([esp32cam_riser[3], esp32cam_riser[4], esp32cam_riser[5]]);
+}
+
+// Boss around the camera window, in box-local coordinates. Seen from the front it is a
+// rounded square; its underside is a 45 degree slope so it prints without support.
+// grow: extra size on every side (the house uses it for its clearance hole).
+// extra_front: makes it longer towards the front (the house uses it to cut through its trim).
+module camera_boss_solid(grow, extra_front) {
     front = -box_outer[1] / 2;
-    inside_wall = 0.01;   // fuse with the front wall
-    translate([camera_x, 0, 0]) extrude_along_x(window_boss_width)
-        polygon([
-            [front + inside_wall, 0],
-            [front - window_boss_depth, 0],
-            [front - window_boss_depth, window_boss_top],
-            [front - window_boss_depth - window_visor_depth, window_boss_top + window_visor_depth],
-            [front - window_boss_depth - window_visor_depth, box_outer[2]],
-            [front + inside_wall, box_outer[2]]
-        ]);
+    width = window_boss_width + 2 * grow;
+    height = window_boss_top - window_boss_bottom + 2 * grow;
+    centre_z = (window_boss_top + window_boss_bottom) / 2;
+    module plate(y, drop) {
+        translate([camera_x, y, centre_z - drop / 2]) rotate([90, 0, 0])
+            linear_extrude(height = 0.01, center = true)
+                rounded_rect([width, height + drop], window_boss_radius + grow);
+    }
+    hull() {
+        plate(front + 0.01, window_boss_depth);                 // fuses with the front wall
+        plate(front - window_boss_depth - extra_front, 0);      // face of the boss
+    }
 }
 
 // Recess for the plexiglass pane (glued in from outside with silicone) and the square
@@ -73,7 +93,7 @@ module camera_window() {
 
 module pir_hole() {
     translate([pir_x, -box_outer[1] / 2 + box_wall + 1, pir_z_local])
-        rotate([90, 0, 0]) cylinder(d = pir_dome_d + pir_hole_clearance, h = box_wall + 2);
+        rotate([90, 0, 0]) cylinder(d = pir_hole_d, h = box_wall + 2);
 }
 
 module usb_hole() {
@@ -84,4 +104,17 @@ module usb_hole() {
 
 module cable_hole() {
     translate([cable_hole_x, cable_hole_y, -1]) cylinder(d = cable_hole_d, h = box_floor + 2);
+}
+
+// Plexiglass pane in its recess (not printed: cut it from 2 mm plexiglass).
+module window_pane_in_place() {
+    boss_face = -box_outer[1] / 2 - window_boss_depth;
+    translate([camera_x - window_pane_size[0] / 2, boss_face, box_z + camera_z_local - window_pane_size[1] / 2])
+        cube([window_pane_size[0], window_pane_size[2], window_pane_size[1]]);
+}
+
+// The electronics as plain blocks, to check the layout in the assembly.
+module components_in_place() {
+    translate([0, 0, box_z]) for (component = components)
+        translate(component[1]) cube(component[2]);
 }

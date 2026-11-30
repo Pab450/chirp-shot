@@ -1,6 +1,9 @@
 electronics_box
 box_lid
-roof
+base
+house
+roof_front
+roof_back
 seed_tray
 perch
 usb_plug

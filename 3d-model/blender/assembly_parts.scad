@@ -1,25 +1,32 @@
 // One assembled part at a time, in its final position, for the Blender scene.
-// Exported by export-parts.sh with -D 'part="roof"' etc. Do not print these files.
+// Exported by export-parts.sh with -D 'part="roof_back"' etc. Do not print these files.
+// Each part comes from its <part>_in_place() module in src/, the same one assembly.scad uses.
 include <../src/params.scad>
-use <../src/electronics_box.scad>
-use <../src/box_lid.scad>
-use <../src/roof.scad>
+use <../src/base.scad>
 use <../src/seed_tray.scad>
 use <../src/perch.scad>
+use <../src/electronics_box.scad>
+use <../src/box_lid.scad>
 use <../src/usb_plug.scad>
+use <../src/house.scad>
+use <../src/roof_front.scad>
+use <../src/roof_back.scad>
 
 part = "seed_tray";
 
-if (part == "seed_tray") seed_tray();
-if (part == "perch") translate([0, perch_y, tray_rim_top_z]) perch();
-if (part == "electronics_box") translate([0, 0, box_z]) electronics_box();
-if (part == "usb_plug") translate([0, 0, box_z])
-    translate([box_outer[0] / 2 + usb_plug_flange_thickness, usb_hole_y, usb_hole_z]) rotate([0, -90, 0]) usb_plug();
-if (part == "window_pane") translate([0, 0, box_z])
-    translate([camera_x - window_pane_size[0] / 2, -box_outer[1] / 2 - window_boss_depth, camera_z_local - window_pane_size[1] / 2])
-        cube([window_pane_size[0], window_pane_size[2], window_pane_size[1]]);
-if (part == "box_lid") translate([0, 0, lid_z]) box_lid();
-if (part == "roof") translate(roof_origin) rotate([-roof_tilt, 0, 0]) roof();
-if (part == "solar_panel") translate(roof_origin) rotate([-roof_tilt, 0, 0])
-    translate([0, 0, roof_thickness - panel_pocket_depth]) linear_extrude(height = solar_panel_size[2])
-        square([solar_panel_size[0], solar_panel_size[1]], center = true);
+known_parts = ["base", "seed_tray", "perch", "electronics_box", "box_lid", "usb_plug", "window_pane",
+               "house", "roof_front", "roof_back", "solar_panel"];
+assert(len([for (name = known_parts) if (name == part) 1]) == 1,
+       str("unknown part \"", part, "\", expected one of ", known_parts));
+
+if (part == "base") base_in_place();
+if (part == "seed_tray") seed_tray_in_place();
+if (part == "perch") perch_in_place();
+if (part == "electronics_box") electronics_box_in_place();
+if (part == "box_lid") box_lid_in_place();
+if (part == "usb_plug") usb_plug_in_place();
+if (part == "window_pane") window_pane_in_place();
+if (part == "house") house_in_place();
+if (part == "roof_front") roof_front_in_place();
+if (part == "roof_back") roof_back_in_place();
+if (part == "solar_panel") solar_panel_in_place();
