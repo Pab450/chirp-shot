@@ -1,6 +1,6 @@
 # 3D model
 
-Parametric OpenSCAD model of the feeder: a Falu-red cottage on a stone plinth, a sealed electronics box inside it, a seed trough and a perch in front. The camera looks out of the round front window at the perch, 190 mm away.
+Parametric OpenSCAD model of the feeder: a Falu-red cottage on a stone plinth, a sealed electronics box inside it, a seed trough and a perch in front. The camera looks out of the round front window at the perch, 200 mm away.
 
 ![The feeder, with a blue tit on the perch](preview.png)
 
@@ -15,24 +15,24 @@ PETG, 0.4 mm nozzle, 0.2 mm layers, 4 walls, 40 % gyroid infill, **no support**.
 | Part | STL | Qty | Orientation | Time | PETG |
 | --- | --- | --- | --- | --- | --- |
 | Test piece for the clips and clearances: **print it first** | `test_coupon.stl` | 1 | As laid out | 41 min | 10 g |
-| Sealed box for the electronics | `electronics_box.stl` | 1 | Upright, floor on the bed | 4 h 59 | 99 g |
+| Sealed box for the electronics | `electronics_box.stl` | 1 | Upright, floor on the bed | 5 h 00 | 99 g |
 | Lid with gasket groove, holding fingers, silica rails | `box_lid.stl` | 1 | Upside down, top on the bed | 1 h 48 | 33 g |
 | Tilting ESP32-CAM support | `camera_cradle.stl` | 1 | Back of the board on the bed | 12 min | 3 g |
 | Holds the AM312 and presses its O-ring | `pir_cup.stl` | 1 | Front face on the bed | 5 min | 1 g |
 | Bayonet ring of the camera window | `window_ring.stl` | 1 | Flange on the bed | 19 min | 5 g |
 | Bayonet plug of the USB-C access | `usb_plug.stl` | 1 | Knob on the bed | 24 min | 6 g |
-| Stone plinth, box seat, fixing ears | `base.stl` | 1 | Bottom on the bed | 5 h 49 | 103 g |
-| Falu-red shell over the box | `house.stl` | 1 | Upright, as assembled | 9 h 26 | 142 g |
+| Stone plinth, box seat, fixing ears | `base.stl` | 1 | Bottom on the bed | 6 h 20 | 113 g |
+| Falu-red shell over the box | `house.stl` | 1 | Upright, as assembled | 9 h 53 | 150 g |
 | Short front slope | `roof_front.stl` | 1 | Flat, underside on the bed | 1 h 52 | 38 g |
 | South slope with the solar panel pocket | `roof_back.stl` | 1 | Flat, underside on the bed | 4 h 17 | 84 g |
 | Bar that holds the lower edge of the panel | `panel_lock.stl` | 1 | Flat | 6 min | 2 g |
-| Seed trough and its two beams | `seed_tray.stl` | 1 | Flat, floor on the bed | 3 h 01 | 59 g |
-| Perch and its two clip arms | `perch.stl` | 1 | Flat, bar underside on the bed | 45 min | 15 g |
-| **Feeder total** (without the test piece) | | | | **33 h 03** | **589 g** |
+| Seed trough and its two beams | `seed_tray.stl` | 1 | Flat, floor on the bed | 2 h 43 | 54 g |
+| Perch and its two clip arms | `perch.stl` | 1 | Flat, bar underside on the bed | 46 min | 15 g |
+| **Feeder total** (without the test piece) | | | | **33 h 46** | **602 g** |
 
-Every part fits in 200 × 200 × 200 mm. The largest is the back roof slope, 172 × 135 mm. Every wall is 2.4 mm or more. Every overhang is 45 degrees or less, or shorter than 3 mm (lips, lugs, the proud part of the window boss). Horizontal holes are teardrops; wide openings have flat tops that print as short bridges.
+Every part fits in 200 × 200 × 200 mm. The largest is the back roof slope, 172 × 142 mm. Every wall is 2.4 mm or more. Every overhang is 45 degrees or less, or shorter than 3 mm (lips, lugs, the proud part of the window boss). Horizontal holes are teardrops; wide openings have flat tops that print as short bridges.
 
-The assembled feeder weighs about 750 g with its electronics, and measures 172 × 315 × 146 mm (W × D × H).
+The assembled feeder weighs about 760 g with its electronics, and measures 172 × 325 × 151 mm (W × D × H).
 
 ## Bought parts held by the model
 
@@ -69,20 +69,20 @@ The OV2640 sensor has a 3.59 × 2.684 mm image area, 4:3. The stock lens is sold
 | Horizontal field | 2 × atan(tan 33° × 4/5) | 54.9° |
 | Vertical field | 2 × atan(tan 33° × 3/5) | 42.6° |
 | Focal length | 1.795 mm / tan 27.45° | 3.46 mm |
-| Frame at the perch, 190 mm | 2 × 190 × tan 27.45°, 2 × 190 × tan 21.3° | 197 × 148 mm |
+| Frame at the perch, 200 mm | 2 × 200 × tan 27.45°, 2 × 200 × tan 21.3° | 208 × 156 mm |
 
-- The perch sits 190 mm from the lens: inside the 150 to 200 mm focus range. The depth of field is about ±3 to 7 cm, so the seed trough sits right behind the perch: a bird that eats is sharp too.
-- The camera axis points at the middle of a perched bird, 15 mm above the perch. The perch is 118 mm long: a bird facing the camera at the very end of it stays in the middle 90 % of the frame.
+- The perch sits 200 mm from the lens: inside the 150 to 200 mm focus range. The depth of field is about ±3 to 7 cm, so the seed trough sits right behind the perch: a bird that eats is sharp too.
+- The camera axis points 28 mm above the perch: the head of a perched bird is its closest part, so it needs the most room. The perch is 123 mm long: a bird facing the camera at the very end of it stays in the middle 90 % of the frame.
 - Every 4:3 frame size of the OV2640 scales the full sensor: the firmware uses UXGA (1600 × 1200), the field does not change.
 
 The Blender script projects every vertex of a 15 cm bird into this camera, and every vertex of the roof:
 
 | Pose of the 15 cm bird | Nearest edge of the picture |
 | --- | --- |
-| Facing the camera, middle of the perch | 7.0 % |
-| Facing the camera, end of the perch | 6.9 % |
-| Three-quarter | 8.8 % |
-| Profile | 11.3 % |
+| Facing the camera, middle of the perch | 6.2 % |
+| Facing the camera, end of the perch | 5.7 % |
+| Three-quarter | 8.1 % |
+| Profile | 10.9 % |
 | Roof | Lowest point 51° above the lens axis. Top of the view 36°, even if "66 degrees" is the horizontal field and the camera is tilted 10 degrees up. |
 
 | Facing | End of the perch | Three-quarter | Profile |
@@ -99,9 +99,9 @@ The window aperture and the window O-ring (26 mm inside) clear the field of view
 
 | Seeds | Total mass | Centre of gravity (y, z) | Tilt when hung |
 | --- | --- | --- | --- |
-| 0 g | 749 g | 25.0, 53.3 mm | 4.4° |
-| 30 g | 779 g | 18.5, 51.5 mm | 0.4° |
-| 60 g | 809 g | 12.4, 49.9 mm | 3.6° |
+| 0 g | 761 g | 25.7, 56.3 mm | 4.8° |
+| 30 g | 791 g | 18.8, 54.5 mm | 0.6° |
+| 60 g | 821 g | 12.5, 52.8 mm | 3.5° |
 
 The camera support corrects up to 10 degrees.
 
@@ -124,7 +124,7 @@ Every clip is checked with the cantilever formula y = 0.67 × ε × L² / t agai
 | Camera support pins | 0.7 % |
 | Perch tongues | 1.2 % |
 | Panel lock tongue | 1.0 % |
-| Trough beams | 0.6 % |
+| Trough beams | 0.9 % |
 | Camera board click | 0.1 % |
 
 Screws: M3 × 12 thread-forming screws in 2.4 mm pilot holes (0.8 × d), at least 6 mm of thread (2 × d).
@@ -233,3 +233,5 @@ The web app shows a 3D model built from the OpenSCAD sources. Run both steps aga
 | `3d-model/renders/camera-*.png` | What the feeder camera sees, with a 15 cm bird. |
 | `web-app/public/images/sample-visit.jpg` | What the feeder camera sees, with a 12 cm blue tit, shown on the website. |
 | `web-app/public/images/assembly/*.jpg` | Exploded view and one picture per assembly step, shown in the docs. |
+
+On the website, the [parts explorer](https://pab450.github.io/chirp-shot/explore) opens this model: open the feeder, cut it in half, hide a part, tap a part to read what it does. The web model carries each part's assembly direction as glTF extras.

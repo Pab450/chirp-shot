@@ -1,6 +1,6 @@
 # Hardware
 
-The parts cost about 55 EUR. The print uses about 590 g of PETG, about 15 EUR of filament.
+The parts cost about 55 EUR. The print uses about 600 g of PETG, about 15 EUR of filament.
 
 ## Parts
 

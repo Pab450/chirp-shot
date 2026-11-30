@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+import { Link } from "react-router";
 import { useLanguage } from "../i18n/language.js";
 import { SITE_TEXT } from "../i18n/siteText.js";
 
@@ -7,7 +8,7 @@ const FeederViewer = lazy(() => import("./FeederViewer.js"));
 // The window opens once per visit: coming back to the home page must not replay the reveal.
 let windowHasOpened = false;
 
-class ViewerBoundary extends Component<{ children: ReactNode; failedText: string }, { failed: boolean }> {
+export class ViewerBoundary extends Component<{ children: ReactNode; failedText: string }, { failed: boolean }> {
   override state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
@@ -17,7 +18,7 @@ class ViewerBoundary extends Component<{ children: ReactNode; failedText: string
   }
 }
 
-function supportsWebGL(): boolean {
+export function supportsWebGL(): boolean {
   try {
     return Boolean(document.createElement("canvas").getContext("webgl2"));
   } catch {
@@ -45,6 +46,11 @@ export function FeederWindow() {
           <p className="window__note">{text.noWebgl}</p>
         )}
       </div>
+      <figcaption className="window__caption">
+        <Link className="text-link text-link--ink" to="/explore">
+          {text.explore}
+        </Link>
+      </figcaption>
     </figure>
   );
 }

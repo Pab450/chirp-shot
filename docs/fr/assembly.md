@@ -10,7 +10,7 @@ Il vous faut un tournevis cruciforme. Tous les autres assemblages sont des clips
 
 ![Pièce test : un bloc, un rail et un bras](../../web-app/public/images/assembly/step-00-test-coupon.jpg)
 
-La pièce test vérifie votre imprimante en 40 minutes, avant 33 heures d'impression.
+La pièce test vérifie votre imprimante en 40 minutes, avant 34 heures d'impression.
 
 1. Imprimez `test_coupon.stl` avec les réglages de l'étape 2.
 2. Clipsez le bras sur le poteau. Il doit cliquer à chaque cran quand vous le tournez.
@@ -26,7 +26,7 @@ Un assemblage est trop serré ou trop lâche ? Changez `fit_slide`, `fit_snug` o
 
 1. Récupérez les fichiers du [modèle 3D](../../3d-model/README.md) (en anglais). Son tableau donne l'orientation, le temps et le poids de chaque pièce.
 2. Imprimez en PETG : 4 parois, 40 % de remplissage, couches de 0,2 mm. Aucune pièce n'a besoin de support.
-3. Comptez environ 33 heures d'impression et 590 g de PETG. Vous n'avez pas besoin de rester près de l'imprimante.
+3. Comptez environ 34 heures d'impression et 600 g de PETG. Vous n'avez pas besoin de rester près de l'imprimante.
 
 Facultatif : pour peindre la mangeoire, appliquez dans cet ordre :
 
@@ -50,10 +50,10 @@ Facultatif : pour peindre la mangeoire, appliquez dans cet ordre :
 
 ## 5. Régler la mise au point de la caméra
 
-La caméra OV2640 est livrée avec une mise au point à l'infini. Le perchoir est à 19 cm de l'objectif : les photos sont donc floues. Faites cette étape avant de fermer le boîtier.
+La caméra OV2640 est livrée avec une mise au point à l'infini. Le perchoir est à 20 cm de l'objectif : les photos sont donc floues. Faites cette étape avant de fermer le boîtier.
 
 1. Tournez légèrement l'objectif dans le sens inverse des aiguilles d'une montre. Un quart de tour déplace la zone nette d'environ 10 cm.
-2. Prenez une photo test d'un objet à 19 cm.
+2. Prenez une photo test d'un objet à 20 cm.
 3. Répétez les étapes 1 et 2 jusqu'à obtenir une photo nette.
 
 Facultatif : mettez une goutte de vernis à ongles sur le filetage de l'objectif. La mangeoire ne vibre pas : le filetage tient en général seul.

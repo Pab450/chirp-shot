@@ -7,7 +7,7 @@
       "orientation": "Upright, floor on the bed",
       "job": "Sealed box for the electronics",
       "grams": 99.0,
-      "seconds": 17969
+      "seconds": 17970
     },
     {
       "part": "box_lid",
@@ -54,16 +54,16 @@
       "quantity": 1,
       "orientation": "Bottom on the bed",
       "job": "Stone plinth, box seat, fixing ears",
-      "grams": 102.7,
-      "seconds": 20944
+      "grams": 112.6,
+      "seconds": 22830
     },
     {
       "part": "house",
       "quantity": 1,
       "orientation": "Upright, as assembled",
       "job": "Falu-red shell over the box",
-      "grams": 142.5,
-      "seconds": 33937
+      "grams": 149.9,
+      "seconds": 35604
     },
     {
       "part": "roof_front",
@@ -79,7 +79,7 @@
       "orientation": "Flat, underside on the bed",
       "job": "South slope with the solar panel pocket",
       "grams": 83.5,
-      "seconds": 15419
+      "seconds": 15413
     },
     {
       "part": "panel_lock",
@@ -94,16 +94,16 @@
       "quantity": 1,
       "orientation": "Flat, floor on the bed",
       "job": "Seed trough and its two beams",
-      "grams": 59.1,
-      "seconds": 10836
+      "grams": 53.6,
+      "seconds": 9791
     },
     {
       "part": "perch",
       "quantity": 1,
       "orientation": "Flat, bar underside on the bed",
       "job": "Perch and its two clip arms",
-      "grams": 14.6,
-      "seconds": 2694
+      "grams": 15.2,
+      "seconds": 2788
     },
     {
       "part": "test_coupon",
@@ -115,7 +115,7 @@
     }
   ],
   "feeder_total": {
-    "grams": 589,
-    "seconds": 118977
+    "grams": 602,
+    "seconds": 121574
   }
 }

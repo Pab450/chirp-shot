@@ -13,7 +13,7 @@ type SiteText = {
   doors: { label: string; haveTitle: string; haveText: string; buildTitle: string; buildText: string };
   source: string;
   variety: string;
-  window: { label: string; loading: string; failed: string; noWebgl: string };
+  window: { label: string; loading: string; failed: string; noWebgl: string; explore: string };
   arrival: { title: string; text: string; sender: string; alt: string; caption: string; note: string };
   howTitle: string;
   steps: [Step, Step, Step, Step];
@@ -53,6 +53,7 @@ export const SITE_TEXT: Record<SiteLanguage, SiteText> = {
       loading: "Loading the feeder…",
       failed: "The 3D model did not load.",
       noWebgl: "This browser cannot show 3D.",
+      explore: "Open it, part by part",
     },
     arrival: {
       title: "What you receive",
@@ -78,9 +79,9 @@ export const SITE_TEXT: Record<SiteLanguage, SiteText> = {
       ["TP4056 charger + MT3608 booster", "≈ 10 €"],
       ["18650 battery and holder", "≈ 11 €"],
       ["Lever connectors, O-rings, cable gland, screws, silica gel", "≈ 15 €"],
-      ["PETG print (590 g), at a fablab", "≈ 15 €"],
+      ["PETG print (600 g), at a fablab", "≈ 15 €"],
     ],
-    weight: "About 750 g · Approximate prices",
+    weight: "About 760 g · Approximate prices",
     partsLink: "Full parts list with links",
     repoTitle: "All in one repository",
     folders: {
@@ -116,6 +117,7 @@ export const SITE_TEXT: Record<SiteLanguage, SiteText> = {
       loading: "Chargement de la mangeoire…",
       failed: "Le modèle 3D n'a pas chargé.",
       noWebgl: "Ce navigateur n'affiche pas la 3D.",
+      explore: "L'ouvrir, pièce par pièce",
     },
     arrival: {
       title: "Ce que vous recevez",
@@ -141,9 +143,9 @@ export const SITE_TEXT: Record<SiteLanguage, SiteText> = {
       ["Chargeur TP4056 + booster MT3608", "≈ 10 €"],
       ["Batterie 18650 et support", "≈ 11 €"],
       ["Wago, joints toriques, presse-étoupe, vis, gel de silice", "≈ 15 €"],
-      ["Impression PETG (590 g), au fablab", "≈ 15 €"],
+      ["Impression PETG (600 g), au fablab", "≈ 15 €"],
     ],
-    weight: "Environ 750 g · Prix approximatifs",
+    weight: "Environ 760 g · Prix approximatifs",
     partsLink: "Liste complète des pièces",
     repoTitle: "Tout est dans un dépôt",
     folders: {

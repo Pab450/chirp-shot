@@ -22,7 +22,8 @@ assert(camera_to_perch >= 150 && camera_to_perch <= 200,
 assert(0.9 * frame_at_perch[0] >= bird_length_range[1],
        str("frame width at the perch is ", f(frame_at_perch[0]), " mm: a ", bird_length_range[1], " mm bird does not fit"));
 // Perched bird, from its tail tip to the top of its head, around the perch top.
-bird_envelope = [-45, 80];
+// Measured on the Blender bird (15 cm): tail tip 10 mm under the perch top, crown 86 mm over it, plus margin.
+bird_envelope = [-25, 90];
 half_height = frame_at_perch[1] / 2;
 assert(bird_envelope[1] - bird_aim_above_perch <= 0.95 * half_height && bird_aim_above_perch - bird_envelope[0] <= 0.95 * half_height,
        str("a perched bird (", bird_envelope[0], " to ", bird_envelope[1], " mm around the perch top) leaves the frame: half height ", f(half_height), " mm, aim ", bird_aim_above_perch, " mm"));

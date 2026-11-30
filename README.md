@@ -17,7 +17,7 @@ The solar bird feeder that sends its birds to your WhatsApp.
 - **Solar.** No cable to the house. The sun charges the battery.
 - **Only birds.** The server checks each photo. It drops the photos with no bird.
 - **Your photos stay with you.** No account, no subscription, no cloud.
-- **About 55 €** of parts, plus about 15 € of PETG (590 g) for the 3D print.
+- **About 55 €** of parts, plus about 15 € of PETG (600 g) for the 3D print.
 - **Free and open.** All files are here, under the MIT licence.
 
 ## I have a feeder

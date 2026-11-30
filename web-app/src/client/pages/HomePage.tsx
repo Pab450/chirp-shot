@@ -26,7 +26,7 @@ export function HomePage() {
           <div className="packet-front__pitch">
             <p className="promise">{text.promise}</p>
             <p className="price-band">
-              <span className="price-band__value">≈ 50 €</span>
+              <span className="price-band__value">≈ 70 €</span>
               <span className="price-band__label">{text.priceLabel}</span>
             </p>
             <nav className="doors" aria-label={text.doors.label}>

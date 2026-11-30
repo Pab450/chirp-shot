@@ -1,6 +1,6 @@
 # Matériel
 
-Les pièces coûtent environ 55 €. L'impression utilise environ 590 g de PETG, soit environ 15 € de filament.
+Les pièces coûtent environ 55 €. L'impression utilise environ 600 g de PETG, soit environ 15 € de filament.
 
 ## Pièces
 

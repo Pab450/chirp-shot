@@ -108,10 +108,10 @@ seal_squeeze_range = [0.15, 0.30];  // O-ring and cord compression
 // ============================================================================
 // 3. CAMERA, PERCH AND FRAMING
 // ============================================================================
-camera_to_perch = 190;              // lens to perch axis, in plan. The focus range is 150 to 200.
+camera_to_perch = 200;              // lens to perch axis, in plan. The focus range is 150 to 200.
 perch_d = 12;                       // perch bar diameter: 10 to 12 mm suits tits and finches
-perch_top_z = 30;                   // top of the perch bar, above the ground
-bird_aim_above_perch = 15;          // the camera axis points at the middle of a perched bird
+perch_top_z = 22;                   // top of the perch bar, above the ground
+bird_aim_above_perch = 28;          // the camera axis points at the middle of a perched bird (its head is the closest part)
 camera_tilts = [-10, -5, 0, 5, 10]; // the camera support clicks at these angles (+ = up)
 camera_tilt = 0;                    // the angle used by the assembly and the renders
 lens_gap = 5;                       // lens front to the inner face of the box front wall
@@ -252,14 +252,14 @@ roof_screw_boss_d = 8;
 trough_depth = 60;                  // along Y, outside
 tray_floor = 2.4;
 tray_wall = 2.4;
-tray_rim_z = 15;                    // top of the rim
+tray_rim_z = 12;                    // top of the rim
 tray_corner_r = 6;
 tray_beam = [2.4, 12];              // [width, height] of the two beams between the base and the trough
 tray_fillet = 3;                    // 45 degree chamfer inside, floor to wall: nothing sticks in the corner
 drain_hole_d = 2;                   // water goes out, millet (about 2 mm) stays in
 drain_spacing = 12;
 tray_tab = [20, 10];                // two tabs slide into the base front
-tray_arm = [2.4, 30];               // [thickness, length] of the two side arms that clip on the base
+tray_arm = [2.4, 24];               // [thickness, length] of the two side arms that clip on the base
 tray_arm_hook = 1.2;
 perch_gap = 4;                      // between the perch and the trough
 perch_arm = [5, 8];                 // [width, height] of the perch arms

@@ -443,6 +443,179 @@ code {
   text-transform: uppercase;
 }
 
+/* ---------- Parts explorer ---------- */
+
+.window__caption {
+  margin-top: var(--space-3);
+  text-align: center;
+}
+
+.explore {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  grid-template-areas: "head head" "stage panel";
+  gap: var(--space-5) var(--space-6);
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(var(--space-6), 5vw, var(--space-7)) var(--gutter) var(--space-8);
+}
+
+.explore__head {
+  grid-area: head;
+  max-width: 60ch;
+}
+
+.explore__head h1 {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 800;
+}
+
+.explore__stage {
+  grid-area: stage;
+  position: relative;
+  min-height: 28rem;
+  height: min(72vh, 44rem);
+  border-radius: var(--radius);
+  background: var(--sky);
+  box-shadow: inset 0 0 0 4px var(--ink);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.explore__stage canvas {
+  touch-action: pan-y;
+}
+
+.explore__panel {
+  grid-area: panel;
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.explore__control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.explore__control label {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.explore__control input[type="range"] {
+  width: 100%;
+  accent-color: var(--leaf);
+}
+
+.explore__info {
+  min-height: 7.5rem;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--millet-pale);
+}
+
+.explore__info h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.3rem;
+}
+
+.explore__info p {
+  margin: 0 0 var(--space-3);
+}
+
+.explore__parts-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.explore__parts-head button {
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.explore__parts h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.explore__parts fieldset {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.explore__parts legend {
+  margin-bottom: var(--space-1);
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.explore__part {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding-inline: var(--space-2);
+  border-radius: 8px;
+}
+
+.explore__part--selected {
+  background: var(--millet-pale);
+}
+
+.explore__part input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--leaf);
+}
+
+.explore__pick {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font: 700 0.875rem/1 var(--text);
+  cursor: pointer;
+}
+
+.explore__pick[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--millet);
+}
+
+.explore__pick:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .explore {
+    grid-template-columns: 1fr;
+    grid-template-areas: "head" "stage" "panel";
+  }
+
+  .explore__stage {
+    min-height: 22rem;
+    height: 60vh;
+  }
+}
+
 /* ---------- Buttons ---------- */
 
 .button {

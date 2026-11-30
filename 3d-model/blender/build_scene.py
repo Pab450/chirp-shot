@@ -84,9 +84,6 @@ PARTS = {
     "window_disc": ("Bottle plastic", "#dff0f7", 0.05, 0.0, 0.25),
     "solar_panel": ("Solar cell", "#14213d", 0.15, 0.4, 1.0),
 }
-# Shown on the website: what you see from outside.
-WEB_PARTS = ["base", "seed_tray", "perch", "house", "roof_front", "roof_back", "panel_lock", "window_ring",
-             "usb_plug", "window_disc", "solar_panel", "electronics_box", "am312"]
 INSIDE = ["electronics_box", "box_lid", "camera_cradle", "pir_cup", "esp32cam", "battery", "tp4056", "mt3608",
           "wagos", "gland", "silica", "o_rings"]
 
@@ -133,6 +130,11 @@ def select_only(objects, active=None):
     bpy.context.view_layer.objects.active = active or objects[0]
 
 
+# Parts whose surfaces are mostly round: smooth shading. Every other part is made of flat faces:
+# smooth normals spread over their long CAD triangles and show as streaks (three.js and Blender).
+ROUND_PARTS = {"perch", "window_ring", "usb_plug", "o_rings", "battery", "gland", "am312"}
+
+
 def import_stl(path, name, mat):
     bpy.ops.wm.stl_import(filepath=str(path), global_scale=MM)
     obj = bpy.context.selected_objects[0]
@@ -141,7 +143,11 @@ def import_stl(path, name, mat):
     select_only([obj])
     # The importer scales the object, not the mesh: bake the scale so vertex data is in metres.
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
+    bpy.ops.mesh.customdata_custom_splitnormals_clear() if obj.data.has_custom_normals else None
+    if name in ROUND_PARTS:
+        bpy.ops.object.shade_auto_smooth(angle=math.radians(30))
+    else:
+        bpy.ops.object.shade_flat()
     return obj
 
 
@@ -168,48 +174,154 @@ def join(parts, name):
 
 
 # ------------------------------------------------------------------------ the bird
+# A tit built in millimetres: one metaball body painted with soft vertex colours, folded wings,
+# a fan tail, a short beak, eyes with a highlight, and toes that grip the perch bar.
+# BIRD_MODEL_LENGTH: beak tip to tail tip of this model, in its own millimetres.
+BIRD_MODEL_LENGTH = 105.0
+PERCH_RADIUS_MM = 6.0      # perch_d / 2 in src/params.scad: the toes wrap this bar
 
-BLUE_TIT = {"cap": "#2f6fb3", "face": "#f4f1ea", "belly": "#f2c230", "back": "#7f9a52", "wing": "#3d79bd", "dark": "#1b2333"}
-GREAT_TIT = {"cap": "#151515", "face": "#f4f1ea", "belly": "#e8c53a", "back": "#6f8a45", "wing": "#56677a", "dark": "#151515"}
+BLUE_TIT = dict(cap="#2b6cb8", face="#f3f0e6", stripe="#1b2232", bib="#1b2232", belly="#eec22c", back="#7e9a4c",
+                wing="#3a79c4", primary="#2a4f86", bar="#f3f0e6", tail="#3466a8", beak="#2a2a2a", leg="#6c7d97")
+GREAT_TIT = dict(cap="#141414", face="#f3f0e6", stripe="#141414", bib="#141414", belly="#e6c23a", back="#6d8a43",
+                 wing="#5f7186", primary="#3d4a59", bar="#e9ece6", tail="#4d5c6e", beak="#1a1a1a", leg="#6c7d97")
+
+DZ = -7.0   # the body sits low on the perch: tits crouch, their belly almost on the bar
+
+def region(p, pal):
+    """Colour of the body surface at p (mm, bird frame: feet at origin, facing +Y)."""
+    x, y, z = p
+    z -= DZ
+    eye_z = 55 + (y - 22) * 0.1
+    if pal is GREAT_TIT:
+        if z > 44:
+            cheek = y > 4 and 46 < z < eye_z - 1.2 and abs(x) > 4.5
+            return "face" if cheek else "cap"
+        if y > 4 and abs(x) < 3.0 + max(0.0, z - 36) * 0.25: return "bib"   # black stripe down the belly
+        return "belly" if y + 0.7 * (34 - z) > 0 else "back"
+    if z > 57.5 and y < 29: return "cap"
+    if y > 10 and abs(z - eye_z) < 1.2 + max(0.0, 20 - y) * 0.05: return "stripe"
+    if 46.5 < z < 49 and y < 16 and abs(x) > 7: return "stripe"         # dark collar behind the white cheek
+    if y > 13 and 42 < z < 46.5 and abs(x) < 6: return "bib"
+    if z > 45 and y > 4: return "face"
+    if y + 0.7 * (34 - z) > 0 and z < 46: return "belly"
+    return "back"
+
+def metaball_body():
+    mb = bpy.data.metaballs.new("body_mb"); mb.resolution = 0.6; mb.render_resolution = 0.6; mb.threshold = 0.6
+    def ell(co, size, rot=(0,0,0), r=1.0, s=2.0):
+        e = mb.elements.new(); e.type = "ELLIPSOID"; e.co = (co[0], co[1], co[2] + DZ); e.radius = r; e.stiffness = s
+        e.size_x, e.size_y, e.size_z = size
+        e.rotation = Euler([math.radians(a) for a in rot]).to_quaternion()
+    ell((0, 4, 30), (15, 17, 19), (25, 0, 0), r=2.0)    # chest and belly
+    ell((0, -10, 33), (13, 19, 13), (18, 0, 0), r=2.0)  # back
+    ell((0, -26, 25), (8, 10, 7), (35, 0, 0), r=1.5)    # rump, under the tail
+    ell((0, 18, 53), (13, 13, 12.5), r=2.0)             # head
+    ell((0, 11, 45), (9, 8, 8), r=1.5)                  # neck
+    obj = bpy.data.objects.new("body", mb); bpy.context.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj; obj.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    return bpy.context.active_object
+
+def ellipsoid(name, centre, radii, rot, material, segments=32):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=16, radius=1, location=centre,
+                                         rotation=[math.radians(a) for a in rot])
+    o = bpy.context.active_object; o.name = name; o.scale = radii
+    o.data.materials.append(material); bpy.ops.object.shade_smooth()
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    return o
+
+def feather(name, root, length, width, pitch, yaw, roll, material, thick=0.7):
+    # a flat ellipsoid whose root sits at root, pointing along -Y turned by pitch (down) and yaw
+    d = Vector((0, -1, 0)); d.rotate(Euler((math.radians(pitch), 0, math.radians(yaw))))
+    centre = Vector(root) + d * (length / 2)
+    return ellipsoid(name, centre, (width, length / 2, thick), (pitch, roll, yaw), material, 24)
+
+def cylinder_between(name, a, b, r, material):
+    a, b = Vector(a), Vector(b); d = b - a
+    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=r, depth=d.length, location=(a + b) / 2)
+    o = bpy.context.active_object; o.name = name
+    o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    o.data.materials.append(material); bpy.ops.object.shade_smooth()
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    return o
+
+def paint_body(body, pal, passes=3):
+    """Plumage as vertex colours, blended over the neighbours: soft edges, like feathers."""
+    mesh = body.data
+    colours = [list(hex_color(pal[region(v.co, pal)])) for v in mesh.vertices]
+    neighbours = [[] for _ in mesh.vertices]
+    for edge in mesh.edges:
+        a, b = edge.vertices
+        neighbours[a].append(b); neighbours[b].append(a)
+    for _ in range(passes):
+        colours = [[(c[k] * 2 + sum(colours[n][k] for n in neighbours[i])) / (2 + len(neighbours[i])) for k in range(4)]
+                   if neighbours[i] else c for i, c in enumerate(colours)]
+    attribute = mesh.color_attributes.new("plumage", "FLOAT_COLOR", "POINT")
+    for i, c in enumerate(colours):
+        attribute.data[i].color = c
+    m = bpy.data.materials.new(f"{body.name} plumage"); m.use_nodes = True
+    nodes = m.node_tree.nodes
+    bsdf = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+    colour = nodes.new("ShaderNodeVertexColor"); colour.layer_name = "plumage"
+    m.node_tree.links.new(colour.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.85
+    for key in ("Sheen Weight", "Sheen"):
+        if key in bsdf.inputs: bsdf.inputs[key].default_value = 0.5; break
+    mesh.materials.clear(); mesh.materials.append(m)
+
+
+def build_bird(pal, prefix, perch_radius=6.0):
+    mats = {k: material(f"{prefix} {k}", v, 0.8 if k not in ("beak", "leg") else 0.45) for k, v in pal.items()}
+    body = metaball_body()
+    paint_body(body, pal)
+    parts = [body]
+    for s in (-1, 1):
+        # Folded wing on the side of the body, white bar, long primaries over the rump.
+        parts.append(ellipsoid(f"wing{s}", (s * 12.0, -8, 32 + DZ), (4.6, 23, 12.5), (16, s * -8, s * -4), mats["wing"]))
+        parts.append(ellipsoid(f"bar{s}", (s * 15.4, -2, 35.5 + DZ), (1.0, 10, 1.5), (16, s * -8, s * -4), mats["bar"], 16))
+        for i in range(4):
+            parts.append(feather(f"primary{s}{i}", (s * (11.5 - i * 1.2), -16 - i * 1.5, 28 - i * 0.6 + DZ), 22 - i * 2, 3.4,
+                                 22 + i * 2, s * (3 + i * 2), s * 70, mats["primary"]))
+        # Eye, with a highlight.
+        parts.append(ellipsoid(f"eye{s}", (s * 10.6, 25.5, 55.5 + DZ), (1.9, 1.9, 1.9), (0, 0, 0), mats["stripe"], 16))
+        parts.append(ellipsoid(f"glint{s}", (s * 12.2, 26.4, 56.3 + DZ), (0.45, 0.45, 0.45), (0, 0, 0), mats["face"], 8))
+    # Tail: a fan of six feathers, down and back.
+    for i, yaw in enumerate((-9, -5, -1.5, 1.5, 5, 9)):
+        parts.append(feather(f"tail{i}", (yaw * 0.3, -24, 25 + abs(yaw) * 0.05 + DZ), 42 - abs(yaw) * 0.6, 3.4, 38, yaw, 0, mats["tail"], 0.6))
+    # Beak: short and stout.
+    bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=3.0, radius2=0.25, depth=6.5, location=(0, 32.5, 52.5 + DZ),
+                                    rotation=(math.radians(-96), 0, 0))
+    beak = bpy.context.active_object; beak.data.materials.append(mats["beak"]); bpy.ops.object.shade_smooth()
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); parts.append(beak)
+    # Legs and toes gripping the perch bar (its axis along X, its top at z = 0).
+    axis_z = -perch_radius
+    for s in (-1, 1):
+        x = s * 4.5
+        parts.append(cylinder_between(f"leg{s}", (x, 1.5, 16 + DZ), (x, 1.5, 1.2), 1.0, mats["leg"]))
+        for a0, a1, name in ((90, 20, "front"), (85, 150, "back")):
+            # toe: arc around the bar from angle a0 to a1 (0 = towards +Y, 90 = top)
+            prev = None
+            for k in range(5):
+                a = math.radians(a0 + (a1 - a0) * k / 4)
+                p = (x + s * (0.3 if name == "front" else -0.3), math.cos(a) * (perch_radius + 0.8), axis_z + math.sin(a) * (perch_radius + 0.8))
+                if prev: parts.append(cylinder_between(f"toe{s}{name}{k}", prev, p, 0.7, mats["leg"]))
+                prev = p
+    bpy.ops.object.select_all(action="DESELECT")
+    for p in parts: p.select_set(True)
+    bpy.context.view_layer.objects.active = body
+    bpy.ops.object.join()
+    bird = bpy.context.active_object; bird.name = prefix
+    return bird
 
 
 def make_bird(length_mm, palette, name):
-    """A perched bird, feet at the origin, facing +Y. length_mm: beak tip to tail tip (about)."""
-    scale = length_mm * MM / 0.93
-    parts = []
-
-    def blob(centre, axes, colour, rotation=(0, 0, 0), segments=24):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=14, radius=1, location=Vector(centre) * scale,
-                                             rotation=rotation)
-        obj = bpy.context.active_object
-        obj.scale = Vector(axes) * scale
-        obj.data.materials.append(material(f"{name} {colour}", colour, 0.6))
-        bpy.ops.object.shade_smooth()
-        parts.append(obj)
-
-    tilt = math.radians(25)
-    blob((0, -0.02, 0.16), (0.11, 0.21, 0.12), palette["back"], (tilt, 0, 0))
-    blob((0, 0.02, 0.14), (0.105, 0.17, 0.11), palette["belly"], (tilt, 0, 0))
-    blob((0, 0.17, 0.33), (0.095, 0.095, 0.092), palette["face"])
-    blob((0, 0.15, 0.37), (0.093, 0.09, 0.06), palette["cap"])
-    blob((0, 0.215, 0.35), (0.097, 0.03, 0.012), palette["dark"])         # eye stripe, through the eyes
-    for side in (-1, 1):
-        blob((side * 0.10, -0.05, 0.18), (0.032, 0.17, 0.08), palette["wing"], (math.radians(20), 0, 0))
-        blob((side * 0.07, 0.235, 0.35), (0.013, 0.013, 0.013), palette["dark"], segments=12)
-    # Tail, down and back at 40 degrees: a long flat blob.
-    blob((0, -0.32, 0.0), (0.055, 0.2, 0.014), palette["wing"], (math.radians(40), 0, 0))
-    bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.024 * scale, depth=0.07 * scale,
-                                    location=Vector((0, 0.285, 0.325)) * scale, rotation=(math.radians(-90), 0, 0))
-    beak = bpy.context.active_object
-    beak.data.materials.append(material(f"{name} {palette['dark']}", palette["dark"], 0.5))
-    parts.append(beak)
-    for side in (-1, 1):
-        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.009 * scale, depth=0.07 * scale,
-                                            location=Vector((side * 0.035, 0, 0.035)) * scale)
-        leg = bpy.context.active_object
-        leg.data.materials.append(material(f"{name} {palette['dark']}", palette["dark"], 0.5))
-        parts.append(leg)
-    return join(parts, name)
+    """A perched bird, feet on the top of the perch bar at the origin, facing +Y, in metres."""
+    ratio = length_mm / BIRD_MODEL_LENGTH
+    bird = build_bird(palette, name, perch_radius=PERCH_RADIUS_MM / ratio)
+    scale = ratio * MM
+    for vertex in bird.data.vertices:
+        vertex.co *= scale
+    return bird
 
 
 def place_bird(bird, x_mm, perch, yaw_deg):
@@ -368,16 +480,12 @@ def main():
     objects = {name: import_part(name) for name in PARTS}
     seeds = add_seeds(p["seed_area"], p["tray_floor"])
     perch = p["perch"]
-    blue_tit = make_bird(120, BLUE_TIT, "blue_tit")
-    place_bird(blue_tit, 8, perch, 0)
+    blue_tit = make_bird(115, BLUE_TIT, "blue_tit")
+    place_bird(blue_tit, 8, perch, 35)   # three-quarter: a tit looks sideways, its face reads best
     check_bird = make_bird(150, GREAT_TIT, "bird_15cm")
     objects["window_disc"].hide_render = True
 
-    # Web model: what you see from outside, the seeds and the blue tit. No ground, lights or camera.
-    GLB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    web = [objects[name] for name in WEB_PARTS] + [seeds, blue_tit]
-    select_only(web)
-    bpy.ops.export_scene.gltf(filepath=str(GLB_PATH), export_format="GLB", use_selection=True, export_apply=True, export_yup=True)
+    export_web_model(objects, seeds, blue_tit)
 
     add_ground()
     lights_and_world()
@@ -431,6 +539,29 @@ EXPLODE = {
     "battery": (0, 0, 0.4), "tp4056": (0, 0, 0.4), "mt3608": (0, 0, 0.4), "wagos": (0, 0, 0.4), "gland": (0, 0, 0.4),
     "silica": (0, 0, 1.6), "o_rings": (0, 0, 0.4),
 }
+
+
+def export_web_model(objects, seeds, bird):
+    """Every part, the seeds and the blue tit, for the website. Each part carries, as glTF extras,
+    its assembly direction ("explode", Blender axes, mm per unit) and its group: the site explorer
+    reads them. No ground, lights or camera."""
+    for name, obj in objects.items():
+        obj["explode"] = list(EXPLODE.get(name, (0, 0, 0)))
+        obj["group"] = "electronics" if name in ELECTRONICS else "seal" if name in SEALS else "printed"
+    seeds["explode"], seeds["group"] = list(EXPLODE["seed_tray"]), "scene"
+    bird["explode"], bird["group"] = [0, -2.6, 0.6], "scene"
+    # The bird is a fine metaball mesh: a lighter copy is enough on a phone.
+    decimate = bird.modifiers.new("web", "DECIMATE")
+    decimate.ratio = 0.25
+    GLB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    select_only(list(objects.values()) + [seeds, bird])
+    bpy.ops.export_scene.gltf(filepath=str(GLB_PATH), export_format="GLB", use_selection=True, export_apply=True,
+                              export_yup=True, export_extras=True)
+    bird.modifiers.remove(decimate)
+
+
+ELECTRONICS = {"esp32cam", "am312", "battery", "tp4056", "mt3608", "wagos", "gland", "silica", "solar_panel"}
+SEALS = {"o_rings", "window_disc"}
 
 
 def offset(objects, moves):

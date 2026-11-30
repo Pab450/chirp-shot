@@ -59,8 +59,15 @@ def seconds(text):
 def slice_part(binary, name, out_dir):
     stl = MODEL / "stl" / f"{name}.stl"
     gcode = out_dir / f"{name}.gcode"
-    subprocess.run([binary, "--export-gcode", "--load", str(SETTINGS), "-o", str(gcode), str(stl)],
-                   check=True, capture_output=True, text=True, timeout=600)
+    # PrusaSlicer sometimes hangs on macOS before it writes anything: give it 2 minutes, 3 tries.
+    for attempt in range(3):
+        try:
+            subprocess.run([binary, "--export-gcode", "--load", str(SETTINGS), "-o", str(gcode), str(stl)],
+                           check=True, capture_output=True, text=True, timeout=120)
+            break
+        except subprocess.TimeoutExpired:
+            if attempt == 2:
+                raise
     text = gcode.read_text(errors="ignore")
     grams = float(re.search(r"; filament used \[g\] = ([\d.]+)", text).group(1))
     time = seconds(re.search(r"; estimated printing time \(normal mode\) = (.+)", text).group(1))

@@ -10,7 +10,7 @@ You need one Phillips screwdriver. All the other joints are clips, slides or tur
 
 ![Test piece: a block, a rail and an arm](../web-app/public/images/assembly/step-00-test-coupon.jpg)
 
-The test piece checks your printer in 40 minutes, before 33 hours of print.
+The test piece checks your printer in 40 minutes, before 34 hours of print.
 
 1. Print `test_coupon.stl` with the settings of step 2.
 2. Snap the arm into the post. It must click at each step when you turn it.
@@ -26,7 +26,7 @@ A joint is too tight or too loose? Change `fit_slide`, `fit_snug` or `detent_bum
 
 1. Get the files from the [3D model](../3d-model/README.md). The table there gives the orientation, the time and the weight of each part.
 2. Print in PETG: 4 walls, 40 % infill, 0.2 mm layers. No part needs support.
-3. Expect about 33 hours of print and 590 g of PETG. You do not need to stay near the printer.
+3. Expect about 34 hours of print and 600 g of PETG. You do not need to stay near the printer.
 
 Optional: to paint the feeder, apply these in order:
 
@@ -50,10 +50,10 @@ Optional: to paint the feeder, apply these in order:
 
 ## 5. Tune the camera focus
 
-The OV2640 camera comes focused at infinity. The perch is 19 cm from the lens, so the photos are blurry. Do this step before you close the box.
+The OV2640 camera comes focused at infinity. The perch is 20 cm from the lens, so the photos are blurry. Do this step before you close the box.
 
 1. Turn the lens slightly counterclockwise. A quarter turn moves the sharp zone by about 10 cm.
-2. Take a test photo of an object at 19 cm.
+2. Take a test photo of an object at 20 cm.
 3. Repeat steps 1 and 2 until the photo is sharp.
 
 Optional: put a drop of nail varnish on the lens thread. The feeder does not shake, so the thread usually holds alone.
