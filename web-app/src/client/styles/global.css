@@ -53,7 +53,6 @@
   --ink-rule: color-mix(in oklab, var(--ink) 22%, var(--paper));
   --millet-pale: color-mix(in oklab, var(--millet) 22%, var(--paper));
   --leaf-pale: color-mix(in oklab, var(--leaf) 12%, var(--paper));
-  --sky-deep: color-mix(in oklab, var(--sky) 70%, var(--ink));
 
   --display: "Bricolage Grotesque", "Figtree", sans-serif;
   --text: "Figtree", system-ui, sans-serif;
