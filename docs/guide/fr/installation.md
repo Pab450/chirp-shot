@@ -47,11 +47,8 @@ La page ne s'ouvre pas ? Ouvrez votre navigateur internet. Tapez `192.168.4.1` d
 
 ## Fixez-la
 
-1. Choisissez un endroit visible depuis une fenêtre, hors de portée des chats.
-2. Placez la mangeoire à 1,5 mètre du sol.
-3. Tournez le panneau solaire vers le sud.
-4. Vérifiez le Wi-Fi à cet endroit. Votre téléphone doit capter au moins 2 barres.
-5. Fixez la mangeoire avec les 2 vis ou les 2 colliers.
+1. Placez la mangeoire où vous voulez. Le panneau solaire doit recevoir la lumière.
+2. Fixez-la avec les 2 vis ou les 2 colliers.
 
 ## Mettez des graines
 

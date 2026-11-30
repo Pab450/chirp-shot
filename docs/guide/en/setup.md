@@ -47,11 +47,8 @@ The page does not open? Open your web browser. Type `192.168.4.1` in the address
 
 ## Fix it in place
 
-1. Choose a spot you can see from a window, out of reach of cats.
-2. Put the feeder 1.5 metres above the ground.
-3. Turn the solar panel to the south.
-4. Check the Wi-Fi at that spot. Your phone must show at least 2 bars.
-5. Fix the feeder with the 2 screws or the 2 zip ties.
+1. Put the feeder where you like. The solar panel must get light.
+2. Fix it with the 2 screws or the 2 zip ties.
 
 ## Add seeds
 
