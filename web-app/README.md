@@ -3,7 +3,7 @@
 One Node.js process that does two jobs:
 
 1. **The server.** It receives the photos from the feeder, keeps the sharpest one, checks that it shows a bird, and posts it to a WhatsApp group.
-2. **The website.** A public landing page with the 3D model of the feeder, the build documentation, and a settings page for the owner (sign-in required).
+2. **The website.** A public landing page with the 3D model of the feeder, a setup guide for the person who owns the feeder (French and English, with a live test button), the build documentation, and a settings page (sign-in required).
 
 Stack: [Express](https://expressjs.com/) for the API, [Vite](https://vite.dev/) and [React](https://react.dev/) for the pages, joined by [vite-express](https://github.com/szymmis/vite-express) so both run on one port.
 
@@ -102,6 +102,9 @@ The feeder must reach the server. Two common setups:
 | `GET /api/admin/whatsapp` | session | Link state and QR code. |
 | `GET /api/admin/whatsapp/groups` | session | Groups of the linked account. |
 | `POST /api/admin/whatsapp/test` | session | Sends a test message to the chosen group. |
+| `GET /api/feeder/status` | none | When the feeder last sent photos, and the test mode end. The admin also gets the last result. |
+| `POST`, `DELETE /api/feeder/test-mode` | none, 3 per minute | Starts or stops the 10-minute test mode. |
+| `GET /api/feeder/last-photo` | session | Sharpest photo of the last burst. |
 
 Test an upload by hand:
 
@@ -134,8 +137,14 @@ public/       fonts, favicon, 3D model (built by 3d-model/blender/build_scene.py
 
 The docs pages come from the [`docs/`](../docs) folder at build time, so GitHub and the website show the same text.
 
+## Test mode
+
+The owner guide has a **Start the test** button. For 10 minutes, every burst from the feeder is posted, with no bird check and no cooldown. It shows that the camera, the Wi-Fi, the server and WhatsApp all work.
+
+The button and the "last contact" time are public on purpose: the person who receives the feeder has no admin password. A stranger who knows the site address can only make the feeder post non-bird photos for 10 minutes, or see when it last sent photos. The photos themselves stay admin-only. Remove `feederRoutes` from `src/server/app.ts` if that trade does not suit you.
+
 ## Known limits
 
 - Baileys uses the unofficial WhatsApp Web protocol. WhatsApp can log the device out. The settings page then shows a new QR code. Open WhatsApp on the phone from time to time to keep the link alive.
-- The cooldown lives in memory. A server restart allows one early post.
+- The cooldown and the test mode live in memory. A server restart allows one early post and stops the test.
 - The detection model says "bird", not the species.

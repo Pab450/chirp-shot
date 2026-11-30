@@ -7,7 +7,7 @@ An open-source, solar-powered, 3D-printed bird feeder. When a bird lands, an ESP
 
 About 50 EUR of parts, plus 5 to 15 EUR of PETG printing.
 
-![The chirp-shot feeder, rendered from the OpenSCAD model](3d-model/preview.png)
+![The chirp-shot feeder with a blue tit on its perch, rendered in Blender from the OpenSCAD parts](3d-model/preview.png)
 
 ## How it works
 
@@ -22,7 +22,7 @@ About 50 EUR of parts, plus 5 to 15 EUR of PETG printing.
 3. The server keeps the sharpest photo and runs a small object detection model on its CPU. Photos without a bird are dropped.
 4. The server posts the photo to your WhatsApp group, at most once every 10 minutes.
 
-The same server hosts a website: a landing page with the 3D model, the build documentation, and a settings page for the owner. The landing page and the docs are public. The settings page needs the admin password.
+The same server hosts a website: a landing page with the 3D model, a simple setup guide for the person who owns the feeder (in French and English, with a live test button), the build documentation, and a settings page. Everything is public except the settings page, which needs the admin password.
 
 ## Repository layout
 
@@ -31,7 +31,7 @@ The same server hosts a website: a landing page with the 3D model, the build doc
 | [`firmware/`](firmware) | ESP32-CAM firmware (PlatformIO, Arduino framework): deep sleep, PIR wake-up, capture, Wi-Fi setup portal, upload. | [README](firmware/README.md) |
 | [`web-app/`](web-app) | Node server and website (Express, Vite, React): photo intake, detection, WhatsApp, docs, settings. Docker ready. | [README](web-app/README.md) |
 | [`3d-model/`](3d-model) | Parametric OpenSCAD sources, printable STL files, Blender scene and the web model. | [README](3d-model/README.md) |
-| [`docs/`](docs) | Hardware list, wiring, waterproofing, assembly. | [Index](docs/README.md) |
+| [`docs/`](docs) | Hardware list, wiring, waterproofing, assembly, and the non-technical owner guide (`docs/guide/`). | [Index](docs/README.md) |
 
 ## Build your own
 
@@ -50,6 +50,7 @@ The same server hosts a website: a landing page with the 3D model, the build doc
    Open <http://localhost:3000>, go to **Settings**, sign in and scan the WhatsApp QR code.
 5. **Flash the firmware** with the server URL and the device token. See [firmware/README.md](firmware/README.md).
 6. **Assemble, seal and install.** See [docs/waterproofing.md](docs/waterproofing.md) and [docs/assembly.md](docs/assembly.md).
+7. **Give it away.** The person who receives the feeder follows the [owner guide](docs/guide/en/setup.md) ([en français](docs/guide/fr/installation.md)): sun, Wi-Fi, seeds, test. It is also on the website, at `/guide`.
 
 ## Development
 
