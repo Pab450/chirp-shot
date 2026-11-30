@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { resolveDocLink, slugFromFileName } from "../../src/client/docs/docLinks.js";
-import { buildDocPages, docPages, readingOrder, titleOf } from "../../src/client/docs/docPages.js";
+import { buildDocPages, docPages, docPagesFor, readingOrder, titleOf } from "../../src/client/docs/docPages.js";
 
 describe("resolveDocLink", () => {
   it.each([
@@ -47,5 +47,25 @@ describe("doc pages", () => {
       "/docs/b.md": "# B",
     });
     expect(readingOrder(pages).map((page) => page.slug)).toEqual(["b", "a"]);
+  });
+});
+
+describe("docs in French", () => {
+  it("serves the same pages, in the same order, in both languages", () => {
+    const slugs = (language: "fr" | "en") => readingOrder(docPagesFor(language)).map((page) => page.slug);
+    expect(slugs("fr")).toEqual(slugs("en"));
+    expect(docPagesFor("fr").map((page) => page.slug)).toEqual(docPages.map((page) => page.slug));
+  });
+
+  it("has a French version of every build page", () => {
+    for (const page of docPagesFor("fr")) {
+      const english = docPages.find((candidate) => candidate.slug === page.slug);
+      expect(page.markdown, `docs/fr/${page.slug || "README"}.md`).not.toBe(english?.markdown);
+    }
+  });
+
+  it("resolves repository links from the French folder", () => {
+    expect(resolveDocLink("../../firmware/README.md", ["docs", "fr"])).toEqual({ kind: "external", href: "https://github.com/Pab450/chirp-shot/blob/main/firmware/README.md" });
+    expect(resolveDocLink("wiring.md#pins", ["docs", "fr"])).toEqual({ kind: "internal", to: "/docs/wiring#pins" });
   });
 });

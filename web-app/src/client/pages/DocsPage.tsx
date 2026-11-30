@@ -3,12 +3,19 @@ import Markdown, { type Components } from "react-markdown";
 import { Link, NavLink, useLocation, useParams } from "react-router";
 import remarkGfm from "remark-gfm";
 import { resolveDocLink } from "../docs/docLinks.js";
-import { docPages, readingOrder } from "../docs/docPages.js";
+import { docPagesFor, readingOrder } from "../docs/docPages.js";
+import { useLanguage, type SiteLanguage } from "../i18n/language.js";
 import { NotFoundPage } from "./NotFoundPage.js";
 
-const markdownComponents: Components = {
+const DOCS_TEXT: Record<SiteLanguage, { index: string; next: string; suffix: string; nav: string }> = {
+  en: { index: "Instructions", next: "Next:", suffix: "chirp-shot docs", nav: "Documentation" },
+  fr: { index: "Notice", next: "Suite :", suffix: "doc chirp-shot", nav: "Documentation" },
+};
+
+const markdownComponentsFor = (language: SiteLanguage): Components => ({
   a({ href = "", children }) {
-    const target = resolveDocLink(href);
+    // French pages live one folder deeper, in docs/fr/.
+    const target = resolveDocLink(href, language === "fr" ? ["docs", "fr"] : ["docs"]);
     return target.kind === "internal" ? (
       <Link to={target.to}>{children}</Link>
     ) : (
@@ -25,10 +32,13 @@ const markdownComponents: Components = {
       </div>
     );
   },
-};
+});
 
 export function DocsPage() {
   const { slug = "" } = useParams();
+  const { language } = useLanguage();
+  const text = DOCS_TEXT[language];
+  const docPages = docPagesFor(language);
   const { hash } = useLocation();
   const page = docPages.find((candidate) => candidate.slug === slug);
   const order = readingOrder(docPages);
@@ -37,18 +47,18 @@ export function DocsPage() {
 
   useEffect(() => {
     if (!page) return;
-    document.title = `${page.title} · chirp-shot docs`;
+    document.title = `${page.title} · ${text.suffix}`;
     if (!hash) window.scrollTo({ top: 0 });
-  }, [page, hash]);
+  }, [page, hash, text]);
 
   if (!page) return <NotFoundPage />;
 
   return (
     <div className="docs">
-      <nav className="docs__index" aria-label="Documentation">
+      <nav className="docs__index" aria-label={text.nav}>
         <p className="docs__index-title">
           <NavLink to="/docs" end>
-            Instructions
+            {text.index}
           </NavLink>
         </p>
         <ol>
@@ -60,13 +70,13 @@ export function DocsPage() {
         </ol>
       </nav>
       <article className="docs__article">
-        <Markdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+        <Markdown remarkPlugins={[remarkGfm]} components={markdownComponentsFor(language)}>
           {page.markdown}
         </Markdown>
         {next ? (
           <p className="docs__next">
             <Link to={`/docs/${next.slug}`}>
-              Next: <strong>{next.title}</strong>
+              {text.next} <strong>{next.title}</strong>
             </Link>
           </p>
         ) : null}

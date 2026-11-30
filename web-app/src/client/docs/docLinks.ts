@@ -12,7 +12,7 @@ export type ResolvedLink = { kind: "internal"; to: string } | { kind: "external"
  * Maps a link found in a docs Markdown file to where it should go in the web app.
  * Links between docs pages stay in the app; links to other repo folders open on GitHub.
  */
-export function resolveDocLink(href: string): ResolvedLink {
+export function resolveDocLink(href: string, folder: readonly string[] = ["docs"]): ResolvedLink {
   if (/^(https?:|mailto:)/i.test(href)) return { kind: "external", href };
   if (href.startsWith("#")) return { kind: "internal", to: href };
 
@@ -23,8 +23,8 @@ export function resolveDocLink(href: string): ResolvedLink {
     return { kind: "internal", to: `/docs${slug ? `/${slug}` : ""}${hash}` };
   }
 
-  // Anything else is a repository path relative to docs/, e.g. "../firmware/README.md".
-  return { kind: "external", href: repositoryUrl(href, ["docs"]) };
+  // Anything else is a repository path relative to the docs folder, e.g. "../firmware/README.md".
+  return { kind: "external", href: repositoryUrl(href, folder) };
 }
 
 /** GitHub URL of a path relative to a repository folder. It cannot climb above the repository root. */

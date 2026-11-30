@@ -376,7 +376,7 @@ code {
   display: grid;
   align-content: start;
   gap: var(--space-1);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4);
   border: 2px solid var(--ink);
   border-radius: var(--radius);
   text-decoration: none;
@@ -387,7 +387,8 @@ code {
 
 .door__title {
   font-family: var(--display);
-  font-size: 1.375rem;
+  /* Scales with the column so French titles stay on one line on laptop screens. */
+  font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
   font-weight: 800;
   line-height: 1.1;
 }

@@ -1,6 +1,6 @@
 # Documentation
 
-This folder explains how to build a chirp-shot bird feeder. Read the pages in this order:
+This folder explains how to build a chirp-shot bird feeder. [Version française](fr/README.md). Read the pages in this order:
 
 1. [Hardware](hardware.md): the parts to buy, their prices and their dimensions.
 2. [Wiring](wiring.md): how to connect the solar panel, the battery, the power modules, the camera board and the motion sensor.

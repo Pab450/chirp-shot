@@ -104,9 +104,9 @@ export const SITE_TEXT: Record<SiteLanguage, SiteText> = {
     doors: {
       label: "Par où commencer",
       haveTitle: "J'ai une mangeoire",
-      haveText: "L'installer en 8 étapes simples",
-      buildTitle: "Je veux en construire une",
-      buildText: "Pièces, câblage, fichiers 3D, firmware (en anglais)",
+      haveText: "L'installer en 8 étapes",
+      buildTitle: "Je la fabrique",
+      buildText: "Pièces, câblage, fichiers 3D",
     },
     source: "Le code sur GitHub",
     variety: "Open source · Auto-hébergée · Imprimée en 3D en PETG",
@@ -144,7 +144,7 @@ export const SITE_TEXT: Record<SiteLanguage, SiteText> = {
       ["Impression PETG, au fablab", "5–15 €"],
     ],
     weight: "Poids net ≈ 300 g · Prix 2026, à titre indicatif",
-    partsLink: "Liste complète des pièces (en anglais)",
+    partsLink: "Liste complète des pièces",
     repoTitle: "Tout est dans un seul dépôt",
     folders: {
       firmware: "Le code Arduino de l'ESP32-CAM : veille, réveil, photo, envoi.",
