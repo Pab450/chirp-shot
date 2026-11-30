@@ -7,6 +7,11 @@ This folder explains how to build a chirp-shot bird feeder. Read the pages in th
 3. [Waterproofing](waterproofing.md): how to keep the electronics dry outdoors.
 4. [Assembly](assembly.md): printing, soldering, focus tuning, Wi-Fi setup, mounting and the final checklist.
 
+The feeder's owner does not need any of this. Their guide is short and non-technical, in two languages:
+
+- [Owner's guide in English](guide/en/setup.md): set up, every day, troubleshooting.
+- [Guide de l'utilisateur en français](guide/fr/installation.md) : installation, au quotidien, dépannage.
+
 The other parts of the project have their own documentation:
 
 - [Firmware](../firmware/README.md): the code that runs on the camera board.

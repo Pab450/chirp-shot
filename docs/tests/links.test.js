@@ -30,7 +30,9 @@ function countH1(markdown) {
   return removeCode(markdown).split('\n').filter((line) => /^# \S/.test(line)).length;
 }
 
-const markdownFiles = readdirSync(docsDir).filter((name) => name.endsWith('.md'));
+// Every Markdown file in docs/ and its subfolders (the user guide lives in guide/<language>/).
+const markdownFiles = readdirSync(docsDir, { recursive: true })
+  .filter((name) => name.endsWith('.md') && !name.startsWith('node_modules'));
 
 test('docs folder contains Markdown files', () => {
   assert.ok(markdownFiles.length >= 5, `found only ${markdownFiles.join(', ')}`);
