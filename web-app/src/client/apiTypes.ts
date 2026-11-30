@@ -1,22 +1,14 @@
-export type Settings = {
-  whatsappGroupId: string;
-  cooldownMinutes: number;
-  detectionEnabled: boolean;
-  minBirdScore: number;
-  messageLanguage: "fr" | "en";
-  captionTemplate: string;
-  timeZone: string;
-};
+// The server owns these shapes: importing its types (erased at build time) keeps both sides in step.
+import type { Sighting } from "../server/photos/sightingJournal.js";
+import type { WhatsAppGroup, WhatsAppState } from "../server/whatsapp/messenger.js";
 
-export type WhatsAppState = "connecting" | "waiting-for-scan" | "connected" | "disconnected";
+export type { Settings } from "../server/settings/settings.js";
+export type { Sighting, SightingResult } from "../server/photos/sightingJournal.js";
+export type { WhatsAppGroup, WhatsAppState };
+
+/** GET /api/admin/whatsapp: the route turns the raw QR payload into an image. */
 export type WhatsAppStatus = { state: WhatsAppState; qrImage: string | null };
-export type WhatsAppGroup = { id: string; name: string };
-
-export type SightingResult =
-  | { status: "sent"; birdScore: number | null }
-  | { status: "skipped"; reason: "cooldown" | "no-bird" | "no-group" | "whatsapp-offline" }
-  | { status: "failed"; error: string };
-export type Sighting = { receivedAt: string; photoCount: number; testMode: boolean; result: SightingResult };
+/** GET /api/feeder/status. */
 export type FeederStatus = { lastHeardAt: string | null; testModeUntil: string | null; lastSighting?: Sighting | null };
 
 export class ApiError extends Error {
