@@ -1,6 +1,7 @@
 import { Router } from "express";
 import QRCode from "qrcode";
 import { requireAdmin } from "../auth/adminSession.js";
+import { GROUP_MESSAGES } from "../../shared/groupMessages.js";
 import { settingsSchema } from "../settings/settings.js";
 import type { SettingsStore } from "../settings/settingsStore.js";
 import type { Messenger } from "../whatsapp/messenger.js";
@@ -36,12 +37,12 @@ export function settingsRoutes(store: SettingsStore, messenger: Messenger): Rout
   });
 
   router.post("/whatsapp/test", async (_request, response) => {
-    const { whatsappGroupId } = store.get();
+    const { whatsappGroupId, messageLanguage } = store.get();
     if (!whatsappGroupId || messenger.status().state !== "connected") {
       response.status(409).json({ error: "Link WhatsApp and pick a group first" });
       return;
     }
-    await messenger.sendText(whatsappGroupId, "chirp-shot test message: the feeder can post to this group.");
+    await messenger.sendText(whatsappGroupId, GROUP_MESSAGES[messageLanguage].testText);
     response.status(204).end();
   });
 

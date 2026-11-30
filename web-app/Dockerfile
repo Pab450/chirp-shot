@@ -20,6 +20,7 @@ COPY --from=build --chown=node:node /repo/web-app/node_modules ./node_modules
 COPY --from=build --chown=node:node /repo/web-app/dist ./dist
 COPY --from=build --chown=node:node /repo/web-app/src/server ./src/server
 COPY --from=build --chown=node:node /repo/web-app/src/scripts ./src/scripts
+COPY --from=build --chown=node:node /repo/web-app/src/shared ./src/shared
 RUN mkdir -p /app/data && chown node:node /app/data
 USER node
 VOLUME ["/app/data"]

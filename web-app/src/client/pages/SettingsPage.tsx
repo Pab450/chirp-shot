@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type SubmitEvent } from "react";
+import { GROUP_MESSAGES, type MessageLanguage } from "../../shared/groupMessages.js";
 import { FeederPanel } from "../components/FeederPanel.js";
 import { api, ApiError, type Settings, type WhatsAppGroup, type WhatsAppStatus } from "../api.js";
 
@@ -278,6 +279,20 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           aria-invalid={fieldErrors["cooldownMinutes"] ? true : undefined}
         />
         <FieldError message={fieldErrors["cooldownMinutes"]} />
+        <label htmlFor="message-language">Message language</label>
+        <select
+          id="message-language"
+          value={settings.messageLanguage}
+          onChange={(event) => {
+            const next = event.target.value as MessageLanguage;
+            const untouched = settings.captionTemplate === GROUP_MESSAGES[settings.messageLanguage].defaultCaption;
+            // A caption the owner never edited follows the language; a custom one stays.
+            setSettings({ ...settings, messageLanguage: next, captionTemplate: untouched ? GROUP_MESSAGES[next].defaultCaption : settings.captionTemplate });
+          }}
+        >
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
         <label htmlFor="caption">Caption</label>
         <input
           id="caption"

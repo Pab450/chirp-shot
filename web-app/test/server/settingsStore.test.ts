@@ -57,6 +57,7 @@ describe("settingsSchema", () => {
     ["an empty caption", { captionTemplate: "   " }],
     ["a huge caption", { captionTemplate: "x".repeat(201) }],
     ["an unknown time zone", { timeZone: "Nowhere" }],
+    ["an unknown message language", { messageLanguage: "de" }],
   ])("rejects %s", (_name, override) => {
     expect(settingsSchema.safeParse({ ...defaultSettings, ...override }).success).toBe(false);
   });

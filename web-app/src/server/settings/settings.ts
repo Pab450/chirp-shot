@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { GROUP_MESSAGES, MESSAGE_LANGUAGES } from "../../shared/groupMessages.js";
 
 function isValidTimeZone(timeZone: string): boolean {
   try {
@@ -17,6 +18,8 @@ export const settingsSchema = z.object({
   detectionEnabled: z.boolean(),
   /** Minimum detector confidence (0 to 1) to accept a photo as a bird. */
   minBirdScore: z.number().min(0.05).max(1),
+  /** Language of everything posted to the group. */
+  messageLanguage: z.enum(MESSAGE_LANGUAGES),
   /** Caption sent with the photo. "{time}" is replaced by the local time of the visit. */
   captionTemplate: z.string().trim().min(1).max(200),
   timeZone: z.string().refine(isValidTimeZone, "must be an IANA time zone, e.g. Europe/Paris"),
@@ -29,6 +32,7 @@ export const defaultSettings: Settings = {
   cooldownMinutes: 10,
   detectionEnabled: true,
   minBirdScore: 0.6,
-  captionTemplate: "New visitor at the feeder, {time}",
+  messageLanguage: "en",
+  captionTemplate: GROUP_MESSAGES.en.defaultCaption,
   timeZone: "UTC",
 };

@@ -2,6 +2,7 @@ import type { Logger } from "pino";
 import type { BirdDetector } from "../detection/birdDetector.js";
 import type { SettingsStore } from "../settings/settingsStore.js";
 import type { Messenger } from "../whatsapp/messenger.js";
+import { GROUP_MESSAGES } from "../../shared/groupMessages.js";
 import { buildCaption } from "./caption.js";
 import { pickSharpest } from "./sharpness.js";
 import type { SightingJournal, SightingResult } from "./sightingJournal.js";
@@ -94,7 +95,7 @@ export class SightingProcessor {
     }
 
     const caption = testMode
-      ? buildCaption("Test photo from the feeder, {time}", receivedAt, config.timeZone)
+      ? buildCaption(GROUP_MESSAGES[config.messageLanguage].testCaption, receivedAt, config.timeZone)
       : buildCaption(config.captionTemplate, receivedAt, config.timeZone);
     await messenger.sendImage(config.whatsappGroupId, best, caption);
     // Test photos do not start the cooldown: the first real bird after the test still gets posted.

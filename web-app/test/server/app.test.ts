@@ -205,6 +205,9 @@ describe("HTTP API", () => {
       const agent = await signIn();
       await agent.post("/api/admin/whatsapp/test").expect(204);
       expect(messenger.sentTexts).toEqual([{ groupId: "123-456@g.us", text: expect.stringContaining("test message") as string }]);
+      await settings.save({ ...settings.get(), messageLanguage: "fr" });
+      await agent.post("/api/admin/whatsapp/test").expect(204);
+      expect(messenger.sentTexts[1]?.text).toBe("Message de test chirp-shot : la mangeoire peut écrire dans ce groupe.");
       await settings.save({ ...settings.get(), whatsappGroupId: "" });
       await agent.post("/api/admin/whatsapp/test").expect(409);
     });

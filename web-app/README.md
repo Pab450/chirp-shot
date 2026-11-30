@@ -86,7 +86,7 @@ The app reads environment variables from `.env`. See [`.env.example`](.env.examp
 | `COOKIE_SECURE` | no | `true` in production | Set `false` only for plain HTTP on a trusted LAN. |
 | `TRUST_PROXY` | no | `false` | Set `true` behind a reverse proxy (Caddy, nginx). |
 
-The settings page writes `DATA_DIR/settings.json`: group, cooldown, detection on or off, threshold, caption template, time zone.
+The settings page writes `DATA_DIR/settings.json`: group, cooldown, detection on or off, threshold, message language (French or English), caption template, time zone.
 
 ## Reach the server from the feeder
 

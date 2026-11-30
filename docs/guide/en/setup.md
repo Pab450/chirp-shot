@@ -60,7 +60,7 @@ Tip: birds like sunflower seeds and wild bird seed mixes. Avoid bread and salty 
 
 1. On the feeder's website, tap **Start the test**.
 2. Wave your hand in front of the small white dome.
-3. Wait one minute. The photo "Test photo from the feeder" arrives in your WhatsApp group.
+3. Wait one minute. A test photo arrives in your WhatsApp group.
 
 Test mode lasts 10 minutes. It sends a photo for each movement, even with no bird.
 

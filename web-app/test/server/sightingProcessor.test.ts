@@ -102,6 +102,14 @@ describe("SightingProcessor", () => {
       expect(messenger.sentImages.map((image) => image.caption)).toEqual(["Test photo from the feeder, 09:00", "Test photo from the feeder, 09:00"]);
     });
 
+    it("writes the test caption in the message language", async () => {
+      await settings.save({ ...settings.get(), messageLanguage: "fr" });
+      const processor = processorWith(0);
+      processor.startTestMode();
+      await processor.enqueue(photos);
+      expect(messenger.sentImages[0]?.caption).toBe("Photo de test de la mangeoire, 09:00");
+    });
+
     it("ends by itself and does not start the cooldown", async () => {
       const processor = processorWith(0.9);
       processor.startTestMode();

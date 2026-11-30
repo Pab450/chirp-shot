@@ -39,7 +39,7 @@ const renderAt = (path: string) =>
     </LanguageProvider>,
   );
 
-const settings = { whatsappGroupId: "", cooldownMinutes: 10, detectionEnabled: true, minBirdScore: 0.6, captionTemplate: "Bird at {time}", timeZone: "UTC" };
+const settings = { whatsappGroupId: "", cooldownMinutes: 10, detectionEnabled: true, minBirdScore: 0.6, messageLanguage: "en", captionTemplate: "Bird at {time}", timeZone: "UTC" };
 
 describe("home page", () => {
   beforeEach(() => {
@@ -168,6 +168,20 @@ describe("settings page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
     expect(await screen.findByText("must be an IANA time zone")).toBeTruthy();
     expect(screen.getByLabelText("Time zone").getAttribute("aria-invalid")).toBe("true");
+  });
+
+  it("switches an untouched caption with the message language, and keeps a custom one", async () => {
+    routes["GET /api/auth/session"] = { status: 200, body: { signedIn: true } };
+    routes["GET /api/admin/settings"] = { status: 200, body: { ...settings, captionTemplate: "New visitor at the feeder, {time}" } };
+    routes["GET /api/admin/whatsapp"] = { status: 200, body: { state: "connected", qrImage: null } };
+    routes["GET /api/admin/whatsapp/groups"] = { status: 200, body: [] };
+    routes["GET /api/feeder/status"] = { status: 200, body: { lastHeardAt: null, testModeUntil: null } };
+    renderAt("/settings");
+    fireEvent.change(await screen.findByLabelText("Message language"), { target: { value: "fr" } });
+    expect(screen.getByLabelText<HTMLInputElement>("Caption").value).toBe("Nouveau visiteur à la mangeoire, {time}");
+    fireEvent.change(screen.getByLabelText("Caption"), { target: { value: "Coucou {time}" } });
+    fireEvent.change(screen.getByLabelText("Message language"), { target: { value: "en" } });
+    expect(screen.getByLabelText<HTMLInputElement>("Caption").value).toBe("Coucou {time}");
   });
 
   it("returns to the sign-in form when the session expires", async () => {

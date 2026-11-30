@@ -60,7 +60,7 @@ Conseil : les oiseaux aiment les graines de tournesol et les mélanges pour oise
 
 1. Sur le site de la mangeoire, touchez **Lancer le test**.
 2. Passez la main devant le petit dôme blanc.
-3. Attendez une minute. La photo « Test photo from the feeder » arrive dans votre groupe WhatsApp.
+3. Attendez une minute. Une photo de test arrive dans votre groupe WhatsApp.
 
 Le mode test dure 10 minutes. Il envoie une photo à chaque mouvement, même sans oiseau.
 

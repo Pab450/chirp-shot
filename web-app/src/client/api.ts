@@ -3,6 +3,7 @@ export type Settings = {
   cooldownMinutes: number;
   detectionEnabled: boolean;
   minBirdScore: number;
+  messageLanguage: "fr" | "en";
   captionTemplate: string;
   timeZone: string;
 };
