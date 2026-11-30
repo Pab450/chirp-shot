@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T18:13:51+00:00",
+  "generatedAt": "2026-11-30T19:26:09+00:00",
   "title": "Design System: chirp-shot",
   "extensions": {
     "colorMeta": {
@@ -226,6 +226,10 @@
       "mono": {
         "displayName": "Mono",
         "purpose": "Code, folder names."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "The owner guide reading column: 19px at line-height 1.65, read on a phone."
       }
     },
     "shadows": [
@@ -262,23 +266,63 @@
         "name": "millet-rule",
         "value": "3px solid var(--millet)",
         "purpose": "Above docs h2 sections; 2px on the leaf repository strip folders."
+      },
+      {
+        "name": "crimp",
+        "value": "mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%",
+        "purpose": "Heat-seal teeth at the bottom of the packet front. The footer uses the same mask from 135deg at top. These two edges only."
+      },
+      {
+        "name": "footer-hairline",
+        "value": "1px solid color-mix(in oklab, var(--paper) 25%, var(--ink))",
+        "purpose": "Separates the footer small print from the seal line."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "All transitions and the window entrance."
+        "purpose": "All transitions and gestures unless noted."
       },
       {
         "name": "window-open",
         "value": "900ms clip-path inset(46% round 40%) to inset(0)",
-        "purpose": "The one entrance: the die-cut window opens on load. Reduced motion shows it open."
+        "purpose": "The die-cut window opens once on load."
+      },
+      {
+        "name": "page-turn",
+        "value": "old: 160ms ease-in fade and -12px lift; new: 420ms clip-path inset(0 0 100% 0) to inset(0) with an 18px settle",
+        "purpose": "React <ViewTransition update=\"page-turn\"> around <main>. The packet turns over along its seal; fold strip and footer stay still."
+      },
+      {
+        "name": "peck",
+        "value": "520ms rotate 0 / 18deg / 4deg / 16deg / 0, origin 30% 80%",
+        "purpose": "The bird mark pecks on brand hover or focus."
+      },
+      {
+        "name": "stamp",
+        "value": "280ms from scale(1.25) rotate(-6deg) to none",
+        "purpose": "A rail chip is stamped when its guide step is ticked."
+      },
+      {
+        "name": "listen",
+        "value": "1.6s infinite, ring scale 0.6 to 1.9 while fading out",
+        "purpose": "Breathing ring around a leaf dot, only while test mode runs."
+      },
+      {
+        "name": "card-tilt",
+        "value": "rotate(-2deg) to rotate(0) in 300ms on hover",
+        "purpose": "The arrival message card straightens when pointed at."
       },
       {
         "name": "button-state",
         "value": "160ms",
-        "purpose": "Button colour and 1px press transitions."
+        "purpose": "Button and door colour, and the 1px button press."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "view transitions none; listening ring hidden; all other animations and transitions 1ms",
+        "purpose": "Every gesture stops under prefers-reduced-motion."
       },
       {
         "name": "model",
@@ -290,12 +334,12 @@
       {
         "name": "stack",
         "value": "960px",
-        "purpose": "Two-column grids collapse; window becomes 1 / 1; docs index stops sticking."
+        "purpose": "Two-column grids (packet front, arrival, packet back, docs) collapse; window becomes 1 / 1; docs index stops sticking."
       },
       {
         "name": "narrow",
         "value": "560px",
-        "purpose": "Fold shows the bird mark only; folders go to one column; step numerals shrink."
+        "purpose": "Fold hides the brand name and GitHub link; doors, last-visit block and folders stack; step numerals shrink."
       }
     ],
     "containers": [
@@ -304,12 +348,20 @@
         "value": "88rem"
       },
       {
+        "name": "arrival-card",
+        "value": "26rem"
+      },
+      {
         "name": "docs",
         "value": "76rem"
       },
       {
         "name": "docs-article",
         "value": "70ch"
+      },
+      {
+        "name": "guide",
+        "value": "46rem"
       },
       {
         "name": "sheet",
@@ -336,14 +388,19 @@
         "weights": "300 900"
       }
     ],
-    "themeColor": "#F2C230"
+    "themeColor": "#F2C230",
+    "iconography": {
+      "stepPictograms": "Inline SVG, 48px grid, 2.5px round stroke and joins, currentColor fills with paper cut-outs, set in leaf.",
+      "checkIcon": "24px grid, 3px round stroke, current text colour.",
+      "birdMark": "One-shape perched bird, 32px grid, currentColor with a millet eye."
+    }
   },
   "components": [
     {
       "name": "Ink Button",
       "kind": "button",
       "refersTo": "button-ink",
-      "description": "Primary action, e.g. \"Build one\" and \"Save settings\".",
+      "description": "Primary action, e.g. \"Save settings\" and \"Start the test\".",
       "html": "<div class=\"ds-ground\"><button class=\"ds-btn ds-btn-ink\">Build one</button> <button class=\"ds-btn ds-btn-ink\" disabled>Saving…</button></div>",
       "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--millet); padding:1.5rem; display:flex; gap:0.75rem; } .ds-btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.5rem; border:2px solid var(--ink); border-radius:999px; font:700 1rem/1 var(--text); text-decoration:none; cursor:pointer; transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out); } .ds-btn:active:not(:disabled) { transform:translateY(1px); } .ds-btn:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; } .ds-btn:disabled { cursor:not-allowed; border-color:var(--ink-rule); background:transparent; color:var(--ink-soft); } .ds-btn-ink { background:var(--ink); color:var(--millet); } .ds-btn-ink:hover:not(:disabled) { background:var(--leaf); border-color:var(--leaf); color:var(--paper); }"
     },
@@ -351,7 +408,7 @@
       "name": "Line Button",
       "kind": "button",
       "refersTo": "button-line",
-      "description": "Secondary action, e.g. \"Source on GitHub\" and \"Send a test message\".",
+      "description": "Secondary action, e.g. \"Send a test message\" and \"Stop the test\".",
       "html": "<div class=\"ds-ground\"><button class=\"ds-btn ds-btn-line\">Source on GitHub</button></div>",
       "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--millet); padding:1.5rem; } .ds-btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.5rem; border:2px solid var(--ink); border-radius:999px; font:700 1rem/1 var(--text); text-decoration:none; cursor:pointer; transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out); } .ds-btn:active:not(:disabled) { transform:translateY(1px); } .ds-btn:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; } .ds-btn:disabled { cursor:not-allowed; border-color:var(--ink-rule); background:transparent; color:var(--ink-soft); } .ds-btn-line { background:transparent; color:var(--ink); } .ds-btn-line:hover:not(:disabled) { background:var(--ink); color:var(--paper); }"
     },
@@ -375,9 +432,9 @@
       "name": "Fold Strip",
       "kind": "nav",
       "refersTo": "fold",
-      "description": "Top navigation drawn as the packet top fold with a perforated edge.",
-      "html": "<header class=\"ds-fold\"><a class=\"ds-fold-brand\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M8 19c0-5 3.6-9 8.5-9 3.1 0 5.4 1.6 6.5 4l3 1-3 1.4c-.6 4.3-4.2 7.6-8.7 7.6H8z\" fill=\"currentColor\"/><circle cx=\"19.5\" cy=\"14.2\" r=\"1.3\" fill=\"#172235\"/><path d=\"M13 23.2v3.3M17 23.2v3.3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span>chirp-shot</span></a><ul class=\"ds-fold-links\"><li><a href=\"#\" aria-current=\"page\">Docs</a></li><li><a href=\"#\">Settings</a></li><li><a href=\"#\">GitHub</a></li></ul></header>",
-      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-fold { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.75rem clamp(1rem, 4vw, 3rem); background:var(--ink); color:var(--paper); border-bottom:2px dashed color-mix(in oklab, var(--millet) 70%, var(--ink)); font-family:var(--text); } .ds-fold-brand { display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--display); font-weight:800; font-size:1.125rem; text-decoration:none; color:var(--millet); } .ds-fold-links { display:flex; gap:clamp(0.75rem, 3vw, 2rem); margin:0; padding:0; list-style:none; font-weight:600; font-size:0.95rem; } .ds-fold-links a { color:inherit; text-decoration:none; padding-block:0.25rem; border-bottom:2px solid transparent; } .ds-fold-links a:hover, .ds-fold-links a[aria-current='page'] { border-bottom-color:var(--millet); } .ds-fold a:focus-visible { outline:3px solid var(--millet); outline-offset:3px; border-radius:4px; }"
+      "description": "Top navigation drawn as the packet top fold with a perforated edge, ending in the FR | EN switch. The bird pecks on brand hover.",
+      "html": "<header class=\"ds-fold\"><a class=\"ds-fold-brand\" href=\"#\"><svg class=\"ds-bird\" width=\"28\" height=\"28\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M8 19c0-5 3.6-9 8.5-9 3.1 0 5.4 1.6 6.5 4l3 1-3 1.4c-.6 4.3-4.2 7.6-8.7 7.6H8z\" fill=\"currentColor\"/><circle cx=\"19.5\" cy=\"14.2\" r=\"1.3\" fill=\"#172235\"/><path d=\"M13 23.2v3.3M17 23.2v3.3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span>chirp-shot</span></a><ul class=\"ds-fold-links\"><li><a href=\"#\" aria-current=\"page\">Guide</a></li><li><a href=\"#\">Build</a></li><li><a href=\"#\">Settings</a></li><li><a href=\"#\">GitHub</a></li></ul><div class=\"ds-lang\" role=\"group\" aria-label=\"Language\"><button type=\"button\" aria-pressed=\"true\">FR</button><button type=\"button\" aria-pressed=\"false\">EN</button></div></header>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-fold { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.75rem clamp(1rem, 4vw, 3rem); background:var(--ink); color:var(--paper); border-bottom:2px dashed color-mix(in oklab, var(--millet) 70%, var(--ink)); font-family:var(--text); } .ds-fold-brand { display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--display); font-weight:800; font-size:1.125rem; text-decoration:none; color:var(--millet); } .ds-fold-links { display:flex; margin-left:auto !important; gap:clamp(0.75rem, 3vw, 2rem); margin:0; padding:0; list-style:none; font-weight:600; font-size:0.95rem; } .ds-fold-links a { color:inherit; text-decoration:none; padding-block:0.25rem; border-bottom:2px solid transparent; } .ds-fold-links a:hover, .ds-fold-links a[aria-current='page'] { border-bottom-color:var(--millet); } .ds-fold a:focus-visible { outline:3px solid var(--millet); outline-offset:3px; border-radius:4px; } .ds-lang { display:inline-grid; grid-auto-flow:column; border:2px solid color-mix(in oklab, var(--millet) 70%, var(--ink)); border-radius:8px; overflow:hidden; } .ds-lang button { min-width:2.5rem; min-height:32px; padding:0 0.5rem; border:0; background:transparent; color:var(--paper); font:700 0.8125rem/1 var(--text); letter-spacing:0.04em; cursor:pointer; } .ds-lang button[aria-pressed='true'] { background:var(--millet); color:var(--ink); } .ds-lang button:hover:not([aria-pressed='true']) { color:var(--millet); } .ds-lang button:focus-visible { outline:3px solid var(--millet); outline-offset:3px; } .ds-fold-brand:hover .ds-bird { animation:ds-peck 520ms var(--ease-out); transform-origin:30% 80%; } @keyframes ds-peck { 0%,100% { transform:rotate(0); } 30% { transform:rotate(18deg); } 45% { transform:rotate(4deg); } 60% { transform:rotate(16deg); } } @media (prefers-reduced-motion: reduce) { .ds-fold-brand:hover .ds-bird { animation:none; } }"
     },
     {
       "name": "Stamp",
@@ -404,6 +461,54 @@
       "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--millet); padding:1.5rem; color:var(--ink); font-family:var(--text); } .ds-window { margin:0; max-width:32rem; } .ds-window-stage { position:relative; aspect-ratio:16 / 10; width:100%; border-radius:40% 40% var(--radius) var(--radius) / 46% 46% var(--radius) var(--radius); background:var(--sky); box-shadow:inset 0 0 0 6px var(--ink); overflow:hidden; cursor:grab; animation:ds-window-open 900ms var(--ease-out) both; } .ds-window-stage:active { cursor:grabbing; } .ds-window-note { position:absolute; inset:0; display:grid; place-items:center; margin:0; padding:2rem; text-align:center; font-weight:600; } .ds-window-caption { margin-top:0.5rem; font-size:0.8125rem; font-weight:600; letter-spacing:0.02em; } @keyframes ds-window-open { from { clip-path:inset(46% 46% 46% 46% round 40%); } to { clip-path:inset(0 0 0 0 round 0); } } @media (prefers-reduced-motion: reduce) { .ds-window-stage { animation-duration:1ms; } }"
     },
     {
+      "name": "Doors",
+      "kind": "card",
+      "refersTo": "door-ink",
+      "description": "The two doors on the packet front: the ink door to the owner guide, the outlined door to the build docs.",
+      "html": "<nav class=\"ds-ground ds-doors\" aria-label=\"Where to start\"><a class=\"ds-door ds-door-ink\" href=\"#\"><span class=\"ds-door-title\">I have a feeder</span><span class=\"ds-door-text\">Set it up in eight steps.</span></a><a class=\"ds-door ds-door-line\" href=\"#\"><span class=\"ds-door-title\">I want to build one</span><span class=\"ds-door-text\">Parts, print, firmware, server.</span></a></nav>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--millet); padding:1.5rem; font-family:var(--text); } .ds-doors { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.75rem; } .ds-door { display:grid; align-content:start; gap:0.25rem; padding:1rem 1.5rem; border:2px solid var(--ink); border-radius:var(--radius); text-decoration:none; transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out); } .ds-door-title { font-family:var(--display); font-size:1.375rem; font-weight:800; line-height:1.1; } .ds-door-text { font-size:0.9375rem; font-weight:500; } .ds-door-ink { background:var(--ink); color:var(--millet); } .ds-door-ink .ds-door-text { color:var(--paper); } .ds-door-ink:hover { background:var(--leaf); border-color:var(--leaf); } .ds-door-line { color:var(--ink); } .ds-door-line:hover { background:var(--ink); color:var(--millet); } .ds-door-line:hover .ds-door-text { color:var(--paper); } .ds-door:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; }"
+    },
+    {
+      "name": "Message Card",
+      "kind": "card",
+      "refersTo": "message-card",
+      "description": "The arrival example: a tilted paper chat bubble that straightens on hover, with a note that says the picture is rendered.",
+      "html": "<figure class=\"ds-visit\"><div class=\"ds-visit-message\"><p class=\"ds-visit-sender\"><svg class=\"ds-bird\" width=\"22\" height=\"22\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M8 19c0-5 3.6-9 8.5-9 3.1 0 5.4 1.6 6.5 4l3 1-3 1.4c-.6 4.3-4.2 7.6-8.7 7.6H8z\" fill=\"currentColor\"/><circle cx=\"19.5\" cy=\"14.2\" r=\"1.3\" fill=\"#f2c230\"/><path d=\"M13 23.2v3.3M17 23.2v3.3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>Garden feeder</p><div class=\"ds-visit-photo\" role=\"img\" aria-label=\"Rendered example of a bird at the feeder\"></div><p class=\"ds-visit-caption\">New visitor at the feeder<time class=\"ds-visit-time\">10:42</time></p></div><figcaption class=\"ds-visit-note\">Rendered example of the camera's view.</figcaption></figure>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-visit { margin:0; max-width:26rem; padding:1.5rem; background:var(--paper); color:var(--ink); font-family:var(--text); } .ds-visit-message { padding:0.75rem; background:var(--paper); border:2px solid var(--ink); border-radius:18px 18px 18px 4px; transform:rotate(-2deg); transition:transform 300ms var(--ease-out); } .ds-visit:hover .ds-visit-message { transform:rotate(0deg); } .ds-visit-sender { display:flex; align-items:center; gap:0.5rem; margin:0 0 0.5rem; font-size:0.875rem; font-weight:700; color:var(--leaf); } .ds-visit-photo { aspect-ratio:4 / 3; border-radius:10px; background:var(--millet-pale); } .ds-visit-caption { display:flex; justify-content:space-between; align-items:baseline; gap:0.75rem; margin:0.5rem 0 0; font-size:1rem; } .ds-visit-time { font-size:0.75rem; color:var(--ink-soft); } .ds-visit-note { margin-top:1rem; font-size:0.8125rem; color:var(--ink-soft); } @media (prefers-reduced-motion: reduce) { .ds-visit-message { transition-duration:1ms; } }"
+    },
+    {
+      "name": "Guide Tabs",
+      "kind": "nav",
+      "refersTo": "guide-tabs",
+      "description": "The owner guide's three pages as one segmented strip, always on one line.",
+      "html": "<nav class=\"ds-ground\" aria-label=\"Guide pages\"><div class=\"ds-tabs\"><a href=\"#\" aria-current=\"page\">Set up</a><a href=\"#\">Every day</a><a href=\"#\">Help</a></div></nav>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--paper); padding:1rem; color:var(--ink); font-family:var(--text); } .ds-tabs { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); max-width:30rem; border:2px solid var(--ink); border-radius:12px; overflow:hidden; } .ds-tabs a { display:grid; place-items:center; min-height:48px; padding:0.5rem; font-size:0.9375rem; font-weight:700; line-height:1.2; text-align:center; text-decoration:none; color:var(--ink); } .ds-tabs a + a { border-left:2px solid var(--ink); } .ds-tabs a[aria-current='page'] { background:var(--ink); color:var(--millet); } .ds-tabs a:focus-visible { outline:3px solid var(--leaf); outline-offset:-5px; }"
+    },
+    {
+      "name": "Step Rail",
+      "kind": "custom",
+      "refersTo": "rail",
+      "description": "Sticky millet band of step chips: ink is current, leaf is done, a ticked chip is stamped.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Steps\"><ol><li><a class=\"ds-chip ds-chip-done\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12.5l4.5 4.5L19.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-vh\">Step 1, done</span></a></li><li><a class=\"ds-chip ds-chip-done\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12.5l4.5 4.5L19.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-vh\">Step 2, done</span></a></li><li><a class=\"ds-chip ds-chip-current\" href=\"#\" aria-current=\"step\">3</a></li><li><a class=\"ds-chip\" href=\"#\">4</a></li><li><a class=\"ds-chip\" href=\"#\">5</a></li><li><a class=\"ds-chip\" href=\"#\">6</a></li><li><a class=\"ds-chip\" href=\"#\">7</a></li><li><a class=\"ds-chip\" href=\"#\">8</a></li></ol></nav>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-rail { padding:0.75rem 1rem; background:var(--millet); color:var(--ink); } .ds-rail ol { display:grid; grid-template-columns:repeat(8, minmax(0, 1fr)); gap:clamp(0.25rem, 1.5vw, 0.5rem); margin:0; padding:0; list-style:none; } .ds-chip { display:grid; place-items:center; height:2.75rem; border:2px solid var(--ink); border-radius:10px; font-family:var(--display); font-size:1.125rem; font-weight:800; text-decoration:none; color:var(--ink); } .ds-chip-current { background:var(--ink); color:var(--millet); } .ds-chip-done { background:var(--leaf); border-color:var(--leaf); color:var(--paper); animation:ds-stamp 280ms var(--ease-out); } .ds-chip:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; } .ds-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; } @keyframes ds-stamp { from { transform:scale(1.25) rotate(-6deg); } to { transform:none; } } @media (prefers-reduced-motion: reduce) { .ds-chip-done { animation:none; } }"
+    },
+    {
+      "name": "Test Panel",
+      "kind": "custom",
+      "refersTo": "test-panel",
+      "description": "Millet live-test panel in the guide; the listening ring breathes only while the test runs. In settings it becomes a ruled section.",
+      "html": "<section class=\"ds-test\" aria-live=\"polite\"><p class=\"ds-test-contact\"><span>Last contact</span><strong>2 min ago</strong></p><p class=\"ds-test-state\"><span class=\"ds-listen\" aria-hidden=\"true\"></span>Listening. Wave your hand in front of the feeder.</p><button class=\"ds-btn-large\" type=\"button\">Stop the test</button></section>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-test { max-width:30rem; padding:1.5rem; background:var(--millet); border-radius:var(--radius); color:var(--ink); font-family:var(--text); font-size:1.1875rem; } .ds-test-contact { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; margin:0; padding-bottom:0.75rem; border-bottom:2px solid var(--ink); } .ds-test-contact strong { font-family:var(--display); font-size:1.375rem; } .ds-test-state { margin:0.75rem 0 0; font-weight:600; } .ds-listen { position:relative; display:inline-block; width:0.75rem; height:0.75rem; margin-right:0.5rem; border-radius:50%; background:var(--leaf); } .ds-listen::after { content:''; position:absolute; inset:-4px; border:2px solid var(--leaf); border-radius:50%; animation:ds-listen 1.6s var(--ease-out) infinite; } @keyframes ds-listen { from { transform:scale(0.6); opacity:1; } to { transform:scale(1.9); opacity:0; } } .ds-btn-large { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:56px; margin-top:1rem; padding:0 1.5rem; border:2px solid var(--ink); border-radius:999px; background:transparent; color:var(--ink); font:700 1.125rem/1 var(--text); cursor:pointer; transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out); } .ds-btn-large:hover { background:var(--ink); color:var(--millet); } .ds-btn-large:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; } @media (prefers-reduced-motion: reduce) { .ds-listen::after { animation:none; opacity:0; } }"
+    },
+    {
+      "name": "Imprint Footer",
+      "kind": "custom",
+      "refersTo": "imprint",
+      "description": "Ink band crimped at the top: the bird seal and the packed-for-the-season line, small print under a hairline.",
+      "html": "<footer class=\"ds-imprint\"><div class=\"ds-seal\"><svg class=\"ds-bird\" width=\"36\" height=\"36\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M8 19c0-5 3.6-9 8.5-9 3.1 0 5.4 1.6 6.5 4l3 1-3 1.4c-.6 4.3-4.2 7.6-8.7 7.6H8z\" fill=\"currentColor\"/><circle cx=\"19.5\" cy=\"14.2\" r=\"1.3\" fill=\"#f2c230\"/><path d=\"M13 23.2v3.3M17 23.2v3.3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><p class=\"ds-packed\">Packed for the 2026 season. Sow it anywhere your Wi-Fi reaches.</p></div><div class=\"ds-small\"><p>MIT licence. <a href=\"#\">Read it</a>.</p><p>Self-hosted. Your photos stay at home.</p></div></footer>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-imprint { display:grid; gap:1rem; padding:calc(2rem + 7px) clamp(1rem, 4vw, 3rem) 2rem; background:var(--ink); color:var(--paper); font-family:var(--text); font-size:0.875rem; -webkit-mask:conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; mask:conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; } .ds-imprint p { margin:0; } .ds-seal { display:flex; align-items:center; gap:0.75rem; color:var(--millet); } .ds-packed { font-family:var(--display); font-size:clamp(1.125rem, 2.4vw, 1.5rem); font-weight:800; line-height:1.2; } .ds-small { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem 1.5rem; padding-top:1rem; border-top:1px solid color-mix(in oklab, var(--paper) 25%, var(--ink)); color:color-mix(in oklab, var(--paper) 82%, var(--ink)); } .ds-small a { color:inherit; text-underline-offset:0.2em; } .ds-imprint a:focus-visible { outline:3px solid var(--millet); outline-offset:3px; }"
+    },
+    {
       "name": "Price Band",
       "kind": "custom",
       "refersTo": null,
@@ -422,14 +527,15 @@
   ],
   "narrative": {
     "northStar": "The Seed Packet",
-    "overview": "**Creative North Star: \"The Seed Packet\"**\n\nchirp-shot is printed, not rendered. Every surface reads like a packet of seeds from a garden shop: flat spot-colour lithography, four inks on packet white, a die-cut window on the front and plain instructions on the back. The front promises the bird. The back tells you how to grow it. The landing page, the docs and the settings page all live in this one world: docs are the back-of-packet instructions, settings are the order form.\n\nDensity follows the packet. The front is loud and sparse: one enormous wordmark, one window, one promise, one price. The back is calm and dense: numbered steps, a contents list with ruled lines, stamped panel labels. Hierarchy comes from scale contrast alone. Nothing glows, floats or blurs. Depth is ink weight, not light.\n\nThe system refuses the dark maker landing with a spinning model beside a headline and three feature cards. The 3D model sits still in its window until the visitor drags it.",
+    "overview": "**Creative North Star: \"The Seed Packet\"**\n\nchirp-shot is printed, not rendered. Every surface reads like a packet of seeds from a garden shop: flat spot-colour lithography, four inks on packet white, a die-cut window on the front and plain instructions on the back. The front promises the bird. The back tells you how to grow it. The landing page, the docs, the owner guide and the settings page all live in this one world: docs are the back-of-packet instructions, the guide is the sowing card for the person who receives a finished feeder, settings are the order form.\n\nDensity follows the packet. The front is loud and sparse: one enormous wordmark, one window, one promise, one price, two doors. Its bottom edge is heat-sealed: a crimped row of teeth, the way a real packet is closed. The back is calm and dense: numbered steps, a contents list with ruled lines, stamped panel labels. Hierarchy comes from scale contrast alone. Nothing glows, floats or blurs. Depth is ink weight, not light.\n\nThe system refuses the dark maker landing with a spinning model beside a headline and three feature cards. The 3D model sits still in its window until the visitor drags it.",
     "keyCharacteristics": [
       "Four spot inks (millet, ink, leaf, sky) on packet white. Every other tone is a tint mixed from those inks.",
       "Scale contrast only: a wordmark up to 17rem against 13px utility labels.",
       "Printed rules (1px, 2px, 3px solid; 2px dashed perforation) carry structure instead of shadows.",
       "Stamped, outlined, uppercase panel labels that are themselves the section headings.",
       "One die-cut window, arched at the top, holding the draggable feeder on flat sky.",
-      "One entrance motion: the window opens with a clip-path reveal."
+      "Crimped heat-seal edges close the packet: under the packet front and on top of the footer.",
+      "Motion is a small set of printed gestures (the window opens, the page turns, the bird pecks, a ticked step is stamped). Each one means something, and all of them stop under reduced motion."
     ],
     "rules": [
       {
@@ -440,6 +546,11 @@
       {
         "name": "The Window Sky Rule",
         "body": "Sky blue belongs to the die-cut window. Use it nowhere else, so the window stays the one place you look through the packet.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Millet Rule",
+        "body": "Leaf is under 4.5:1 on millet. A link or a label set on millet uses ink, never leaf. Leaf links belong on paper.",
         "section": "colors"
       },
       {
@@ -454,17 +565,27 @@
       },
       {
         "name": "The Bricolage Is Printed Rule",
-        "body": "Headings, the wordmark, numerals, prices, legends and the docs index title use Bricolage. Body, buttons, labels and table cells use Figtree.",
+        "body": "Headings, the wordmark, numerals, prices, legends, door titles, rail chip numbers, the footer tagline and the docs index title use Bricolage. Body, buttons, labels, tabs and table cells use Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "The Large Print Rule",
+        "body": "The owner guide is read on a phone by people who may not see small type well. Its body is 19px (1.1875rem) at line-height 1.65, one instruction per line, and its main buttons are full width at 56px.",
         "section": "typography"
       },
       {
         "name": "The Flat Litho Rule",
-        "body": "Nothing floats. Separate things with ink rules, tint panels and colour bands. No `box-shadow` for elevation, no blur, no gradients.",
+        "body": "Nothing floats. Separate things with ink rules, tint panels and colour bands. No `box-shadow` for elevation, no blur, no visible gradients. A gradient may appear only as a mask that cuts a crimped edge; it never shows as colour.",
         "section": "elevation"
       },
       {
         "name": "The Perforation Rule",
         "body": "The fold strip ends in a 2px dashed rule (millet mixed 70% into ink), the line you tear to open the packet. Dashed rules belong to that edge only.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Crimp Rule",
+        "body": "A heat-sealed crimp closes the packet at two places only: the bottom of the packet front and the top of the footer. It is a CSS mask of conic-gradient teeth, 14px wide, with half a tooth of extra padding so no content is cut. Do not crimp other bands.",
         "section": "elevation"
       }
     ],
@@ -475,16 +596,22 @@
       "**Do** label back-of-packet panels with stamps: outlined, uppercase, 0.08em tracked, as the real section heading.",
       "**Do** show disabled controls with ink tints (Faded Ink text, Ink Rule borders and range thumb), with opacity left at 1.",
       "**Do** use leaf for focus rings (3px, 3px offset) on paper and millet, and millet for focus rings on ink and leaf bands.",
-      "**Do** keep motion to one entrance per page and honour reduced motion."
+      "**Do** set links and labels on millet in ink. Leaf links go on paper only.",
+      "**Do** keep motion to the named gestures (window opens, page turn, peck, stamp, listening ring, card tilt), give each one a meaning, and turn all of them off under reduced motion.",
+      "**Do** close the packet with a crimp at the bottom of the packet front and the top of the footer only.",
+      "**Do** draw step pictograms as flat inline SVG on a 48px grid with a 2.5px round stroke, in leaf.",
+      "**Do** label a rendered picture as a rendered example, as the arrival note does."
     ],
     "donts": [
       "**Don't** add neutral greys or new hues. Signal red (#b3261e) is for errors only.",
-      "**Don't** use `box-shadow` for elevation, blur, glass or gradients. The window's inset frame is the only shadow.",
+      "**Don't** use `box-shadow` for elevation, blur, glass or visible gradients. The window's inset frame is the only shadow. Gradients exist only as crimp masks.",
       "**Don't** auto-rotate or animate the 3D model. It moves only when dragged.",
       "**Don't** draw shapes inside the window. It is flat sky behind the model.",
       "**Don't** stretch or condense the wordmark with font-stretch. Size it with clamp() only.",
       "**Don't** use opacity to fade disabled or secondary content.",
-      "**Don't** invent photos, users, testimonials or press. The real 3D model, docs and parts list are the proof."
+      "**Don't** invent photos, users, testimonials or press. The real 3D model, docs and parts list are the proof.",
+      "**Don't** add a looping animation outside the listening state, or animate anything on a timer.",
+      "**Don't** put a second box inside a fieldset. Inside settings, nested controls get a ruled section."
     ]
   }
 }
