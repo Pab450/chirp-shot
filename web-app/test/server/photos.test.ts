@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestBirdScore, createBirdDetector } from "../../src/server/detection/birdDetector.js";
+import { bestBirdScore, createBirdDetector, loadOnceRetryingOnFailure } from "../../src/server/detection/birdDetector.js";
 import { buildCaption } from "../../src/server/photos/caption.js";
 import { looksLikeJpeg } from "../../src/server/photos/jpeg.js";
 import { measureSharpness, pickSharpest } from "../../src/server/photos/sharpness.js";
@@ -71,5 +71,23 @@ describe("bird detection", () => {
   it("propagates detector failures", async () => {
     const detector = createBirdDetector(() => Promise.reject(new Error("model missing")));
     await expect(detector.detect(Buffer.alloc(1))).rejects.toThrow("model missing");
+  });
+});
+
+describe("loadOnceRetryingOnFailure", () => {
+  it("loads once and shares the result", async () => {
+    let loads = 0;
+    const get = loadOnceRetryingOnFailure(() => Promise.resolve(++loads));
+    expect(await Promise.all([get(), get(), get()])).toEqual([1, 1, 1]);
+    expect(loads).toBe(1);
+  });
+
+  it("tries again after a failed load, e.g. no internet when the server starts", async () => {
+    let loads = 0;
+    const get = loadOnceRetryingOnFailure(() => (++loads === 1 ? Promise.reject(new Error("offline")) : Promise.resolve("model")));
+    await expect(get()).rejects.toThrow("offline");
+    expect(await get()).toBe("model");
+    expect(await get()).toBe("model");
+    expect(loads).toBe(2);
   });
 });

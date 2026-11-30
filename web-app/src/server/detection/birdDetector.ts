@@ -34,8 +34,7 @@ const RAW_THRESHOLD = 0.05;
 /** Real detector backed by transformers.js. Downloads the model once into DATA_DIR/models. */
 export function createTransformersObjectDetector(dataDir: string): { detectObjects: DetectObjects; warmUp: () => Promise<void> } {
   env.cacheDir = path.join(dataDir, "models");
-  let loading: ReturnType<typeof loadPipeline> | undefined;
-  const getPipeline = () => (loading ??= loadPipeline());
+  const getPipeline = loadOnceRetryingOnFailure(loadPipeline);
 
   return {
     warmUp: async () => {
@@ -48,6 +47,19 @@ export function createTransformersObjectDetector(dataDir: string): { detectObjec
       return objects.map(({ label, score }) => ({ label, score }));
     },
   };
+}
+
+/**
+ * Runs `load` once and shares its result. A failed load is forgotten, so the next call tries
+ * again: a server that starts before the internet box must not lose bird detection for good.
+ */
+export function loadOnceRetryingOnFailure<T>(load: () => Promise<T>): () => Promise<T> {
+  let loading: Promise<T> | undefined;
+  return () =>
+    (loading ??= load().catch((error: unknown) => {
+      loading = undefined;
+      throw error;
+    }));
 }
 
 function loadPipeline() {
