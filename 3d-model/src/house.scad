@@ -237,9 +237,10 @@ module blind_porthole_recesses() {
         cylinder(r = usb_r, h = porthole_blind_depth + window_frame_depth + 1);
 }
 
+// Teardrop, point up: the wall prints upright, and a round hole this big would overhang past 45 degrees.
 module usb_porthole_hole() {
-    translate([house_inner_x - 1, usb_hole_y, box_z + usb_hole_z]) rotate([0, 90, 0])
-        cylinder(d = usb_porthole_d, h = house_wall + window_frame_depth + 2);
+    translate([house_inner_x - 1, usb_hole_y, box_z + usb_hole_z]) rotate([90, 0, 90])
+        linear_extrude(house_wall + window_frame_depth + 2) teardrop_2d(usb_porthole_d / 2);
 }
 
 // --------------------------------------------------------------- fixings

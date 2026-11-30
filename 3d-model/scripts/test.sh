@@ -4,7 +4,8 @@
 # 1. tests/fit_checks.scad passes with the default parameters.
 # 2. The same checks fail when a parameter is broken on purpose (proves the asserts can fail).
 # 3. Every part exports to a non-empty STL that lies on the bed (z = 0) and fits the print bed.
-# 4. The assembly evaluates without errors or warnings.
+# 4. The committed STL files in stl/ have the size and volume of a fresh export, so they are not stale.
+# 5. The assembly and the Blender part file evaluate without errors or warnings.
 #
 # OpenSCAD exits 0 even when an assert fails, so this script reads its output instead.
 # Environment:
@@ -62,6 +63,9 @@ negative_cases=(
     "panel_pocket_depth=3|solar panel must stand proud of its pocket"
     "fixing_point_x=20|fixing points are too close"
     "chimney_y=-2|chimney touches the ridge board"
+    "esp32cam_wire_room=20|battery holder overlaps ESP32-CAM wires"
+    "lid_screw_length=40|lid screws bite -2 mm into the lid"
+    "drip_groove_from_eave=10|eave drip groove runs under the solar panel pocket"
 )
 for negative_case in "${negative_cases[@]}"; do
     override="${negative_case%%|*}"
@@ -85,6 +89,29 @@ else
     fail "export-stl.sh failed"
 fi
 
+# Prints: facet_count size_x size_y size_z lowest_z volume_mm3 of an ASCII STL file.
+# The volume sums the signed tetrahedra of each facet: it does not depend on how the faces are split.
+stl_stats() {
+    awk '
+        $1 == "facet" { facets++; corner = 0 }
+        $1 == "vertex" {
+            corner++
+            for (axis = 1; axis <= 3; axis++) {
+                value = $(axis + 1) + 0
+                v[corner, axis] = value
+                if (!seen || value < low[axis]) low[axis] = value
+                if (!seen || value > high[axis]) high[axis] = value
+            }
+            seen = 1
+            if (corner == 3)
+                volume += (v[1,1] * (v[2,2] * v[3,3] - v[2,3] * v[3,2]) \
+                         - v[1,2] * (v[2,1] * v[3,3] - v[2,3] * v[3,1]) \
+                         + v[1,3] * (v[2,1] * v[3,2] - v[2,2] * v[3,1])) / 6
+        }
+        END { printf "%d %.1f %.1f %.1f %.3f %.0f\n", facets, high[1] - low[1], high[2] - low[2], high[3] - low[3], low[3], volume }
+    ' "$1"
+}
+
 read -r bed_x bed_y bed_z <<< "$bed_limit"
 while read -r part; do
     [ -n "$part" ] || continue
@@ -93,20 +120,19 @@ while read -r part; do
         fail "$part.stl is missing or empty"
         continue
     fi
-    # Prints: facet_count size_x size_y size_z lowest_z
-    stats="$(awk '
-        $1 == "facet" { facets++ }
-        $1 == "vertex" {
-            for (axis = 1; axis <= 3; axis++) {
-                value = $(axis + 1) + 0
-                if (!seen || value < low[axis]) low[axis] = value
-                if (!seen || value > high[axis]) high[axis] = value
-            }
-            seen = 1
-        }
-        END { printf "%d %.1f %.1f %.1f %.3f\n", facets, high[1] - low[1], high[2] - low[2], high[3] - low[3], low[3] }
-    ' "$stl_file")"
-    read -r facets size_x size_y size_z low_z <<< "$stats"
+    read -r facets size_x size_y size_z low_z volume <<< "$(stl_stats "$stl_file")"
+    # Sizes, not bytes: another OpenSCAD version may write the same shape with other facets.
+    committed_file="$model_dir/stl/$part.stl"
+    if [ ! -s "$committed_file" ]; then
+        fail "stl/$part.stl is not committed"
+    else
+        read -r _ committed_x committed_y committed_z _ committed_volume <<< "$(stl_stats "$committed_file")"
+        # 0.01 % of the volume absorbs rounding between OpenSCAD versions, not a changed hole.
+        same_volume="$(awk -v a="$volume" -v b="$committed_volume" 'BEGIN { d = a - b; if (d < 0) d = -d; print (d <= a * 0.0001 + 1) ? "yes" : "no" }')"
+        if [ "$committed_x $committed_y $committed_z" != "$size_x $size_y $size_z" ] || [ "$same_volume" = "no" ]; then
+            fail "stl/$part.stl is stale: $committed_x x $committed_y x $committed_z mm and $committed_volume mm3, the sources give $size_x x $size_y x $size_z mm and $volume mm3. Run scripts/export-stl.sh"
+        fi
+    fi
     if [ "$facets" -eq 0 ]; then
         fail "$part.stl has no facets"
         continue
@@ -134,6 +160,14 @@ if [ "$assembly_status" -ne 0 ] || printf '%s\n' "$assembly_log" | grep -qE "ERR
     fail "assembly.scad does not evaluate cleanly"
 else
     pass "assembly.scad evaluates cleanly"
+fi
+parts_status=0
+parts_log="$("$openscad_bin" -o "$tmp_dir/assembly_parts.csg" "$model_dir/blender/assembly_parts.scad" 2>&1)" || parts_status=$?
+if [ "$parts_status" -ne 0 ] || printf '%s\n' "$parts_log" | grep -qE "ERROR|WARNING"; then
+    echo "$parts_log"
+    fail "blender/assembly_parts.scad does not evaluate cleanly"
+else
+    pass "blender/assembly_parts.scad evaluates cleanly"
 fi
 
 echo

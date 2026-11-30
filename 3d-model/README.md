@@ -29,7 +29,7 @@ Parametric OpenSCAD model of the feeder: a red cottage on a stone base, with a s
 | Roof, front | `roof_front.stl` | 176 × 70.9 × 31.3 | Charcoal | Short slope and chimney. |
 | Electronics box | `electronics_box.stl` | 110 × 59.5 × 38 | Any (hidden) | Inside 90 × 50 × 35, 3 mm walls. Camera boss, PIR, USB-C and cable holes. |
 | Box lid | `box_lid.stl` | 110 × 56 × 12.5 | Any (hidden) | Gasket groove, screw bosses. |
-| Seed tray | `seed_tray.stl` | 180 × 183 × 37.5 | Light wood | Drain holes, two fixing points, perch posts, two tabs. |
+| Seed tray | `seed_tray.stl` | 180 × 183 × 37.5 | Light wood | 2 mm drain holes (millet stays in), two fixing points, perch posts, two tabs. |
 | Perch | `perch.stl` | 176 × 35 × 12 | Walnut brown | Round bar, 45° flat underneath. |
 | USB plug | `usb_plug.stl` | 20 × 20 × 20 | Off-white | Closes the USB-C hole through the right gable window. |
 
@@ -43,7 +43,7 @@ Every part fits a 220 × 220 mm bed with a 5 mm margin. The feeder measures abou
 | Walls | 4 |
 | Infill | 50 % or more |
 | Layer height | 0.2 mm |
-| Supports | None. Every overhang is 45° or less. |
+| Supports | None. Overhangs are 45° or less. The camera opening, the house cut-out behind it and the top of the box are short bridges (33 mm at most). The USB window is a teardrop, point up. |
 | Orientation | As exported. |
 
 ## Other parts
@@ -58,7 +58,7 @@ Every part fits a 220 × 220 mm bed with a 5 mm margin. The feeder measures abou
 | 2-pin connector (JST-PH or similar) | 1 | Solar cable, so the house lifts off. |
 | Silicone sealant | 1 tube | Lid groove, pane, solar panel, cable holes. |
 | Foam cord, 2 mm (optional) | 30 cm | Replaces the silicone in the lid groove. |
-| Silica gel bags | 1 or 2 | Inside the box. Change them once or twice a year. |
+| Silica gel bags | 1 or 2, 1 g each | Inside the box, standing in the front left corner. Change them once or twice a year. |
 
 The M3 screws cut their own thread in the 2.5 mm pilot holes. Fix the boards in the box with double-sided foam tape.
 
@@ -87,7 +87,7 @@ Turn the back of the feeder to the south. The panel then faces the sun, and the 
 | Task | How |
 | --- | --- |
 | Charge over USB-C | Pull the knob on the right gable. Plug the charger through the window. |
-| Open the box | Remove the two house screws from below. Slide the house 4 mm forward and lift it. Remove the four long screws. |
+| Open the box | Pull out the USB plug first: its knob stops the house. Remove the two house screws from below. Slide the house 4 mm forward and lift it. Remove the four long screws. |
 
 ## Customise
 

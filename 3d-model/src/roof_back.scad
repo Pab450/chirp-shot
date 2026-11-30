@@ -26,6 +26,7 @@ module roof_back_shape() {
         }
         back_slope_frame() {
             panel_pocket_cut();
+            eave_drip_groove(roof_width, roof_back_length, drip_groove, drip_groove_from_eave);
             translate([roof_cable_hole[0], (roof_cable_hole[1] - ridge_y) / cos(roof_tilt), -1])
                 cylinder(d = roof_cable_hole_d, h = roof_thickness + 2);
             for (point = roof_screw_points) if (point[1] > ridge_y)

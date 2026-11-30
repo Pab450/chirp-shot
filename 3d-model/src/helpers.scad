@@ -54,6 +54,14 @@ module roof_slope_frame_inverse(tilt, ridge_y, ridge_z, towards_back) {
     else rotate([tilt, 0, 0]) mirror([0, 1, 0]) translate([0, -ridge_y, -ridge_z]) children();
 }
 
+// Drip groove under the eave of a roof slab, in its slab frame. The slab prints on its underside,
+// so the groove is a short bridge.
+// groove = [width, depth], from_eave = distance from the eave edge.
+module eave_drip_groove(width, length, groove, from_eave) {
+    translate([-width / 2 - 1, length - from_eave - groove[0], -1])
+        cube([width + 2, groove[0], groove[1] + 1]);
+}
+
 // One roof slab in its slab frame (see roof_slope_frame). The ridge end is cut by the
 // vertical plane through the ridge line (it leans by the tilt in this frame), the other
 // edges are square. The top edges get a 45 degree chamfer, except along the ridge.

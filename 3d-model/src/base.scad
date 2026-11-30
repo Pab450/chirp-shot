@@ -17,6 +17,7 @@ module base() {
         }
         box_screw_holes();
         house_screw_holes();
+        house_drain_hole();
         cable_groove();
         tray_tab_pockets();
     }
@@ -52,6 +53,10 @@ module house_screw_holes() {
     for (centre = house_screw_boss_centres)
         translate([centre[0], centre[1], 0])
             counterbored_hole_from_below(base_height, base_height - box_screw_seat, m3_clearance_d, m3_head_d);
+}
+
+module house_drain_hole() {
+    translate([house_drain[0], house_drain[1], -1]) cylinder(d = house_drain_d, h = base_height + 2);
 }
 
 // From the cable hole in the box floor to the back edge of the pad.

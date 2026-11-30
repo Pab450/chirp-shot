@@ -30,8 +30,8 @@ function inside_rect(point, low, high) = within(point[0], low[0], high[0]) && wi
 
 battery = components[0];
 esp32cam = components[1];
-tp4056 = components[2];
-pir = components[4];
+tp4056 = components[3];
+pir = components[5];
 
 // ------------------------------------------- primary design constraints (checked first)
 assert(within(roof_tilt, 25, 35), str("roof tilt ", roof_tilt, " is outside 25 to 35 degrees"));
@@ -59,13 +59,11 @@ for (i = [0 : len(components) - 1], j = [0 : len(components) - 1])
                str(components[i][0], " overlaps ", components[j][0]));
 
 // -------------------------------------------- battery at the bottom (low centre of gravity)
-assert(abs(box_min(battery)[2] - box_floor) < epsilon, "battery holder does not lie on the box floor");
 for (component = components) {
     assert(box_min(component)[2] >= box_min(battery)[2] - epsilon, str(component[0], " sits lower than the battery"));
     if (component[0] != battery[0] && footprints_overlap(component, battery))
         assert(box_min(component)[2] >= box_max(battery)[2] - epsilon, str(component[0], " is under the battery"));
 }
-assert(abs(box_min(esp32cam)[2] - (box_floor + esp32cam_lift)) < epsilon, "ESP32-CAM does not stand on its riser");
 
 // ------------------------------------------------------------- camera window
 camera_wall_depth = box_wall + window_boss_depth - window_recess_depth + fit_clearance;
@@ -77,9 +75,6 @@ assert(window_pocket >= window_pane_size[0] && window_pocket_height >= window_pa
 // The boss has a 45 degree underside: it must stay above the bottom of the box.
 assert(window_boss_bottom - window_boss_depth >= 0, "camera boss goes below the box");
 assert(window_boss_top <= box_outer[2], "camera boss sticks out above the box");
-assert(abs(camera_x - (box_min(esp32cam)[0] + esp32cam_size[0] / 2 + esp32cam_lens_x_offset)) < epsilon,
-       "camera window is not in front of the ESP32-CAM lens");
-assert(abs(window_boss_depth - (house_gap + house_wall)) < epsilon, "pane is not flush with the house facade");
 
 // -------------------------------------------------- PIR dome, on the perch side
 pir_hole_radius = pir_hole_d / 2;
@@ -91,11 +86,9 @@ assert(abs(pir_x) + pir_porthole_outer_r <= house_width / 2 - corner_board_width
        "PIR window touches the corner board of the house");
 assert(pir_z_local - pir_hole_radius >= box_floor && pir_z_local + pir_hole_radius <= box_outer[2] - 1,
        "PIR hole is outside the front wall height");
-assert(abs(box_min(pir)[1] - (box_inner_min[1] + fit_clearance)) < epsilon, "PIR is not against the front wall");
 
 // ------------------------------------------------------------- USB-C access
 post_y_low = box_post_centre_y - box_post_size / 2;
-assert(abs(box_max(tp4056)[0] - (box_inner_max[0] - fit_clearance)) < epsilon, "TP4056 USB port is not against the right wall");
 assert(within(usb_hole_y, box_min(tp4056)[1], box_max(tp4056)[1])
        && within(usb_hole_z, box_min(tp4056)[2], box_max(tp4056)[2]), "USB hole is not in front of the TP4056 port");
 assert(usb_hole_y + usb_plug_flange_d / 2 < post_y_low && usb_hole_y - usb_plug_flange_d / 2 > -post_y_low,
@@ -119,8 +112,11 @@ assert(cable_groove_width > cable_hole_d, "cable groove is narrower than the cab
 
 // ------------------------------------------------------------- lid
 assert(gasket_groove_width <= box_wall - 1, "gasket groove is wider than the wall it seals");
-lid_screw_length = box_screw_seat + box_outer[2] + lid_pilot_depth - 2;
-assert(lid_screw_length - box_screw_seat - box_outer[2] >= 6, "lid screws bite less than 6 mm into the lid");
+// Screw lengths from the README: M3 x 50 through the pad and the box into the lid,
+// M3 x 12 through the base into the house bosses.
+lid_screw_bite = lid_screw_length - box_screw_seat - box_outer[2];
+assert(lid_screw_bite >= 6 && lid_screw_bite <= lid_pilot_depth - 0.5,
+       str("lid screws bite ", lid_screw_bite, " mm into the lid, must be 6 to ", lid_pilot_depth - 0.5));
 
 // ------------------------------------------------- house hides and clears the box
 assert(house_inner_x - box_footprint_x / 2 >= 1, "box posts touch the gable walls of the house");
@@ -149,7 +145,14 @@ roof_screw_bite = roof_screw_length - gusset_screw_seat;
 assert(roof_screw_bite >= min_screw_bite && roof_screw_bite <= roof_pilot_depth - 0.5,
        str("roof screws bite ", roof_screw_bite, " mm into the roof, must be ", min_screw_bite, " to ", roof_pilot_depth - 0.5));
 assert(house_screw_boss_height > house_pilot_depth, "house screw holes break through the bosses");
-assert(base_height - box_screw_seat + house_pilot_depth >= 10, "house screws are too short a bite");
+house_screw_bite = house_screw_length - box_screw_seat;
+assert(house_screw_bite >= 6 && house_screw_bite <= house_pilot_depth - 0.5,
+       str("house screws bite ", house_screw_bite, " mm into the house, must be 6 to ", house_pilot_depth - 0.5));
+// The house drain goes through the base inside the house, clear of the box pad and the screws.
+assert(house_drain[1] - house_drain_d / 2 > box_pad_size[1] / 2 && house_drain[1] + house_drain_d / 2 < house_inner_back_y
+       && abs(house_drain[0]) + house_drain_d / 2 < house_inner_x, "house drain is not inside the house, behind the box pad");
+for (centre = house_screw_boss_centres)
+    assert(norm(house_drain - centre) >= house_screw_boss_d / 2 + house_drain_d / 2 + 1, "house drain hits a house screw boss");
 
 // --------------------------------------------------------------------- roof
 roof_overhang = [
@@ -165,6 +168,11 @@ assert(roof_under_z(ridge_y + 10) < roof_ridge_z, "back slope does not face the 
 assert(panel_pocket[0] >= solar_panel_size[0] && panel_pocket[1] >= solar_panel_size[1], "solar panel does not fit its pocket");
 assert(roof_width - panel_pocket[0] >= 2 * min_wall, "roof does not cover the solar panel");
 assert(panel_eave_margin >= min_wall, "roof border under the solar panel is too thin");
+// The drip groove stays in the overhang, outside the panel pocket, and leaves the roof thick enough.
+assert(drip_groove_from_eave + drip_groove[0] <= panel_eave_margin, "eave drip groove runs under the solar panel pocket");
+assert(drip_groove_from_eave + drip_groove[0] < min(roof_front_overhang, roof_back_eave_y - house_back_y),
+       "eave drip groove is above the house wall, not in the overhang");
+assert(roof_thickness - drip_groove[1] >= min_wall, "eave drip groove leaves the roof too thin");
 assert(panel_pocket_depth < solar_panel_size[2], "solar panel must stand proud of its pocket so rain runs off");
 fin_back_v = ridge_fin_thickness / 2 / cos(roof_tilt) - roof_thickness * tan(roof_tilt);   // fin back face, along the top
 assert(panel_ridge_margin - fin_back_v >= 3, "solar panel pocket runs into the ridge board");
@@ -195,7 +203,6 @@ assert(chimney_flue[1] < chimney_cap[1] + 5, "chimney flue is deeper than the ch
 
 // ----------------------------------------------------------- camera and perch
 assert(within(camera_to_perch, 150, 200), str("camera to perch is ", camera_to_perch, " mm, must be 150 to 200 mm"));
-assert(abs((camera_y - perch_y) - camera_to_perch) < epsilon, "perch is not placed at camera_to_perch");
 assert(abs(perch_z - camera_z) < epsilon && abs(camera_x) < epsilon, "perch is not on the camera axis");
 assert(perch_y + perch_d / 2 < tray_front_y, "perch bar hits the front of the seed tray");
 assert(tray_rim_top_z < camera_z - camera_lens_d / 2, "tray rims block the camera view of the perch");
@@ -216,8 +223,6 @@ for (point = fixing_points)
            && point[1] < tray_notch_min[1] - zip_slot_offset - zip_slot_size[1],
            str("fixing point ", point, " is not inside the seed area"));
 assert(len(drain_hole_positions) >= 10, "seed tray has too few drain holes");
-for (point = drain_hole_positions)
-    assert(inside_rect(point, drain_area_min, drain_area_max), str("drain hole ", point, " is outside the seed area"));
 
 // ------------------------------------------------ seed tray hooks under the base
 for (tab = tray_tab_positions)

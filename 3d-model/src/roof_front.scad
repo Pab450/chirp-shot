@@ -24,6 +24,7 @@ module roof_front_shape() {
             front_slope_frame() roof_slab(roof_width, roof_front_length, roof_thickness, roof_tilt, roof_edge_chamfer);
             chimney();
         }
+        front_slope_frame() eave_drip_groove(roof_width, roof_front_length, drip_groove, drip_groove_from_eave);
         front_slope_frame() for (point = roof_screw_points) if (point[1] < ridge_y)
             translate([point[0], (ridge_y - point[1]) / cos(roof_tilt), -1])
                 cylinder(d = m3_pilot_d, h = roof_pilot_depth + 1);

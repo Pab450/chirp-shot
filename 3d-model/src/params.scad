@@ -53,6 +53,9 @@ camera_fov = 66;                 // OV2640 standard lens, diagonal field of view
 
 battery_holder_size = [77, 21, 19];  // 18650 in its holder, lying along X
 tp4056_size = [26, 17, 4];           // charger, USB-C port on its +X end
+wago_size = [20.2, 13.1, 8.1];       // Wago 221-412 lever connector
+silica_sachet_size = [22, 6, 30];    // 1 g silica gel sachet, standing against the front wall
+esp32cam_wire_room = 12;             // free depth behind the ESP32-CAM pins for soldered wires and their bend
 tp4056_usb_height = 2.5;             // USB-C port centre above the board underside
 mt3608_size = [37, 16, 5];           // 5 V booster
 pir_size = [10, 12, 10];             // AM312 inside the box (board and sensor body)
@@ -109,6 +112,7 @@ box_pad_height = 8;              // raises the box (and the camera) inside the h
 box_screw_seat = 4;              // material between the screw head and the top of the pad
 cable_groove_width = 7;          // groove in the pad top, from behind the box to the cable hole
 cable_groove_depth = 5;
+house_drain_d = 3;               // lets water out of the house, at the open end of the cable groove
 
 // -------------------------------------------------------------------- house
 // A hollow shell, open at the bottom, that drops over the box and carries the roof.
@@ -148,7 +152,9 @@ roof_back_overhang = 25;         // eave past the back wall, measured in plan
 panel_clearance = 0.4;           // per side, around the solar panel
 panel_pocket_depth = 2;          // less than the panel thickness: the panel stands proud
 panel_ridge_margin = 8;          // roof between the ridge and the panel pocket, along the slope
-panel_eave_margin = 6;           // roof between the panel pocket and the eave, along the slope
+panel_eave_margin = 6;
+drip_groove = [2, 1.5];          // width and depth of the groove under each eave: rain drops off instead of running back under the roof
+drip_groove_from_eave = 3;           // roof between the panel pocket and the eave, along the slope
 ridge_fin_thickness = 10;        // ridge board, on the back half, covers the joint
 ridge_fin_height = 16;           // above the top of the roof
 ridge_fin_inset = 8;             // the ridge board stops short of the rakes
@@ -168,6 +174,8 @@ roof_back_screw_y = 55;          // plan y of the two back screws
 roof_front_screw_y = -14;        // plan y of the two front screws
 roof_pilot_depth = 5;
 roof_screw_length = 12;
+lid_screw_length = 50;           // M3 x 50, from below through the pad and the box
+house_screw_length = 12;         // M3 x 12, from below through the base into the house
 gusset_depth = 9;                // blocks inside the gables, under the roof, take the roof screws
 gusset_width = 12;
 gusset_height = 11;
@@ -185,7 +193,7 @@ tray_notch_clearance = 0.3;
 tray_tab_size = [20, 12];        // two tabs slide under the front of the base
 tray_tab_x = 30;                 // at +/- this X
 tray_tab_clearance = 0.3;
-drain_hole_d = 3;
+drain_hole_d = 2;                // small enough to keep millet seeds (about 2 mm) in the tray
 drain_hole_spacing = 14;         // also the width of the deck planks: the holes sit in the gaps
 deck_groove_width = 1.2;         // gaps between the deck planks, on top of the tray floor
 deck_groove_depth = 0.8;
@@ -244,12 +252,19 @@ pir_z_local = camera_z_local + pir_above_camera;
 pir_pos = [pir_x - pir_size[0] / 2,
            box_inner_min[1] + fit_clearance,
            pir_z_local - pir_size[2] / 2];
+// The two Wago connectors lie stacked under the PIR, the silica gel stands in the free front-left corner.
+wago_pos = [box_inner_max[0] - fit_clearance - wago_size[0], box_inner_min[1] + fit_clearance, box_floor];
+silica_pos = [box_inner_min[0] + fit_clearance, box_inner_min[1] + fit_clearance, box_floor + 1];
 components = [
     ["battery holder", battery_holder_pos, battery_holder_size],
     ["ESP32-CAM", esp32cam_pos, esp32cam_size],
+    // Kept free: the wires leave the ESP32-CAM pins towards the back.
+    ["ESP32-CAM wires", esp32cam_pos + [0, esp32cam_size[1], 0], [esp32cam_size[0], esp32cam_wire_room, esp32cam_size[2]]],
     ["TP4056", tp4056_pos, tp4056_size],
     ["MT3608", mt3608_pos, mt3608_size],
-    ["AM312 PIR", pir_pos, pir_size]
+    ["AM312 PIR", pir_pos, pir_size],
+    ["Wago connectors", wago_pos, [wago_size[0], wago_size[1], 2 * wago_size[2]]],
+    ["silica gel sachets", silica_pos, silica_sachet_size]
 ];
 esp32cam_riser = [esp32cam_pos[0], esp32cam_pos[1], box_floor - 0.01,
                   esp32cam_size[0], esp32cam_size[1], esp32cam_lift + 0.01];
@@ -407,3 +422,6 @@ part_sizes = [
     ["perch", [perch_length, perch_arm_length + perch_d / 2, perch_d]],
     ["USB plug", [usb_plug_flange_d, usb_plug_flange_d, usb_plug_length]]
 ];
+
+// Drain through the base, just behind the box pad where the cable groove ends.
+house_drain = [cable_hole_x, box_pad_size[1] / 2 + house_drain_d / 2 + 2];
