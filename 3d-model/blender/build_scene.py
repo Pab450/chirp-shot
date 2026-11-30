@@ -56,6 +56,7 @@ PARTS = {
     "box_lid": ("Hidden PETG", "#cccccc", 0.5, 0.0),
 }
 HIDDEN = {"electronics_box", "box_lid"}
+PERCH_BAR_RADIUS = 0.006  # metres, perch_d / 2 in src/params.scad
 
 
 def reset_scene():
@@ -141,7 +142,8 @@ def add_seeds(tray, perch):
 def add_blue_tit(perch):
     """A stylised blue tit, about 11 cm long, standing on the perch and facing the camera window (+Y)."""
     low, high = world_bounds(perch)
-    top = Vector(((low.x + high.x) / 2, (low.y + high.y) / 2, high.z))
+    # The bounding box also holds the arms: the bar axis is one bar radius (perch_d / 2 = 6 mm) from its front.
+    top = Vector(((low.x + high.x) / 2, low.y + PERCH_BAR_RADIUS, high.z))
     blue = material("Tit blue", "#2f6fb3", 0.55)
     yellow = material("Tit yellow", "#f2c230", 0.6)
     white = material("Tit white", "#f4f1ea", 0.6)
