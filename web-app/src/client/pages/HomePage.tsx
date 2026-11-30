@@ -41,14 +41,19 @@ export function HomePage() {
               <span className="price-band__value">≈ 50 €</span>
               <span className="price-band__label">of parts, plus printing</span>
             </p>
-            <div className="actions">
-              <Link className="button button--ink" to="/docs">
-                Build one
+            <nav className="doors" aria-label="Start here">
+              <Link className="door door--ink" to="/guide">
+                <span className="door__title">I have a feeder</span>
+                <span className="door__text">Set it up in 8 easy steps · en français aussi</span>
               </Link>
-              <a className="button button--line" href={REPOSITORY_URL}>
-                Source on GitHub
-              </a>
-            </div>
+              <Link className="door door--line" to="/docs">
+                <span className="door__title">I want to build one</span>
+                <span className="door__text">Parts, wiring, 3D files, firmware</span>
+              </Link>
+            </nav>
+            <a className="text-link text-link--ink" href={REPOSITORY_URL}>
+              Source on GitHub
+            </a>
             <p className="variety">Open source · Self-hosted · 3D printed in PETG</p>
           </div>
         </div>

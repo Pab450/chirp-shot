@@ -16,7 +16,10 @@ export function Layout() {
         <nav aria-label="Main">
           <ul className="fold__links">
             <li>
-              <NavLink to="/docs">Docs</NavLink>
+              <NavLink to="/guide">Guide</NavLink>
+            </li>
+            <li>
+              <NavLink to="/docs">Build</NavLink>
             </li>
             <li>
               <NavLink to="/settings">Settings</NavLink>

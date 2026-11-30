@@ -324,10 +324,68 @@ code {
   font-weight: 600;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
+/* The two doors: who is reading decides where they go. */
+.doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
+}
+
+.door {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.door__title {
+  font-family: var(--display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.door__text {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.door--ink {
+  background: var(--ink);
+  color: var(--millet);
+}
+
+.door--ink .door__text {
+  color: var(--paper);
+}
+
+.door--ink:hover {
+  background: var(--leaf);
+  border-color: var(--leaf);
+}
+
+.door--line {
+  color: var(--ink);
+}
+
+.door--line:hover {
+  background: var(--ink);
+  color: var(--millet);
+}
+
+.door--line:hover .door__text {
+  color: var(--paper);
+}
+
+.text-link--ink {
+  justify-self: start;
+  color: var(--ink);
 }
 
 .variety {
@@ -711,6 +769,262 @@ code {
   text-align: right;
 }
 
+/* ---------- Guide: setup steps for the owner ---------- */
+
+.guide {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: var(--space-5) var(--gutter) var(--space-8);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+}
+
+.guide__head {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+/* Three pages as one segmented strip: always one line, even on a small phone. */
+.guide__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.guide__tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.guide__tabs a + a {
+  border-left: 2px solid var(--ink);
+}
+
+.guide__tabs a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--millet);
+}
+
+.guide__language {
+  justify-self: end;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  order: -1;
+}
+
+.guide__title {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.guide__intro {
+  margin-bottom: var(--space-5);
+}
+
+.guide__intro p:last-child {
+  padding: var(--space-4) var(--space-5);
+  background: var(--millet-pale);
+  border-radius: var(--radius);
+}
+
+.guide__section h2 {
+  margin: var(--space-7) 0 var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 3px solid var(--millet);
+  font-size: 1.75rem;
+}
+
+.guide li + li {
+  margin-top: var(--space-2);
+}
+
+.guide blockquote {
+  margin: var(--space-5) 0;
+  padding: var(--space-3) var(--space-5);
+  background: var(--millet-pale);
+  border-radius: 10px;
+}
+
+.guide :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--leaf-pale);
+  border-radius: 4px;
+}
+
+/* The step rail: one chip per step, sticky under the fold strip while reading. */
+.rail {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 calc(var(--gutter) * -1) var(--space-6);
+  padding: var(--space-3) var(--gutter);
+  background: var(--millet);
+}
+
+.rail ol {
+  display: grid;
+  gap: clamp(0.25rem, 1.5vw, 0.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail__step {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.rail__step--current {
+  background: var(--ink);
+  color: var(--millet);
+}
+
+.rail__step--done {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: var(--paper);
+}
+
+.step {
+  /* Leaves room for the sticky rail when a step link scrolls here. */
+  scroll-margin-top: 5rem;
+  padding-block: var(--space-6);
+  border-top: 2px solid var(--ink);
+}
+
+.step h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+}
+
+.step__number {
+  flex: 0 0 auto;
+  font-size: 1.6em;
+  line-height: 0.8;
+  color: var(--leaf);
+}
+
+.step ol {
+  padding-left: 1.5rem;
+}
+
+.step--done h2,
+.step--done .step__number {
+  color: var(--ink-soft);
+}
+
+.step__done {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+}
+
+.step__done-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  color: var(--leaf);
+}
+
+.button--large {
+  width: 100%;
+  min-height: 56px;
+  margin-top: var(--space-4);
+  font-size: 1.125rem;
+}
+
+.guide__all-done {
+  padding: var(--space-4) var(--space-5);
+  background: var(--leaf);
+  border-radius: var(--radius);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+/* Live test panel: the one place the guide talks to the feeder. */
+.test-panel {
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  background: var(--millet);
+  border-radius: var(--radius);
+}
+
+.test-panel__contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--ink);
+}
+
+.test-panel__contact strong {
+  font-family: var(--display);
+  font-size: 1.375rem;
+}
+
+.test-panel__state {
+  margin: var(--space-3) 0 0;
+  font-weight: 600;
+}
+
+.test-panel .button--line:hover:not(:disabled) {
+  color: var(--millet);
+}
+
+/* Feeder panel in the settings */
+.feeder__last {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.feeder__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--sky);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+
+.feeder__last p {
+  margin: 0 0 var(--space-2);
+}
+
+.feeder .test-panel {
+  font-size: 1rem;
+}
+
 /* ---------- Forms (settings) ---------- */
 
 .panel-form {
@@ -937,6 +1251,11 @@ code {
 }
 
 @media (max-width: 560px) {
+  .doors,
+  .feeder__last {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .folders {
     grid-template-columns: minmax(0, 1fr);
   }

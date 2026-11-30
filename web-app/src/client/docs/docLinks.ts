@@ -24,10 +24,16 @@ export function resolveDocLink(href: string): ResolvedLink {
   }
 
   // Anything else is a repository path relative to docs/, e.g. "../firmware/README.md".
-  const segments: string[] = ["docs"];
+  return { kind: "external", href: repositoryUrl(href, ["docs"]) };
+}
+
+/** GitHub URL of a path relative to a repository folder. It cannot climb above the repository root. */
+export function repositoryUrl(href: string, folder: readonly string[]): string {
+  const [pathPart = "", anchor] = href.split("#", 2);
+  const segments = [...folder];
   for (const segment of pathPart.split("/")) {
     if (segment === "..") segments.pop();
     else if (segment && segment !== ".") segments.push(segment);
   }
-  return { kind: "external", href: `${REPOSITORY_URL}/blob/main/${segments.join("/")}${hash}` };
+  return `${REPOSITORY_URL}/blob/main/${segments.join("/")}${anchor ? `#${anchor}` : ""}`;
 }

@@ -39,11 +39,12 @@ const renderAt = (path: string) =>
 const settings = { whatsappGroupId: "", cooldownMinutes: 10, detectionEnabled: true, minBirdScore: 0.6, captionTemplate: "Bird at {time}", timeZone: "UTC" };
 
 describe("home page", () => {
-  it("shows the promise, the price and both actions without signing in", () => {
+  it("shows the promise, the price and the two doors without signing in", () => {
     renderAt("/");
     expect(screen.getByRole("heading", { level: 1, name: /chirp.shot/ })).toBeTruthy();
     expect(screen.getByText(/posts them to your WhatsApp group/)).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Build one" }).getAttribute("href")).toBe("/docs");
+    expect(screen.getByRole("link", { name: /I have a feeder/ }).getAttribute("href")).toBe("/guide");
+    expect(screen.getByRole("link", { name: /I want to build one/ }).getAttribute("href")).toBe("/docs");
     expect(screen.getByRole("link", { name: "Source on GitHub" }).getAttribute("href")).toBe("https://github.com/Pab450/chirp-shot");
     expect(screen.getByTestId("feeder-window")).toBeTruthy();
     expect(calls).toHaveLength(0);
@@ -112,6 +113,7 @@ describe("settings page", () => {
     };
     routes["GET /api/admin/settings"] = { status: 200, body: settings };
     routes["GET /api/admin/whatsapp"] = { status: 200, body: { state: "waiting-for-scan", qrImage: "data:image/png;base64,AAAA" } };
+    routes["GET /api/feeder/status"] = { status: 200, body: { lastHeardAt: null, testModeUntil: null, lastSighting: null } };
     routes["PUT /api/admin/settings"] = (init) => ({ status: 200, body: JSON.parse(init?.body as string) as unknown });
 
     renderAt("/settings");

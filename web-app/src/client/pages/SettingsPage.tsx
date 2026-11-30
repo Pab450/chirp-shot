@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type SubmitEvent } from "react";
+import { FeederPanel } from "../components/FeederPanel.js";
 import { api, ApiError, type Settings, type WhatsAppGroup, type WhatsAppStatus } from "../api.js";
 
 type SessionState = "checking" | "signed-out" | "signed-in" | "unreachable";
@@ -188,6 +189,8 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           {message.text}
         </p>
       )}
+
+      <FeederPanel />
 
       <fieldset>
         <legend>WhatsApp</legend>

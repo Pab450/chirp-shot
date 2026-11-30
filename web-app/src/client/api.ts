@@ -11,6 +11,13 @@ export type WhatsAppState = "connecting" | "waiting-for-scan" | "connected" | "d
 export type WhatsAppStatus = { state: WhatsAppState; qrImage: string | null };
 export type WhatsAppGroup = { id: string; name: string };
 
+export type SightingResult =
+  | { status: "sent"; birdScore: number | null }
+  | { status: "skipped"; reason: "cooldown" | "no-bird" | "no-group" | "whatsapp-offline" }
+  | { status: "failed"; error: string };
+export type Sighting = { receivedAt: string; photoCount: number; testMode: boolean; result: SightingResult };
+export type FeederStatus = { lastHeardAt: string | null; testModeUntil: string | null; lastSighting?: Sighting | null };
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -42,5 +49,8 @@ export const api = {
   saveSettings: (settings: Settings) => call<Settings>("/api/admin/settings", { method: "PUT", body: JSON.stringify(settings) }),
   whatsapp: () => call<WhatsAppStatus>("/api/admin/whatsapp"),
   groups: () => call<WhatsAppGroup[]>("/api/admin/whatsapp/groups"),
+  feederStatus: () => call<FeederStatus>("/api/feeder/status"),
+  startTestMode: () => call<{ testModeUntil: string }>("/api/feeder/test-mode", { method: "POST" }),
+  stopTestMode: () => call<undefined>("/api/feeder/test-mode", { method: "DELETE" }),
   sendTestMessage: () => call<undefined>("/api/admin/whatsapp/test", { method: "POST" }),
 };
