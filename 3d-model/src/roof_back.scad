@@ -1,94 +1,101 @@
-// Back half of the roof: the long slope, with the pocket for the solar panel and the ridge
-// board. The ridge board covers the joint with the front half and has two holes for a
-// hanging cord. Four screws come up from inside the house into blind holes underneath.
-// The panel cable goes through a hole under the panel, into the house, behind the box.
-// Printed flat on its underside. No support needed: the ridge board and the ridge end lean
-// by the roof tilt (35 degrees), and the hanging holes are teardrops.
+// Back slope of the roof: the long south slope with the solar panel.
+//
+// - The panel drops into a pocket: its upper edge goes under the lip at the ridge side, a bar
+//   through three posts holds its lower edge. The bar clicks in place (panel_lock.stl).
+// - Under the panel, channels lead water down to gaps between the posts and off the eave.
+// - The panel cable goes into the house through a hole near the ridge, the driest place, in a
+//   recess for the solder pads on the back of the panel.
+// - The slope goes on past the ridge (the ridge cap) over the top of the front slope. Two holes
+//   in the cap take a hanging cord, right above the centre of gravity.
+// - Drip grooves under the eave and under both rakes: rain drops off instead of running back.
+// - Two screws go in from above, between the ridge and the panel, into the house.
+//
+// Printed flat, underside on the bed. No support: the lip and the post tops are short bridges.
 include <params.scad>
 use <helpers.scad>
 
 roof_back();
 
 module roof_back() {
-    roof_slope_frame_inverse(roof_tilt, ridge_y, roof_ridge_z, true) roof_back_shape();
+    translate([0, 0, 0]) roof_slope_frame_inverse(roof_tilt, ridge_y, ridge_z, true) roof_back_in_place();
 }
 
 module roof_back_in_place() {
-    roof_back_shape();
+    roof_slope_frame(roof_tilt, ridge_y, ridge_z, true) back_slab();
 }
 
-// The back half in the plan frame.
-module roof_back_shape() {
+panel_x = panel_pocket[0] / 2;
+channel_xs = [for (x = [-50 : 12.5 : 50]) if (abs(abs(x) - (house_in_x - roof_gusset[1] / 2)) > 6 && abs(x - panel_cable_x) > 6) x];
+
+// In the slab frame: x along the ridge, y down the slope from the ridge line, z out of the roof.
+module back_slab() {
+    t = roof_thickness;
     difference() {
         union() {
-            back_slope_frame() roof_slab(roof_width, roof_back_length, roof_thickness, roof_tilt, roof_edge_chamfer);
-            ridge_board();
+            slab_body();
+            panel_frame();
+            lock_posts();
         }
-        back_slope_frame() {
-            panel_pocket_cut();
-            eave_drip_groove(roof_width, roof_back_length, drip_groove, drip_groove_from_eave);
-            translate([roof_cable_hole[0], (roof_cable_hole[1] - ridge_y) / cos(roof_tilt), -1])
-                cylinder(d = roof_cable_hole_d, h = roof_thickness + 2);
-            for (point = roof_screw_points) if (point[1] > ridge_y)
-                translate([point[0], (point[1] - ridge_y) / cos(roof_tilt), -1])
-                    cylinder(d = m3_pilot_d, h = roof_pilot_depth + 1);
-        }
-        hanging_holes();
+        // Pocket floor channels, down to the eave rim.
+        for (x = channel_xs)
+            translate([x - panel_channel[0] / 2, panel_start + 6, t - panel_channel[1]]) cube([panel_channel[0], panel_pocket[1] - 6 + panel_rim + 1, panel_channel[1] + 0.01]);
+        // Recess for the solder pads on the back of the panel, and the cable hole.
+        translate([panel_cable_x - 15, panel_start + 1, t - 1.5]) cube([30, 14, 1.6]);
+        translate([panel_cable_x, panel_start + 8, -1]) cylinder(d = roof_cable_hole_d, h = t + 1);
+        // Drip grooves.
+        drip_groove_x(roof_width, roof_back_length - drip_groove_from_edge, drip_groove);
+        for (sx = [-1, 1])
+            drip_groove_y(sx * (roof_width / 2 - drip_groove_from_edge), roof_wall_y(), roof_back_length - drip_groove_from_edge, drip_groove);
+        // Hanging holes in the ridge cap.
+        for (sx = [-1, 1]) translate([sx * hang_hole_x, -ridge_cap / 2, -1]) cylinder(d = hang_hole_d, h = t + 2);
+        // Screw holes, between the ridge and the panel.
+        for (sx = [-1, 1]) translate([sx * roof_screw_x, roof_screw_from_ridge, -1]) cylinder(d = screw_clearance_d, h = t + 2);
+    }
+    // Collar around the cable hole, up to just under the floor of the pocket.
+    translate([panel_cable_x, panel_start + 8, t - 1.5]) difference() {
+        cylinder(d = roof_cable_hole_d + 2 * roof_cable_collar, h = 1.2);
+        translate([0, 0, -1]) cylinder(d = roof_cable_hole_d, h = 3);
     }
 }
 
-module back_slope_frame() {
-    roof_slope_frame(roof_tilt, ridge_y, roof_ridge_z, true) children();
-}
+// Along the slope, where the slab crosses the outer face of the back wall... and the gables
+// start to stick out: the rake drip grooves run from here to the eave.
+function roof_wall_y() = 0;
 
-module panel_pocket_cut() {
-    translate([0, panel_ridge_margin + panel_pocket[1] / 2, roof_thickness - panel_pocket_depth])
-        linear_extrude(height = panel_pocket_depth + 1) rounded_rect(panel_pocket, 1);
-}
-
-// Height of the top of the front slope above a plan y (used to seat the ridge board on it).
-function front_top_z(y) = roof_top_apex_z - (ridge_y - y) * tan(roof_tilt);
-
-// Ridge board profile in the (Y, Z) plane: it sits on the top of the front half, fuses with
-// the back half, and has a round top.
-module ridge_board_profile_2d() {
-    half = ridge_fin_thickness / 2;
-    arc_centre_z = ridge_fin_top_z - half;
-    polygon(concat(
-        [[ridge_y - half, front_top_z(ridge_y - half)],
-         [ridge_y, roof_top_apex_z],
-         [ridge_y + half, roof_top_apex_z - half * tan(roof_tilt) - 0.5]],
-        [for (angle = [0 : 10 : 180]) [ridge_y + half * cos(angle), arc_centre_z + half * sin(angle)]]
-    ));
-}
-
-// The ends of the ridge board are cut at 45 degrees at the top.
-module ridge_board() {
-    length = ridge_fin_length_x;
-    end_cut = ridge_fin_height;
-    intersection() {
-        extrude_along_x(length) ridge_board_profile_2d();
-        translate([0, ridge_y - 50, 0]) extrude_along_y(100) polygon([
-            [-length / 2, roof_ridge_z],
-            [ length / 2, roof_ridge_z],
-            [ length / 2, ridge_fin_top_z - end_cut],
-            [ length / 2 - end_cut, ridge_fin_top_z + 1],
-            [-length / 2 + end_cut, ridge_fin_top_z + 1],
-            [-length / 2, ridge_fin_top_z - end_cut]
-        ]);
+module slab_body() {
+    t = roof_thickness;
+    c = roof_edge_chamfer;
+    hull() {
+        translate([-roof_width / 2, -ridge_cap, 0]) cube([roof_width, ridge_cap + roof_back_length, t - c]);
+        translate([-roof_width / 2 + c, -ridge_cap + c, 0]) cube([roof_width - 2 * c, ridge_cap + roof_back_length - 2 * c, t]);
     }
 }
 
-// Teardrop holes along Y, point up: they print without support at any roof tilt.
-module hanging_holes() {
-    for (x = [-hang_hole_x, hang_hole_x])
-        translate([0, ridge_y - 20, 0]) extrude_along_y(40)
-            translate([x, ridge_fin_top_z - hang_hole_below_top]) teardrop_2d(hang_hole_d / 2);
+// Rim around the pocket. At the ridge side the rim carries the lip over the panel; the eave
+// side is open between the lock posts, for the water.
+module panel_frame() {
+    t = roof_thickness;
+    h = panel_pocket_depth;
+    lip = 1.2;
+    // Sides.
+    for (sx = [-1, 1]) translate([sx > 0 ? panel_x : -panel_x - panel_rim, panel_start - panel_rim, t - 0.01])
+        cube([panel_rim, panel_pocket[1] + panel_rim, h + 0.01]);
+    // Ridge side, with the lip.
+    translate([-panel_x - panel_rim, panel_start - panel_rim, t - 0.01]) cube([panel_pocket[0] + 2 * panel_rim, panel_rim, h + lip + 0.01]);
+    translate([-panel_x, panel_start - 0.01, t + h]) cube([panel_pocket[0], panel_lip + 0.01, lip]);
 }
 
-// The bought solar panel, in its pocket (not printed).
-module solar_panel_in_place() {
-    back_slope_frame()
-        translate([-solar_panel_size[0] / 2, panel_ridge_margin + panel_clearance, roof_thickness - panel_pocket_depth])
-            cube(solar_panel_size);
+// Three posts at the eave side, each with a tunnel for the lock bar over the panel edge.
+module lock_posts() {
+    t = roof_thickness;
+    h = panel_pocket_depth;
+    tunnel = [panel_lock[0] + 2 * fit_slide, panel_lock[1] + 2 * fit_slide];
+    y0 = panel_end - 2.5 - fit_slide;
+    for (x = concat(panel_lock_posts, [-panel_x - panel_rim / 2, panel_x + panel_rim / 2])) difference() {
+        translate([x - 3, y0, t - 0.01]) cube([6, tunnel[0] + panel_rim, h + tunnel[1] + 2]);
+        translate([x - 4, y0 - 1, t + h]) cube([8, tunnel[0] + 1, tunnel[1]]);
+        // The pocket itself.
+        translate([-panel_x, panel_start, t - 0.02]) cube([panel_pocket[0], panel_pocket[1], h + 0.02]);
+    }
 }
+

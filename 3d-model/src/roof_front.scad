@@ -1,58 +1,42 @@
-// Front half of the roof: the short slope above the camera window, with a little chimney.
-// Its ridge end slides under the ridge board of the back half. Two screws come up from
-// inside the house into blind holes underneath.
-// Printed flat on its underside. No support needed: the ridge end and the chimney lean by
-// the roof tilt (35 degrees), and the chimney cap overhangs only on the downhill and side
-// faces, at 45 degrees.
+// Front slope of the roof: short and steep (45 degrees), over the camera window and the tray.
+//
+// Its top end tucks under the ridge cap of the back slope. Drip grooves under the eave and
+// under both rakes. Two screws go in from above, near the ridge, into the house.
+//
+// Printed flat, underside on the bed. No support.
 include <params.scad>
 use <helpers.scad>
 
 roof_front();
 
 module roof_front() {
-    roof_slope_frame_inverse(roof_tilt, ridge_y, roof_ridge_z, false) roof_front_shape();
+    roof_slope_frame_inverse(roof_front_tilt, ridge_y, ridge_z, false) roof_front_in_place();
 }
 
 module roof_front_in_place() {
-    roof_front_shape();
-}
-
-// The front half in the plan frame.
-module roof_front_shape() {
     difference() {
-        union() {
-            front_slope_frame() roof_slab(roof_width, roof_front_length, roof_thickness, roof_tilt, roof_edge_chamfer);
-            chimney();
-        }
-        front_slope_frame() eave_drip_groove(roof_width, roof_front_length, drip_groove, drip_groove_from_eave);
-        front_slope_frame() for (point = roof_screw_points) if (point[1] < ridge_y)
-            translate([point[0], (ridge_y - point[1]) / cos(roof_tilt), -1])
-                cylinder(d = m3_pilot_d, h = roof_pilot_depth + 1);
-        translate([chimney_x, chimney_y, chimney_top_z - chimney_flue[1] / 2])
-            cube([chimney_flue[0], chimney_flue[0], chimney_flue[1] + 0.01], center = true);
+        roof_slope_frame(roof_front_tilt, ridge_y, ridge_z, false) front_slab();
+        // Room for the back slope and its ridge cap.
+        roof_slope_frame(roof_tilt, ridge_y, ridge_z, true)
+            translate([-roof_width, -ridge_cap - 10, -0.3]) cube([2 * roof_width, ridge_cap + 10 + 300, 50]);
     }
 }
 
-module front_slope_frame() {
-    roof_slope_frame(roof_tilt, ridge_y, roof_ridge_z, false) children();
-}
 
-// A vertical block standing in the slab, with a cap. Kept above the underside of the roof.
-module chimney() {
-    cap_bottom_z = chimney_top_z - chimney_cap[1];
-    cap_overhang = chimney_cap[0];
-    intersection() {
-        union() {
-            translate([chimney_x, chimney_y, (cap_bottom_z + roof_ridge_z) / 2 - 50])
-                cube([chimney_size[0], chimney_size[1], cap_bottom_z - roof_ridge_z + 100 + 0.01], center = true);
-            // Cap: wider on the downhill (-Y) side and on the sides, flush on the ridge side.
-            hull() {
-                translate([chimney_x - chimney_size[0] / 2, chimney_y - chimney_size[1] / 2, cap_bottom_z - cap_overhang])
-                    cube([chimney_size[0], chimney_size[1], chimney_cap[1] + cap_overhang]);
-                translate([chimney_x - chimney_size[0] / 2 - cap_overhang, chimney_y - chimney_size[1] / 2 - cap_overhang, cap_bottom_z])
-                    cube([chimney_size[0] + 2 * cap_overhang, chimney_size[1] + cap_overhang, chimney_cap[1]]);
-            }
+// In the front slab frame: y goes down the front slope from the ridge line.
+module front_slab() {
+    t = roof_thickness;
+    c = roof_edge_chamfer;
+    difference() {
+        hull() {
+            translate([-roof_width / 2, -5, 0]) cube([roof_width, roof_front_length + 5, t - c]);
+            translate([-roof_width / 2 + c, -5, 0]) cube([roof_width - 2 * c, roof_front_length + 5 - c, t]);
         }
-        front_slope_frame() translate([-500, -100, 0.5]) cube([1000, 500, 500]);
+        drip_groove_x(roof_width, roof_front_length - drip_groove_from_edge, drip_groove);
+        for (sx = [-1, 1])
+            drip_groove_y(sx * (roof_width / 2 - drip_groove_from_edge), 0, roof_front_length - drip_groove_from_edge, drip_groove);
+        for (sx = [-1, 1]) translate([sx * roof_screw_x, roof_front_screw_from_ridge, -1]) cylinder(d = screw_clearance_d, h = t + 2);
+        // Nothing past the ridge line underneath: the slab rests on the house.
+        translate([-roof_width, -10, -10]) cube([2 * roof_width, 10, 10]);
     }
 }

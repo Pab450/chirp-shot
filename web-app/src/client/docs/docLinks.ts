@@ -27,13 +27,32 @@ export function resolveDocLink(href: string, folder: readonly string[] = ["docs"
   return { kind: "external", href: repositoryUrl(href, folder) };
 }
 
-/** GitHub URL of a path relative to a repository folder. It cannot climb above the repository root. */
-export function repositoryUrl(href: string, folder: readonly string[]): string {
-  const [pathPart = "", anchor] = href.split("#", 2);
+/** Repository path of a path relative to a repository folder. It cannot climb above the repository root. */
+function repositoryPath(pathPart: string, folder: readonly string[]): string {
   const segments = [...folder];
   for (const segment of pathPart.split("/")) {
     if (segment === "..") segments.pop();
     else if (segment && segment !== ".") segments.push(segment);
   }
-  return `${REPOSITORY_URL}/blob/main/${segments.join("/")}${anchor ? `#${anchor}` : ""}`;
+  return segments.join("/");
+}
+
+/** GitHub URL of a path relative to a repository folder. */
+export function repositoryUrl(href: string, folder: readonly string[]): string {
+  const [pathPart = "", anchor] = href.split("#", 2);
+  return `${REPOSITORY_URL}/blob/main/${repositoryPath(pathPart, folder)}${anchor ? `#${anchor}` : ""}`;
+}
+
+const PUBLIC_FOLDER = "web-app/public/";
+
+/**
+ * Maps a picture found in a docs Markdown file to its URL. Pictures in the public folder of the
+ * web app come from the site itself (GitHub shows the same file through the relative path);
+ * any other repository picture comes from GitHub.
+ */
+export function resolveDocImage(src: string, folder: readonly string[], basePath: string): string {
+  if (/^https:/i.test(src)) return src;
+  const path = repositoryPath(src.split("#", 1)[0] ?? "", folder);
+  if (path.startsWith(PUBLIC_FOLDER)) return `${basePath}${path.slice(PUBLIC_FOLDER.length)}`;
+  return `${REPOSITORY_URL}/raw/main/${path}`;
 }

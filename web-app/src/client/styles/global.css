@@ -907,6 +907,15 @@ code {
   border-radius: 4px;
 }
 
+.docs__article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--space-4) 0;
+  border-radius: var(--radius);
+  background: var(--millet-pale);
+}
+
 .docs__article input[type="checkbox"] {
   margin-right: var(--space-2);
 }

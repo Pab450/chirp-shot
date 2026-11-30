@@ -21,7 +21,7 @@ while read -r part; do
     stl_file="$output_dir/$part.stl"
     echo "Exporting $part -> $stl_file"
     rm -f "$stl_file"
-    if ! log="$("$openscad_bin" --export-format asciistl -o "$stl_file" "$model_dir/src/$part.scad" 2>&1)"; then
+    if ! log="$("$openscad_bin" --backend=manifold --export-format asciistl -o "$stl_file" "$model_dir/src/$part.scad" 2>&1)"; then
         echo "$log" >&2
         echo "export-stl: OpenSCAD failed on $part" >&2
         exit 1

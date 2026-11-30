@@ -1,9 +1,14 @@
 electronics_box
 box_lid
+camera_cradle
+pir_cup
+window_ring
+usb_plug
 base
 house
 roof_front
 roof_back
+panel_lock
 seed_tray
 perch
-usb_plug
+test_coupon

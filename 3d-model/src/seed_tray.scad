@@ -1,107 +1,107 @@
-// Seed tray: wraps the front and the front corners of the house, with a lip all around.
-// The base of the house sits in the notch at the back; two tabs slide under the front of
-// the base and one screw each holds them. Drain holes, two fixing points (screw or zip
-// ties), and two posts in the front corners that carry the perch.
-// Printed flat. No support needed: the countersinks underneath are 45 degree cones.
+// Seed trough: right behind the perch, where the camera is sharp.
+//
+// - Fill it from above. Drain holes (2 mm) let the rain out and keep millet in.
+// - A 45 degree chamfer runs inside, between the floor and the walls: nothing sticks in the
+//   corners, a brush cleans it.
+// - Two beams carry it from the base. A cross bar at the base front carries two dovetail
+//   tongues that slide into the underside of the base. The beams run on along the sides of the
+//   base, and a hook at the end of each clicks into a notch.
+// - To clean it: spread the two beam ends a little, pull the trough forward.
+// - Two posts at the front corners take the arms of the perch.
+//
+// Printed flat. No support: the tongues lean at 45 degrees, the post tunnels are bridges.
 include <params.scad>
 use <helpers.scad>
+use <joints.scad>
 
 seed_tray();
 
 module seed_tray() {
+    seed_tray_in_place();
+}
+
+seed_min = [-tray_out_x + tray_wall, tray_front_y + tray_wall];
+seed_max = [tray_out_x - tray_wall, trough_back_y - tray_wall];
+
+module seed_tray_in_place() {
     difference() {
         union() {
-            tray_floor_plate();
-            tray_rim();
+            trough();
+            beams();
+            cross_bar();
+            tongues();
             perch_posts();
         }
         drain_holes();
-        deck_grooves();
-        fixing_points_cut();
-        perch_pilot_holes();
-        tab_screw_holes();
+        perch_tunnels();
     }
 }
 
-module seed_tray_in_place() {
-    seed_tray();
+module trough_outline_2d() {
+    translate([0, (tray_front_y + trough_back_y) / 2]) rounded_rect([2 * tray_out_x, trough_depth], tray_corner_r);
 }
 
-module tray_outline_2d() {
-    translate(tray_centre) rounded_rect([tray_width, tray_length], tray_corner_radius);
-}
-
-// Where the base goes: the base outline plus clearance, open towards the back.
-module tray_notch_2d() {
-    offset(delta = tray_notch_clearance) translate(base_centre) rounded_rect(base_size, base_corner_radius);
-    translate([tray_notch_min[0], base_centre[1]]) square([tray_notch_max[0] - tray_notch_min[0], tray_length]);
-}
-
-module tray_floor_plate() {
-    linear_extrude(height = tray_floor) difference() {
-        tray_outline_2d();
-        tray_notch_2d();
-    }
-    for (tab = tray_tab_positions)
-        translate([tab[0] - tray_tab_size[0] / 2, tray_notch_min[1] - 1, 0])
-            cube([tray_tab_size[0], base_min[1] + tray_tab_size[1] - tray_notch_min[1] + 1, tray_floor]);
-}
-
-// Lip all around, with a 45 degree chamfer on both top edges.
-module tray_rim() {
-    chamfer = tray_rim_chamfer;
+module trough() {
     difference() {
+        linear_extrude(height = tray_rim_z) trough_outline_2d();
+        // The inside, with a 45 degree chamfer at the floor.
         hull() {
-            linear_extrude(height = tray_rim_top_z - chamfer) tray_outline_2d();
-            linear_extrude(height = tray_rim_top_z) offset(delta = -chamfer) tray_outline_2d();
-        }
-        translate([0, 0, -1]) linear_extrude(height = tray_rim_top_z + 2) tray_notch_2d();
-        hull() {
-            translate([0, 0, -1]) linear_extrude(height = tray_rim_top_z - chamfer + 1)
-                offset(delta = -tray_rim_wall) tray_outline_2d();
-            translate([0, 0, tray_rim_top_z + 0.01])
-                linear_extrude(height = 0.01) offset(delta = -tray_rim_wall + chamfer) tray_outline_2d();
+            translate([0, 0, tray_floor]) linear_extrude(height = 0.01) offset(delta = -tray_wall - tray_fillet) trough_outline_2d();
+            translate([0, 0, tray_floor + tray_fillet]) linear_extrude(height = tray_rim_z) offset(delta = -tray_wall) trough_outline_2d();
         }
     }
 }
+
+// Two beams from the trough to the sides of the base, then along them. A hook at the end of
+// each, with a 45 degree lead-in, clicks into a notch of the base.
+module beams() {
+    for (side = [-1, 1]) {
+        x_in = side * (base_max[0] + fit_slide);
+        translate([side > 0 ? x_in : x_in - tray_beam[0], trough_back_y - 1, 0])
+            cube([tray_beam[0], tray_back_y + tray_arm[1] - trough_back_y + 1, tray_beam[1]]);
+        translate([x_in, tray_back_y + tray_arm[1] - 3, 0]) linear_extrude(height = plinth_height - 4)
+            polygon(side > 0
+                ? [[0.01, 0], [-tray_arm_hook, 0], [-tray_arm_hook, 3 - tray_arm_hook], [0.01, 3]]
+                : [[-0.01, 0], [tray_arm_hook, 0], [tray_arm_hook, 3 - tray_arm_hook], [-0.01, 3]]);
+    }
+}
+
+// Cross bar along the front face of the base: it ties the beams and carries the tongues.
+module cross_bar() {
+    translate([-tray_out_x, tray_back_y - fit_slide - tray_wall, 0]) cube([2 * tray_out_x, tray_wall, 6]);
+}
+
+// Two dovetail tongues slide into the underside of the base front.
+module tongues() {
+    for (side = [-1, 1]) translate([side * tray_tab_x, tray_back_y - fit_slide - 0.01, 0])
+        extrude_along_y(tray_tab[1] + fit_slide) intersection() {
+            tray_tongue_2d(0);
+            translate([-50, 0]) square([100, 50]);
+        }
+}
+
+function perch_post_y() = [tray_front_y + tray_wall - 0.01, tray_front_y + tray_wall + perch_post[0]];
+function perch_tunnel_z() = [perch_z - perch_d / 2 - fit_slide, perch_z - perch_d / 2 + perch_arm[1] + fit_slide];
 
 module perch_posts() {
-    for (side = [-1, 1])
-        translate([side * perch_post_centre[0], perch_post_centre[1], 0])
-            linear_extrude(height = perch_bottom_z) rounded_rect(perch_post_size, 2);
-}
-
-module perch_pilot_holes() {
-    for (position = perch_screw_positions)
-        translate([position[0], position[1], perch_bottom_z - 12])
-            cylinder(d = m3_pilot_d, h = 13);
-}
-
-module drain_holes() {
-    for (position = drain_hole_positions)
-        translate([position[0], position[1], -1]) cylinder(d = drain_hole_d, h = tray_floor + 2);
-}
-
-// Gaps between deck planks, along Y, over the drain hole columns: water runs to the holes.
-module deck_grooves() {
-    for (x = drain_columns_x)
-        translate([x - deck_groove_width / 2, seed_min[1], tray_floor - deck_groove_depth])
-            cube([deck_groove_width, seed_max[1] - seed_min[1], deck_groove_depth + 1]);
-}
-
-// Each fixing point: one screw hole between two zip-tie slots.
-module fixing_points_cut() {
-    for (point = fixing_points) translate([point[0], point[1], -1]) {
-        cylinder(d = fixing_hole_d, h = tray_floor + 2);
-        for (side = [-1, 1])
-            translate([0, side * zip_slot_offset, 0]) linear_extrude(height = tray_floor + 2)
-                rounded_rect(zip_slot_size, zip_slot_size[1] / 2);
+    for (side = [-1, 1]) {
+        x0 = side * perch_arm_x - perch_arm[0] / 2 - fit_slide - perch_post[1];
+        translate([x0, perch_post_y()[0], 0])
+            cube([perch_arm[0] + 2 * fit_slide + 2 * perch_post[1], perch_post[0], perch_tunnel_z()[1] + perch_post[1]]);
     }
 }
 
-// The tab screws go up from under the tray into the base. Countersunk, flush underneath.
-module tab_screw_holes() {
-    for (tab = tray_tab_positions)
-        translate([tab[0], tab[1], 0]) rotate([180, 0, 0])
-            m3_countersunk_hole(tray_floor + 1, m3_clearance_d, m3_countersink_d);
+module perch_tunnels() {
+    for (side = [-1, 1]) translate([side * perch_arm_x - perch_arm[0] / 2 - fit_slide, perch_post_y()[0] - 3, perch_tunnel_z()[0]])
+        cube([perch_arm[0] + 2 * fit_slide, perch_post[0] + 6, perch_tunnel_z()[1] - perch_tunnel_z()[0]]);
+}
+
+// A grid of holes over the trough floor, away from the walls and the posts.
+module drain_holes() {
+    function steps(low, high) = let (n = floor((high - low) / drain_spacing))
+        [for (i = [0 : n]) low + (high - low - n * drain_spacing) / 2 + i * drain_spacing];
+    keep = tray_fillet + drain_hole_d;
+    for (x = steps(seed_min[0] + keep, seed_max[0] - keep), y = steps(seed_min[1] + keep, seed_max[1] - keep))
+        if (!(abs(abs(x) - perch_arm_x) < perch_arm[0] / 2 + perch_post[1] + 3 && y < perch_post_y()[1] + 3))
+            translate([x, y, -1]) cylinder(d = drain_hole_d, h = tray_floor + 2, $fn = 16);
 }

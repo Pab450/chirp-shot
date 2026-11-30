@@ -1,6 +1,6 @@
 # Hardware
 
-The parts cost about 50 EUR. The print costs 5 to 15 EUR of filament.
+The parts cost about 55 EUR. The print uses about 590 g of PETG, about 15 EUR of filament.
 
 ## Parts
 
@@ -14,10 +14,16 @@ The parts cost about 50 EUR. The print costs 5 to 15 EUR of filament.
 | 6 | Samsung 25R 18650 battery, 2500 mAh | Stores energy for the night and cloudy days | 6 EUR | [Amazon](https://www.amazon.fr/Accu-18650-25R-2500mAh-Samsung/dp/B0DTV4QN38) |
 | 7 | 18650 holder with wires | Holds the battery | 5 EUR | Search "GTIWUNG 18650 holder" on Amazon |
 | 8 | Wago 221-412 lever connectors (pack of 10) | Connect the power wires without solder | 5 EUR | [Amazon](https://www.amazon.fr/WAGO/dp/B0CMVJLSN1) |
-| 9 | Silicone sealant and silica gel sachets | Keep water and moisture out | 5 EUR | Any hardware store |
-| | **Total** | | **about 50 EUR** | |
+| 9 | Metric NBR O-ring assortment (with 9 × 2, 17 × 2 and 26 × 2 mm) | Seal the window, the motion sensor and the USB plug | 6 EUR | Any hardware store or Amazon |
+| 10 | 2 mm silicone or EPDM foam cord, 40 cm | Seals the lid of the box | 2 EUR | Any hardware store |
+| 11 | PG7 cable gland (for a 3 to 6.5 mm cable) | Lets the solar cable into the box, sealed | 1 EUR | Any electrical shop |
+| 12 | 8 M3 × 12 thread-forming or plastic screws, pan head | Lid (4) and roof (4) | 1 EUR | Any hardware store |
+| 13 | 2-pin connector (JST-PH or similar) | Lets the house lift off the box | 1 EUR | Any electronics shop |
+| 14 | Silica gel sachets, 1 g | Absorb the moisture | 2 EUR | Any hardware store |
+| 15 | A clear plastic bottle | The camera window, cut to a 33 mm disc | free | Your recycling bin |
+| | **Total** | | **about 55 EUR** | |
 
-You also need a multimeter and a soldering iron. A fablab (shared workshop) usually has both.
+You also need a multimeter, a soldering iron and a Phillips screwdriver. A fablab (shared workshop) usually has all three. No glue, no tape and no silicone sealant: every part clips, slides or turns into place.
 
 Notes:
 
@@ -40,13 +46,14 @@ The base build works without these upgrades.
 
 ## Dimensions
 
-These values are approximate. Suppliers change their boards. Measure your parts with calipers.
+The 3D model uses these values. Suppliers change their boards: measure yours with calipers, then change the first section of [`params.scad`](../3d-model/src/params.scad). Sources and ranges: [3D model, component sizes](../3d-model/README.md#component-sizes).
 
-| Part | Dimensions |
-| --- | --- |
-| ESP32-CAM | 39.8 × 27 mm, about 12 mm thick with the camera |
-| Solar panel | about 115 × 115 × 2.8 mm |
-| MT3608 | 37 × 16 × 5 mm |
-| AM312 | board 10 × 8 mm, dome diameter about 10 mm |
-| 18650 battery | diameter 18 mm × 67 mm; with holder about 77 × 21 × 19 mm |
-| TP4056 | about 26 × 17 × 4 mm |
+| Part | Dimensions in the model | Range found on the market |
+| --- | --- | --- |
+| ESP32-CAM | board 27 × 40.5 × 1.6 mm, lens 10.9 mm from the microSD end, lens front 10.5 mm above the board | length 40.0 to 40.5 mm, lens 7 to 12 mm above the board |
+| AM312 | board 10 × 8 mm, dome diameter 10 mm, 9 mm high | dome 10 to 12 mm |
+| 18650 holder | 77 × 21 × 19 mm | 74.5 to 77.9 × 20.7 to 21.5 × 17.7 to 21.5 mm |
+| TP4056 USB-C | board 28 × 17.3 mm, USB-C socket 8.94 × 3.26 mm | 26, 28 or 29 mm long |
+| MT3608 | board 37 × 17 mm, 7 mm high with its trimmer | 30 to 37 mm long |
+| Solar panel | 115 × 115 × 2.8 mm, 58 g | |
+| Wago 221-412 | 18.6 × 13.1 × 8.3 mm | |

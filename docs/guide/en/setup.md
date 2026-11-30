@@ -7,22 +7,22 @@ Have ready:
 - your phone;
 - the name and password of your Wi-Fi (often printed under your internet box);
 - some seeds;
-- 2 screws or 2 zip ties.
+- 2 screws or 2 zip ties, or a cord to hang it.
 
 ## Unpack it
 
 1. Take the feeder out of its box.
 2. Keep the USB-C cable. You use it to charge the feeder.
-3. Find the small white dome on the front. It is the motion sensor.
+3. Find the small white dome on the front, right of the big round window. It is the motion sensor.
 
-The small window next to the dome is the camera.
+The big round window is the camera.
 
 ## Charge it
 
 1. Put the feeder in full sun for one day.
-2. No sun? Open the small plug on the side.
+2. No sun? Turn the round plug on the right side a little to the left, then pull it out.
 3. Connect the USB-C cable to a phone charger for 3 hours.
-4. Put the plug back firmly.
+4. Push the plug back in. Turn it to the right until it clicks.
 
 ## Wake it up
 
@@ -47,12 +47,13 @@ The page does not open? Open your web browser. Type `192.168.4.1` in the address
 
 ## Fix it in place
 
-1. Put the feeder where you like. The solar panel must get light.
-2. Fix it with the 2 screws or the 2 zip ties.
+1. Put the feeder where you like. Turn the long side of the roof, with the solar panel, to the south.
+2. Fix it with 2 screws or 2 zip ties through the 2 ears at the back.
+3. Or hang it: pass a cord through the 2 holes at the top of the roof.
 
 ## Add seeds
 
-Fill the tray with seeds.
+Fill the trough behind the perch with seeds.
 
 Tip: birds like sunflower seeds and wild bird seed mixes. Avoid bread and salty food, they are not good for birds.
 

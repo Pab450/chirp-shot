@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveDocLink, slugFromFileName } from "../../src/client/docs/docLinks.js";
+import { resolveDocImage, resolveDocLink, slugFromFileName } from "../../src/client/docs/docLinks.js";
 import { buildDocPages, docPages, docPagesFor, readingOrder, titleOf } from "../../src/client/docs/docPages.js";
 
 describe("resolveDocLink", () => {
@@ -21,6 +21,33 @@ describe("resolveDocLink", () => {
 
   it("never turns a script URL into a link target inside the app", () => {
     expect(resolveDocLink("javascript:alert(1)")).toMatchObject({ kind: "external", href: expect.stringMatching(/^https:\/\/github\.com\//) as string });
+  });
+});
+
+describe("resolveDocImage", () => {
+  it.each([
+    // The pictures live in the public folder of the web app: GitHub and the site show the same file.
+    ["../web-app/public/images/assembly/step-01.jpg", ["docs"], "/images/assembly/step-01.jpg"],
+    ["../../web-app/public/images/assembly/step-01.jpg", ["docs", "fr"], "/images/assembly/step-01.jpg"],
+  ] as const)("serves %s from the site", (src, folder, expected) => {
+    expect(resolveDocImage(src, folder, "/")).toBe(expected);
+  });
+
+  it("keeps the base path of the GitHub Pages demo", () => {
+    expect(resolveDocImage("../web-app/public/images/assembly/step-01.jpg", ["docs"], "/chirp-shot/")).toBe("/chirp-shot/images/assembly/step-01.jpg");
+  });
+
+  it("serves any other repository picture from GitHub", () => {
+    expect(resolveDocImage("images/home-page.png", ["docs"], "/")).toBe("https://github.com/Pab450/chirp-shot/raw/main/docs/images/home-page.png");
+  });
+
+  it("keeps absolute https pictures and refuses other schemes", () => {
+    expect(resolveDocImage("https://example.com/a.png", ["docs"], "/")).toBe("https://example.com/a.png");
+    expect(resolveDocImage("javascript:alert(1)", ["docs"], "/")).toMatch(/^https:\/\/github\.com\//);
+  });
+
+  it("cannot reach a file outside the public folder through the site", () => {
+    expect(resolveDocImage("../web-app/public/../../.env", ["docs"], "/")).toBe("https://github.com/Pab450/chirp-shot/raw/main/.env");
   });
 });
 

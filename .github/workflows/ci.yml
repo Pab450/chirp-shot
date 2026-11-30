@@ -66,11 +66,17 @@ jobs:
           pio run -e esp32cam
 
   model-3d:
-    name: 3D model (OpenSCAD fit checks, STL export)
+    name: 3D model (fit checks, collisions, STL export, hanging)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: sudo apt-get update && sudo apt-get install -y openscad
+      # The collision checks need the manifold backend: OpenSCAD 2024 or newer, from the official nightly repository.
+      - name: Install OpenSCAD nightly
+        run: |
+          wget -qO- https://files.openscad.org/OBS-Repository-Key.pub | sudo tee /etc/apt/trusted.gpg.d/obs-openscad-nightly.asc > /dev/null
+          echo 'deb https://download.opensuse.org/repositories/home:/t-paul/xUbuntu_24.04/ ./' | sudo tee /etc/apt/sources.list.d/openscad.list
+          sudo apt-get update && sudo apt-get install -y openscad-nightly
+          echo "OPENSCAD=$(command -v openscad-nightly || command -v openscad)" >> "$GITHUB_ENV"
       - run: 3d-model/scripts/test.sh
 
   docker:

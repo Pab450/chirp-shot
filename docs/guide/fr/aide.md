@@ -29,15 +29,16 @@ Refaites les étapes [Réveillez-la](installation.md#réveillez-la) et [Connecte
 
 ## Je ne reçois plus de photos
 
-1. Le plateau est vide ? Mettez des graines.
+1. L'auge est vide ? Mettez des graines.
 2. C'est l'hiver ? Rechargez la mangeoire. Lisez [En hiver](quotidien.md#en-hiver).
 3. Nouvelle box ou nouveau mot de passe Wi-Fi ? Refaites [Connectez-la au Wi-Fi](installation.md#connectez-la-au-wi-fi).
 4. Toujours rien ? Prévenez la personne qui vous a offert la mangeoire.
 
 ## Les photos sont floues ou blanches
 
-1. Essuyez la petite fenêtre de l'appareil photo avec un chiffon doux.
-2. Buée à l'intérieur ? Demandez à changer les sachets anti-humidité.
+1. Essuyez la fenêtre ronde de l'appareil photo avec un chiffon doux.
+2. Buée à l'intérieur ? Demandez à changer le sachet anti-humidité.
+3. L'oiseau est coupé au bord, ou la photo montre trop de ciel ? Demandez à la personne qui vous a donné la mangeoire d'incliner la caméra. Son support clique tous les 5 degrés.
 
 ## Qui appeler
 

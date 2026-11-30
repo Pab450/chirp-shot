@@ -7,22 +7,22 @@ Préparez :
 - votre téléphone ;
 - le nom et le mot de passe de votre Wi-Fi (souvent écrits sous votre box internet) ;
 - des graines ;
-- 2 vis ou 2 colliers de serrage.
+- 2 vis ou 2 colliers de serrage, ou une cordelette pour la suspendre.
 
 ## Déballez-la
 
 1. Sortez la mangeoire de sa boîte.
 2. Gardez le câble USB-C. Il sert à recharger la mangeoire.
-3. Repérez le petit dôme blanc sur la façade. C'est le détecteur de mouvement.
+3. Repérez le petit dôme blanc sur la façade, à droite de la grande fenêtre ronde. C'est le détecteur de mouvement.
 
-La petite fenêtre à côté du dôme est l'appareil photo.
+La grande fenêtre ronde est l'appareil photo.
 
 ## Chargez-la
 
 1. Posez la mangeoire en plein soleil pendant une journée.
-2. Pas de soleil ? Ouvrez le petit bouchon sur le côté.
+2. Pas de soleil ? Tournez un peu vers la gauche le bouchon rond du côté droit, puis tirez-le.
 3. Branchez le câble USB-C sur un chargeur de téléphone pendant 3 heures.
-4. Remettez bien le bouchon.
+4. Remettez le bouchon. Tournez-le vers la droite jusqu'au clic.
 
 ## Réveillez-la
 
@@ -47,12 +47,13 @@ La page ne s'ouvre pas ? Ouvrez votre navigateur internet. Tapez `192.168.4.1` d
 
 ## Fixez-la
 
-1. Placez la mangeoire où vous voulez. Le panneau solaire doit recevoir la lumière.
-2. Fixez-la avec les 2 vis ou les 2 colliers.
+1. Placez la mangeoire où vous voulez. Tournez le grand côté du toit, avec le panneau solaire, vers le sud.
+2. Fixez-la avec 2 vis ou 2 colliers dans les 2 pattes à l'arrière.
+3. Ou suspendez-la : passez une cordelette dans les 2 trous en haut du toit.
 
 ## Mettez des graines
 
-Remplissez le plateau de graines.
+Remplissez de graines l'auge derrière le perchoir.
 
 Conseil : les oiseaux aiment les graines de tournesol et les mélanges pour oiseaux du jardin. Évitez le pain et les aliments salés, ils ne sont pas bons pour eux.
 

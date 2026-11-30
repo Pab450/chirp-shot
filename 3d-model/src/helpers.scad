@@ -7,6 +7,16 @@ module rounded_rect(size, radius) {
     offset(r = r) square([size[0] - 2 * r, size[1] - 2 * r], center = true);
 }
 
+// Rounded box, vertical edges rounded, from z = 0 to z = size[2], centred in X and Y.
+module rounded_box(size, radius) {
+    linear_extrude(height = size[2]) rounded_rect([size[0], size[1]], radius);
+}
+
+// Box from two corners.
+module box_from(low, high) {
+    translate(low) cube(high - low);
+}
+
 // Extrude a 2D profile drawn in the (Y, Z) plane along X, centred on x = 0.
 module extrude_along_x(length) {
     rotate([90, 0, 90]) linear_extrude(height = length, center = true) children();
@@ -17,25 +27,18 @@ module extrude_along_y(length) {
     rotate([90, 0, 0]) translate([0, 0, -length]) linear_extrude(height = length) children();
 }
 
-// Countersunk clearance hole for an M3 screw. The head sits at z = 0, the shank goes down.
-module m3_countersunk_hole(depth, clearance_d, head_d) {
-    translate([0, 0, -depth]) cylinder(d = clearance_d, h = depth + 0.01);
-    translate([0, 0, -(head_d - clearance_d) / 2])
-        cylinder(d1 = clearance_d, d2 = head_d, h = (head_d - clearance_d) / 2 + 0.01);
-}
-
-// Counterbored hole from below: the screw head sits in a pocket open at z = 0, the shank
-// goes up through the material to z = total_height.
-module counterbored_hole_from_below(total_height, head_pocket_height, clearance_d, head_d) {
-    translate([0, 0, -1]) cylinder(d = head_d, h = head_pocket_height + 1);
-    translate([0, 0, -1]) cylinder(d = clearance_d, h = total_height + 2);
-}
-
-// Circle with a 45 degree point on top: a hole or a bar that prints without support
-// when its axis lies flat. Point it down (rotate 180) for a bar resting on the bed.
+// Circle with a 45 degree point on top: a hole whose axis lies flat prints without support.
 module teardrop_2d(r) {
     circle(r = r);
     polygon([[-r * cos(45), r * sin(45)], [0, r * sqrt(2)], [r * cos(45), r * sin(45)]]);
+}
+
+// Teardrop cut flat at height top (top >= r): the hole stays small, its top is a short bridge.
+module teardrop_flat_2d(r, top) {
+    intersection() {
+        teardrop_2d(r);
+        translate([-r - 1, -r - 1]) square([2 * r + 2, r + 1 + top]);
+    }
 }
 
 // Places children drawn in a roof slab frame into the plan frame.
@@ -54,12 +57,15 @@ module roof_slope_frame_inverse(tilt, ridge_y, ridge_z, towards_back) {
     else rotate([tilt, 0, 0]) mirror([0, 1, 0]) translate([0, -ridge_y, -ridge_z]) children();
 }
 
-// Drip groove under the eave of a roof slab, in its slab frame. The slab prints on its underside,
-// so the groove is a short bridge.
-// groove = [width, depth], from_eave = distance from the eave edge.
-module eave_drip_groove(width, length, groove, from_eave) {
-    translate([-width / 2 - 1, length - from_eave - groove[0], -1])
-        cube([width + 2, groove[0], groove[1] + 1]);
+// Drip groove under the edge of a roof slab, in its slab frame, parallel to X at slope distance y.
+// The slab prints on its underside, so the groove is a short bridge.
+module drip_groove_x(width, y, groove) {
+    translate([-width / 2 - 1, y - groove[0] / 2, -1]) cube([width + 2, groove[0], groove[1] + 1]);
+}
+
+// Drip groove under a rake (side edge) of a roof slab, along Y, at x.
+module drip_groove_y(x, from, to, groove) {
+    translate([x - groove[0] / 2, from, -1]) cube([groove[0], to - from, groove[1] + 1]);
 }
 
 // One roof slab in its slab frame (see roof_slope_frame). The ridge end is cut by the
@@ -78,4 +84,34 @@ module roof_slab(width, length, thickness, tilt, chamfer) {
                 cube([width - 2 * chamfer, length + ridge_lean + 1 - chamfer, thickness]);
         }
     }
+}
+
+// Flat snap tongue, printed flat, bending out of the bed plane (along the layers).
+// Lies along +X from x = 0 (its root) to x = length, width along Y centred, thickness t up
+// from z = 0. The hook on its free end stands up by hook, with a 45 degree lead-in on the
+// free side and a square catch face towards the root.
+module snap_tongue(length, width, t, hook, hook_length) {
+    translate([0, -width / 2, 0]) cube([length, width, t]);
+    translate([length - hook_length, -width / 2, t - 0.01])
+        rotate([90, 0, 0]) mirror([0, 0, 1])
+            linear_extrude(height = width) polygon([
+                [0, 0], [hook_length - hook, 0], [hook_length, 0], [hook_length - hook, hook + 0.01], [0, hook + 0.01]
+            ]);
+}
+
+// The deflection a printed cantilever allows before it reaches the strain limit (Bayer):
+// y = 0.67 * strain * L^2 / t for a straight beam.
+function cantilever_deflection(length, t, strain) = 0.67 * strain * length * length / t;
+
+// Face groove for an O-ring: a ring of the given inner and outer diameter, depth deep, from z = 0 down.
+module o_ring_face_groove(inner_d, outer_d, depth) {
+    translate([0, 0, -depth]) difference() {
+        cylinder(d = outer_d, h = depth + 0.01);
+        translate([0, 0, -1]) cylinder(d = inner_d, h = depth + 2);
+    }
+}
+
+// O-ring, for the renders and the collision checks: inner diameter, cross-section, centred on z = 0.
+module o_ring(inner_d, section) {
+    rotate_extrude($fn = 48) translate([inner_d / 2 + section / 2, 0]) circle(d = section, $fn = 16);
 }

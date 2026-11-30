@@ -48,4 +48,4 @@ Les fils fournis avec les modules (15 à 30 cm) suffisent pour la mangeoire de 1
 
 En hiver, le panneau solaire fournit peu d'énergie. Le MT3608 et l'ESP32-CAM consomment du courant même en veille profonde. La batterie peut se vider.
 
-Gardez le port USB-C du TP4056 accessible depuis l'extérieur du boîtier. Rechargez la batterie avec un câble USB-C si nécessaire. Le [modèle 3D](../../3d-model/README.md) (en anglais) a un trou avec un bouchon pour ce port.
+Gardez le port USB-C du TP4056 accessible depuis l'extérieur du boîtier. Rechargez la batterie avec un câble USB-C si nécessaire. Le [modèle 3D](../../3d-model/README.md) (en anglais) a un bouchon qui se verrouille en tournant pour ce port, sur le pignon droit.

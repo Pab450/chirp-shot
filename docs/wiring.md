@@ -48,4 +48,4 @@ The wires supplied with the modules (15 to 30 cm) are long enough for the 15 cm 
 
 In winter, the solar panel gives little energy. The MT3608 and the ESP32-CAM use current even in deep sleep. The battery can go empty.
 
-Keep the TP4056 USB-C port reachable from outside the box. Recharge the battery with a USB-C cable when necessary. The [3D model](../3d-model/README.md) has a hole with a plug for this port.
+Keep the TP4056 USB-C port reachable from outside the box. Recharge the battery with a USB-C cable when necessary. The [3D model](../3d-model/README.md) has a turn-and-lock plug for this port, on the right gable.

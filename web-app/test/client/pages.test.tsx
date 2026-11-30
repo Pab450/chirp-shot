@@ -105,6 +105,15 @@ describe("docs pages", () => {
     expect(hrefs).toContain("https://github.com/Pab450/chirp-shot/blob/main/firmware/README.md");
   });
 
+  it("shows one picture per assembly step, served by the site", () => {
+    renderAt("/docs/assembly");
+    const sources = screen.getAllByRole("img").map((image) => image.getAttribute("src"));
+    expect(sources).toContain("/images/assembly/exploded.jpg");
+    expect(sources).toContain("/images/assembly/step-08-house.jpg");
+    expect(sources.every((src) => src?.startsWith("/images/assembly/"))).toBe(true);
+    expect(screen.getByRole("img", { name: "The house goes on 8 mm forward, then slides back" })).toBeTruthy();
+  });
+
   it("shows a not-found page for an unknown doc", () => {
     renderAt("/docs/../../etc/passwd");
     expect(screen.getByRole("heading", { name: "Nothing grew here" })).toBeTruthy();
@@ -209,6 +218,11 @@ describe("French", () => {
   beforeEach(() => {
     localStorage.clear();
     vi.spyOn(navigator, "languages", "get").mockReturnValue(["fr-FR"]);
+  });
+
+  it("shows the assembly pictures in French, from the same files", () => {
+    renderAt("/docs/assembly");
+    expect(screen.getByRole("img", { name: "La maison se pose 8 mm en avant, puis recule" }).getAttribute("src")).toBe("/images/assembly/step-08-house.jpg");
   });
 
   it("shows the settings in French, server errors included", async () => {

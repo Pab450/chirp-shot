@@ -3,18 +3,23 @@
 #
 # 1. tests/fit_checks.scad passes with the default parameters.
 # 2. The same checks fail when a parameter is broken on purpose (proves the asserts can fail).
-# 3. Every part exports to a non-empty STL that lies on the bed (z = 0) and fits the print bed.
-# 4. The committed STL files in stl/ have the size and volume of a fresh export, so they are not stale.
+# 3. Every part exports to a non-empty STL that lies on the bed and fits the print volume.
+# 4. The committed STL files in stl/ have the size and volume of a fresh export (not stale).
 # 5. The assembly and the Blender part file evaluate without errors or warnings.
+# 6. No two parts collide, at every camera tilt, and the house goes on without touching the box
+#    (scripts/collisions.sh).
+# 7. The feeder hangs level from its hanging holes, empty and full (scripts/mass_properties.py).
+# 8. print-table.json lists every part of scripts/parts.list.
 #
 # OpenSCAD exits 0 even when an assert fails, so this script reads its output instead.
 # Environment:
-#   OPENSCAD    OpenSCAD binary to use (default: openscad)
+#   OPENSCAD    OpenSCAD binary to use (default: openscad). Needs the manifold backend (2024 or newer).
 set -euo pipefail
 export LC_ALL=C   # decimal points, not commas, in awk and printf
 
 model_dir="$(cd "$(dirname "$0")/.." && pwd)"
 openscad_bin="${OPENSCAD:-openscad}"
+export OPENSCAD="$openscad_bin"
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "$tmp_dir"' EXIT
 
@@ -53,19 +58,20 @@ fi
 echo "== Negative fit checks (each broken parameter must be caught by the expected assert)"
 # Format: override|text the failed assert must print
 negative_cases=(
-    "camera_to_perch=120|camera to perch is 120 mm"
-    "box_wall=2|box wall 2 mm is under 3 mm"
-    "battery_holder_size=[95,21,19]|battery holder does not fit inside the box"
-    "house_wall=2|house wall 2 mm is under 3 mm"
-    "roof_tilt=40|roof tilt 40 is outside 25 to 35 degrees"
-    "roof_back_overhang=10|roof overhang 10 mm is under 20 mm (back)"
-    "roof_side_overhang=50|roof back (226 x"
-    "panel_pocket_depth=3|solar panel must stand proud of its pocket"
-    "fixing_point_x=20|fixing points are too close"
-    "chimney_y=-2|chimney touches the ridge board"
-    "esp32cam_wire_room=20|battery holder overlaps ESP32-CAM wires"
-    "lid_screw_length=40|lid screws bite -2 mm into the lid"
-    "drip_groove_from_eave=10|eave drip groove runs under the solar panel pocket"
+    "box_wall=2|box wall is 2 mm, under the 2.4 mm minimum wall"
+    "camera_to_perch=230|camera to perch is 230 mm"
+    "bird_aim_above_perch=60|a perched bird"
+    "camera_tilts=[-10,0,40]|the front eave is"
+    "perch_d=16|perch diameter 16 mm"
+    "o_ring_window=[20,2]|the window O-ring"
+    "gasket_groove=[2.6,1.0]|lid cord squeeze is"
+    "perch_tongue=[8,1.6]|perch tongue bends to"
+    "roof_overhang=15|roof overhang is 15 mm at the front"
+    "drain_hole_d=3|drain holes of 3 mm"
+    "house_cable_room=6|the cable room behind the box"
+    "roof_tilt=28|roof tilt 28"
+    "screw_length=8|lid screws bite"
+    "roof_gusset=[12,10,6]|the roof screw blocks"
 )
 for negative_case in "${negative_cases[@]}"; do
     override="${negative_case%%|*}"
@@ -82,7 +88,7 @@ done
 
 echo "== STL export"
 stl_dir="$tmp_dir/stl"
-if OPENSCAD="$openscad_bin" "$model_dir/scripts/export-stl.sh" "$stl_dir" > "$tmp_dir/export.log" 2>&1; then
+if "$model_dir/scripts/export-stl.sh" "$stl_dir" > "$tmp_dir/export.log" 2>&1; then
     pass "export-stl.sh exported every part"
 else
     cat "$tmp_dir/export.log"
@@ -127,9 +133,16 @@ while read -r part; do
         fail "stl/$part.stl is not committed"
     else
         read -r _ committed_x committed_y committed_z _ committed_volume <<< "$(stl_stats "$committed_file")"
-        # 0.01 % of the volume absorbs rounding between OpenSCAD versions, not a changed hole.
-        same_volume="$(awk -v a="$volume" -v b="$committed_volume" 'BEGIN { d = a - b; if (d < 0) d = -d; print (d <= a * 0.0001 + 1) ? "yes" : "no" }')"
-        if [ "$committed_x $committed_y $committed_z" != "$size_x $size_y $size_z" ] || [ "$same_volume" = "no" ]; then
+        # 0.1 % of the volume and 0.2 mm absorb rounding between OpenSCAD versions, not a changed hole.
+        same="$(awk -v a="$volume" -v b="$committed_volume" -v x="$size_x" -v y="$size_y" -v z="$size_z" \
+                    -v cx="$committed_x" -v cy="$committed_y" -v cz="$committed_z" 'BEGIN {
+                d = a - b; if (d < 0) d = -d
+                ok = d <= a * 0.001 + 1
+                for (i = 0; i < 3; i++) {}
+                dx = x - cx; dy = y - cy; dz = z - cz
+                if (dx < 0) dx = -dx; if (dy < 0) dy = -dy; if (dz < 0) dz = -dz
+                print (ok && dx <= 0.2 && dy <= 0.2 && dz <= 0.2) ? "yes" : "no" }')"
+        if [ "$same" = "no" ]; then
             fail "stl/$part.stl is stale: $committed_x x $committed_y x $committed_z mm and $committed_volume mm3, the sources give $size_x x $size_y x $size_z mm and $volume mm3. Run scripts/export-stl.sh"
         fi
     fi
@@ -153,21 +166,47 @@ while read -r part; do
 done < "$model_dir/scripts/parts.list"
 
 echo "== Assembly"
-assembly_status=0
-assembly_log="$("$openscad_bin" -o "$tmp_dir/assembly.csg" "$model_dir/src/assembly.scad" 2>&1)" || assembly_status=$?
-if [ "$assembly_status" -ne 0 ] || printf '%s\n' "$assembly_log" | grep -qE "ERROR|WARNING"; then
-    echo "$assembly_log"
-    fail "assembly.scad does not evaluate cleanly"
+for file in src/assembly.scad blender/assembly_parts.scad; do
+    status=0
+    log="$("$openscad_bin" -o "$tmp_dir/check.csg" "$model_dir/$file" 2>&1)" || status=$?
+    if [ "$status" -ne 0 ] || printf '%s\n' "$log" | grep -qE "ERROR|WARNING"; then
+        echo "$log"
+        fail "$file does not evaluate cleanly"
+    else
+        pass "$file evaluates cleanly"
+    fi
+done
+
+echo "== Collisions"
+if "$model_dir/scripts/collisions.sh" > "$tmp_dir/collisions.log" 2>&1; then
+    pass "no collision: $(grep -c '^ok' "$tmp_dir/collisions.log") checks, the control case is caught"
 else
-    pass "assembly.scad evaluates cleanly"
+    grep -v '^ok' "$tmp_dir/collisions.log"
+    fail "collisions.sh found a collision"
 fi
-parts_status=0
-parts_log="$("$openscad_bin" -o "$tmp_dir/assembly_parts.csg" "$model_dir/blender/assembly_parts.scad" 2>&1)" || parts_status=$?
-if [ "$parts_status" -ne 0 ] || printf '%s\n' "$parts_log" | grep -qE "ERROR|WARNING"; then
-    echo "$parts_log"
-    fail "blender/assembly_parts.scad does not evaluate cleanly"
+
+echo "== Centre of gravity and hanging"
+parts_dir="$tmp_dir/parts"
+if PARTS_DIR="$parts_dir" "$model_dir/blender/export-parts.sh" > "$tmp_dir/parts.log" 2>&1 \
+    && PARTS_DIR="$parts_dir" python3 "$model_dir/scripts/mass_properties.py" > "$tmp_dir/mass.log" 2>&1; then
+    sed 's/^/     /' "$tmp_dir/mass.log"
+    pass "the feeder hangs level, empty and full"
 else
-    pass "blender/assembly_parts.scad evaluates cleanly"
+    cat "$tmp_dir/parts.log" "$tmp_dir/mass.log"
+    fail "the feeder does not hang level (or the parts did not export)"
+fi
+
+echo "== Print table"
+missing="$(python3 -c "
+import json, pathlib
+model = pathlib.Path('$model_dir')
+listed = [l.strip() for l in (model / 'scripts' / 'parts.list').read_text().splitlines() if l.strip()]
+table = {row['part'] for row in json.loads((model / 'print-table.json').read_text())['parts']}
+print(' '.join(sorted(set(listed) - table)))")"
+if [ -z "$missing" ]; then
+    pass "print-table.json lists every part"
+else
+    fail "print-table.json misses: $missing. Run scripts/print_table.py"
 fi
 
 echo

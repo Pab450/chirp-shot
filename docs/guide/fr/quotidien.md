@@ -2,13 +2,15 @@
 
 ## Chaque semaine
 
-1. Ajoutez des graines quand le plateau est vide.
+1. Ajoutez des graines quand l'auge est vide.
 2. Après une grosse pluie, jetez les graines mouillées. Elles rendent les oiseaux malades.
 
 ## Toutes les deux semaines
 
-1. Brossez le plateau à l'eau chaude, sans produit.
-2. Essuyez la petite fenêtre de l'appareil photo avec un chiffon doux et sec.
+1. Retirez l'auge : écartez un peu le bout de ses 2 barres latérales, puis tirez-la vers l'avant.
+2. Brossez l'auge et le perchoir à l'eau chaude, sans produit. Laissez-les sécher.
+3. Remettez l'auge en la poussant jusqu'au clic de ses 2 barres latérales.
+4. Essuyez la fenêtre ronde de l'appareil photo avec un chiffon doux et sec.
 
 ## En hiver
 
@@ -16,9 +18,9 @@ Le soleil d'hiver est faible. La batterie peut se vider.
 
 Plus de photos depuis plusieurs jours ? Rechargez la mangeoire :
 
-1. Ouvrez le petit bouchon sur le côté.
+1. Tournez un peu vers la gauche le bouchon rond du côté droit, puis tirez-le.
 2. Branchez le câble USB-C sur un chargeur de téléphone pendant 3 heures.
-3. Remettez bien le bouchon. Il protège de la pluie.
+3. Remettez le bouchon. Tournez-le vers la droite jusqu'au clic. Il protège de la pluie.
 
 ## Les photos
 
@@ -33,6 +35,6 @@ Refaites les étapes [Réveillez-la](installation.md#réveillez-la) et [Connecte
 
 ## Une fois par an
 
-Changez le sachet anti-humidité.
+Demandez à la personne qui vous a donné la mangeoire de changer le sachet anti-humidité. Il est sous le couvercle du boîtier électronique.
 
 Un problème ? Lisez [Ça ne marche pas](aide.md).

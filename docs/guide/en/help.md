@@ -29,15 +29,16 @@ Do the steps [Wake it up](setup.md#wake-it-up) and [Connect it to Wi-Fi](setup.m
 
 ## I do not get photos any more
 
-1. Is the tray empty? Add seeds.
+1. Is the trough empty? Add seeds.
 2. Is it winter? Charge the feeder. Read [In winter](everyday.md#in-winter).
 3. New internet box or Wi-Fi password? Do [Connect it to Wi-Fi](setup.md#connect-it-to-wi-fi) again.
 4. Still nothing? Tell the person who gave you the feeder.
 
 ## The photos are blurry or white
 
-1. Wipe the small camera window with a soft cloth.
-2. Fog inside? Ask for new anti-moisture bags.
+1. Wipe the round camera window with a soft cloth.
+2. Fog inside? Ask for a new anti-moisture bag.
+3. The bird is cut off at the edge, or the photo shows too much sky? Ask the person who gave you the feeder to tilt the camera. Its support clicks every 5 degrees.
 
 ## Who to call
 
