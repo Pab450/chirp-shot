@@ -67,7 +67,8 @@ jobs:
 
   model-3d:
     name: 3D model (fit checks, collisions, STL export, hanging)
-    runs-on: ubuntu-latest
+    # The OpenSCAD nightly repository below is built for Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       # The collision checks need the manifold backend: OpenSCAD 2024 or newer, from the official nightly repository.
