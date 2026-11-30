@@ -1,6 +1,7 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
+import { writeAtomically } from "../files.js";
 
 const resultSchema = z.discriminatedUnion("status", [
   z.object({ status: z.literal("sent"), birdScore: z.number().nullable() }),
@@ -58,10 +59,4 @@ export class SightingJournal {
     await writeAtomically(this.recordPath, `${JSON.stringify(sighting, null, 2)}\n`);
     this.last = sighting;
   }
-}
-
-async function writeAtomically(filePath: string, data: string | Buffer): Promise<void> {
-  const temporaryPath = `${filePath}.${process.pid}.tmp`;
-  await writeFile(temporaryPath, data, { mode: 0o600 });
-  await rename(temporaryPath, filePath);
 }

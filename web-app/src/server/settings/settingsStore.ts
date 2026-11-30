@@ -1,5 +1,6 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { writeAtomically } from "../files.js";
 import { defaultSettings, settingsSchema, type Settings } from "./settings.js";
 
 /** Settings kept in one JSON file. Reads once at startup, writes atomically on every change. */
@@ -34,9 +35,7 @@ export class SettingsStore {
   async save(next: Settings): Promise<Settings> {
     const valid = settingsSchema.parse(next);
     await mkdir(path.dirname(this.filePath), { recursive: true });
-    const temporaryPath = `${this.filePath}.${process.pid}.tmp`;
-    await writeFile(temporaryPath, `${JSON.stringify(valid, null, 2)}\n`, { mode: 0o600 });
-    await rename(temporaryPath, this.filePath);
+    await writeAtomically(this.filePath, `${JSON.stringify(valid, null, 2)}\n`);
     this.current = valid;
     return valid;
   }

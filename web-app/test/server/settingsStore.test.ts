@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { defaultSettings, settingsSchema } from "../../src/server/settings/settings.js";
@@ -6,6 +6,16 @@ import { SettingsStore } from "../../src/server/settings/settingsStore.js";
 import { temporaryDir } from "./helpers.js";
 
 describe("SettingsStore", () => {
+  it("survives two saves at the same time, e.g. from two open tabs", async () => {
+    const dir = await temporaryDir();
+    const store = new SettingsStore(dir);
+    const saves = [3, 7, 9].map((cooldownMinutes) => store.save({ ...defaultSettings, cooldownMinutes }));
+    await expect(Promise.all(saves)).resolves.toHaveLength(3);
+    const saved = settingsSchema.parse(JSON.parse(await readFile(path.join(dir, "settings.json"), "utf8")));
+    expect([3, 7, 9]).toContain(saved.cooldownMinutes);
+    expect(await readdir(dir)).toEqual(["settings.json"]);
+  });
+
   it("starts with defaults when no file exists", async () => {
     const store = new SettingsStore(await temporaryDir());
     await store.load();
