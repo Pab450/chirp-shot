@@ -83,7 +83,7 @@ The app reads environment variables from `.env`. See [`.env.example`](.env.examp
 | `HOST` | no | `0.0.0.0` | Listen address. |
 | `DATA_DIR` | no | `./data` | WhatsApp session, settings, model cache. |
 | `LOG_LEVEL` | no | `info` | `fatal`, `error`, `warn`, `info`, `debug`, `trace` or `silent`. |
-| `COOKIE_SECURE` | no | `true` in production | Set `false` only for plain HTTP on a trusted LAN. |
+| `COOKIE_SECURE` | no | `true` in production | Set `false` only for plain HTTP on a trusted LAN. It also stops the browser from forcing HTTPS. |
 | `TRUST_PROXY` | no | `false` | Set `true` behind a reverse proxy (Caddy, nginx). |
 
 The settings page writes `DATA_DIR/settings.json`: group, cooldown, detection on or off, threshold, message language (French or English), caption template, time zone.
@@ -92,7 +92,7 @@ The settings page writes `DATA_DIR/settings.json`: group, cooldown, detection on
 
 | Setup | Firmware `SERVER_URL` | Server side |
 | --- | --- | --- |
-| Same LAN | `http://<server-ip>:3000` | Nothing. |
+| Same LAN | `http://<server-ip>:3000` | `COOKIE_SECURE=false` in `.env`. Without it, sign-in does not hold and the page loads nothing over plain HTTP. |
 | Internet | `https://<your-domain>` | HTTPS reverse proxy (for example [Caddy](https://caddyserver.com/)), `TRUST_PROXY=true`. Give the firmware the root certificate (ISRG Root X1). |
 
 ## API

@@ -250,3 +250,37 @@ describe("HTTP API", () => {
     });
   });
 });
+
+describe("content security policy in production", () => {
+  const productionApp = async (cookieSecure: boolean) => {
+    const dataDir = await temporaryDir();
+    const settings = new SettingsStore(dataDir);
+    const messenger = new FakeMessenger();
+    const journal = new SightingJournal(dataDir);
+    const processor = new SightingProcessor({ detector: fixedDetector(0.9), messenger, settings, journal, logger: silentLogger });
+    const config: AppConfig = {
+      nodeEnv: "production",
+      host: "127.0.0.1",
+      port: 0,
+      dataDir,
+      logLevel: "silent",
+      deviceToken: DEVICE_TOKEN,
+      adminPasswordHash,
+      sessionSecret: "s".repeat(32),
+      cookieSecure,
+      trustProxy: false,
+    };
+    return createApp({ config, logger: silentLogger, settings, messenger, processor, journal });
+  };
+
+  it("forces HTTPS for scripts and styles when the site runs over HTTPS", async () => {
+    const response = await request(await productionApp(true)).get("/api/health");
+    expect(response.headers["content-security-policy"]).toContain("upgrade-insecure-requests");
+  });
+
+  it("does not force HTTPS on a plain-HTTP LAN, or the page stays blank", async () => {
+    const response = await request(await productionApp(false)).get("/api/health");
+    expect(response.headers["content-security-policy"]).toContain("script-src 'self'");
+    expect(response.headers["content-security-policy"]).not.toContain("upgrade-insecure-requests");
+  });
+});

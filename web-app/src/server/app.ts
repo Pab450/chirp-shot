@@ -33,7 +33,14 @@ export function createApp({ config, logger, settings, messenger, processor, jour
       // Vite injects inline scripts in development; the production build has none.
       contentSecurityPolicy:
         config.nodeEnv === "production"
-          ? { directives: { "img-src": ["'self'", "data:", "blob:"], "connect-src": ["'self'", "blob:", "data:"] } }
+          ? {
+              directives: {
+                "img-src": ["'self'", "data:", "blob:"],
+                "connect-src": ["'self'", "blob:", "data:"],
+                // On a plain-HTTP LAN (COOKIE_SECURE=false) this rule would load every file over HTTPS and blank the page.
+                "upgrade-insecure-requests": config.cookieSecure ? [] : null,
+              },
+            }
           : false,
     }),
   );
