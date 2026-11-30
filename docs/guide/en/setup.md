@@ -52,9 +52,9 @@ The page does not open? Open your web browser. Type `192.168.4.1` in the address
 
 ## Add seeds
 
-1. Fill the tray.
-2. Give sunflower seeds, wild bird seed mix or crumbled fat balls.
-3. Never give bread or salty food.
+Fill the tray with seeds.
+
+Tip: birds like sunflower seeds and wild bird seed mixes. Avoid bread and salty food, they are not good for birds.
 
 ## Test the photo
 

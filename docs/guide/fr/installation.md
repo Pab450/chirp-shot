@@ -52,9 +52,9 @@ La page ne s'ouvre pas ? Ouvrez votre navigateur internet. Tapez `192.168.4.1` d
 
 ## Mettez des graines
 
-1. Remplissez le plateau.
-2. Donnez des graines de tournesol, du mélange pour oiseaux ou des boules de graisse émiettées.
-3. Ne donnez jamais de pain ni d'aliments salés.
+Remplissez le plateau de graines.
+
+Conseil : les oiseaux aiment les graines de tournesol et les mélanges pour oiseaux du jardin. Évitez le pain et les aliments salés, ils ne sont pas bons pour eux.
 
 ## Testez la photo
 
