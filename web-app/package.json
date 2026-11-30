@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "tsx watch --include ../docs src/server/main.ts",
     "build": "vite build",
+    "build:demo": "vite build --mode demo && cp dist-demo/index.html dist-demo/404.html",
     "start": "NODE_ENV=production tsx src/server/main.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

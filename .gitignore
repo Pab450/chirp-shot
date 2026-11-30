@@ -10,6 +10,7 @@ web-app/data/
 # Dependencies and build output
 node_modules/
 dist/
+dist-demo/
 coverage/
 *.tsbuildinfo
 .pio/

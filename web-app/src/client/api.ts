@@ -1,33 +1,7 @@
-export type Settings = {
-  whatsappGroupId: string;
-  cooldownMinutes: number;
-  detectionEnabled: boolean;
-  minBirdScore: number;
-  messageLanguage: "fr" | "en";
-  captionTemplate: string;
-  timeZone: string;
-};
+import { ApiError, type FeederStatus, type Settings, type WhatsAppGroup, type WhatsAppStatus } from "./apiTypes.js";
+import { createDemoApi } from "./demoApi.js";
 
-export type WhatsAppState = "connecting" | "waiting-for-scan" | "connected" | "disconnected";
-export type WhatsAppStatus = { state: WhatsAppState; qrImage: string | null };
-export type WhatsAppGroup = { id: string; name: string };
-
-export type SightingResult =
-  | { status: "sent"; birdScore: number | null }
-  | { status: "skipped"; reason: "cooldown" | "no-bird" | "no-group" | "whatsapp-offline" }
-  | { status: "failed"; error: string };
-export type Sighting = { receivedAt: string; photoCount: number; testMode: boolean; result: SightingResult };
-export type FeederStatus = { lastHeardAt: string | null; testModeUntil: string | null; lastSighting?: Sighting | null };
-
-export class ApiError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-    readonly issues: { field: string; message: string }[] = [],
-  ) {
-    super(message);
-  }
-}
+export * from "./apiTypes.js";
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(path, {
@@ -42,7 +16,7 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   return (response.status === 204 ? undefined : await response.json()) as T;
 }
 
-export const api = {
+const serverApi = {
   session: () => call<{ signedIn: boolean }>("/api/auth/session"),
   login: (password: string) => call<undefined>("/api/auth/login", { method: "POST", body: JSON.stringify({ password }) }),
   logout: () => call<undefined>("/api/auth/logout", { method: "POST" }),
@@ -54,4 +28,12 @@ export const api = {
   startTestMode: () => call<{ testModeUntil: string }>("/api/feeder/test-mode", { method: "POST" }),
   stopTestMode: () => call<undefined>("/api/feeder/test-mode", { method: "DELETE" }),
   sendTestMessage: () => call<undefined>("/api/admin/whatsapp/test", { method: "POST" }),
+  lastPhotoUrl: (receivedAt: string) => `/api/feeder/last-photo?at=${encodeURIComponent(receivedAt)}`,
 };
+
+export type Api = typeof serverApi;
+
+/** The GitHub Pages build (`npm run build:demo`) has no server: it talks to an in-memory one. */
+export const IS_DEMO = import.meta.env.MODE === "demo";
+
+export const api: Api = IS_DEMO ? createDemoApi() : serverApi;

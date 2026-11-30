@@ -3,7 +3,7 @@ import { Canvas, useLoader } from "@react-three/fiber";
 import { Suspense, useState } from "react";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-export const FEEDER_MODEL_URL = "/models/chirp-shot.glb";
+export const FEEDER_MODEL_URL = `${import.meta.env.BASE_URL}models/chirp-shot.glb`;
 
 function Feeder() {
   // three's own loader: typed by @types/three, and no Draco decoder fetched from a CDN.

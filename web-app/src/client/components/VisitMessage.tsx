@@ -14,7 +14,7 @@ export function VisitMessage() {
         </p>
         <img
           className="visit__photo"
-          src="/images/sample-visit.jpg"
+          src={`${import.meta.env.BASE_URL}images/sample-visit.jpg`}
           width={1024}
           height={768}
           loading="lazy"

@@ -52,7 +52,7 @@ export function FeederPanel({ now = () => new Date() }: { now?: () => Date }) {
       <legend>Feeder</legend>
       {last && heardAt ? (
         <div className="feeder__last">
-          <img className="feeder__photo" src={`/api/feeder/last-photo?at=${encodeURIComponent(last.receivedAt)}`} alt="Sharpest photo of the last visit" width={320} height={240} />
+          <img className="feeder__photo" src={api.lastPhotoUrl(last.receivedAt)} alt="Sharpest photo of the last visit" width={320} height={240} />
           <div>
             <p className="feeder__when">
               Last photos <strong>{timeAgo(GUIDE_TEXT.en, heardAt, now())}</strong>

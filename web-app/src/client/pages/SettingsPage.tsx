@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type SubmitEvent } from "react";
 import { GROUP_MESSAGES, type MessageLanguage } from "../../shared/groupMessages.js";
 import { FeederPanel } from "../components/FeederPanel.js";
-import { api, ApiError, type Settings, type WhatsAppGroup, type WhatsAppStatus } from "../api.js";
+import { api, ApiError, IS_DEMO, type Settings, type WhatsAppGroup, type WhatsAppStatus } from "../api.js";
 
 type SessionState = "checking" | "signed-out" | "signed-in" | "unreachable";
 
@@ -23,6 +23,11 @@ export function SettingsPage() {
   return (
     <section className="sheet">
       <h1>Settings</h1>
+      {IS_DEMO && (
+        <p className="notice" role="note">
+          {session === "signed-in" ? "Demo: nothing is saved. Reload to start again." : "Demo: any password works."}
+        </p>
+      )}
       {session === "checking" && <p aria-live="polite">Checking your session…</p>}
       {session === "unreachable" && (
         <p className="notice notice--error" role="alert">

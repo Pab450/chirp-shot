@@ -124,6 +124,7 @@ curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -F photo=@bird.jpg http://local
 | --- | --- |
 | `npm run dev` | Server and site with hot reload. |
 | `npm run build` | Builds the site into `dist/`. |
+| `npm run build:demo` | Builds the static demo into `dist-demo/`, for GitHub Pages. It has no server: any password works and nothing is saved. |
 | `npm start` | Production server. |
 | `npm run typecheck` | TypeScript, strict mode. |
 | `npm run lint` | ESLint with type-aware rules. |
