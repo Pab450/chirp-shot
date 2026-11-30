@@ -170,8 +170,12 @@ code {
   padding: var(--space-3) var(--gutter);
   background: var(--ink);
   color: var(--paper);
-  /* Perforation line under the fold */
-  border-bottom: 2px dashed color-mix(in oklab, var(--millet) 70%, var(--ink));
+  /* Crimped seal under the fold, same 14px teeth as the footer: the teeth bite 7px into the page below. */
+  position: relative;
+  z-index: 2;
+  margin-bottom: -7px;
+  padding-bottom: calc(var(--space-3) + 7px);
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
 }
 
 .fold__brand {
@@ -736,6 +740,9 @@ code {
 /* ---------- Footer ---------- */
 
 .imprint {
+  /* Pulled up by the tooth depth (half the 14px crimp), so the teeth bite into the band above instead of showing a paper gap. */
+  position: relative;
+  margin-top: -7px;
   display: grid;
   gap: var(--space-4);
   padding: calc(var(--space-6) + 7px) var(--gutter) var(--space-6);
