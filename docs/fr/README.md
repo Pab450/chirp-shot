@@ -1,18 +1,20 @@
 # Documentation
 
-Ce dossier explique comment construire une mangeoire chirp-shot. Lisez les pages dans cet ordre :
+Comment construire une mangeoire chirp-shot.
 
-1. [Matériel](hardware.md) : les pièces à acheter, leur prix et leurs dimensions.
-2. [Câblage](wiring.md) : comment relier le panneau solaire, la batterie, les modules d'alimentation, la carte caméra et le détecteur de mouvement.
-3. [Étanchéité](waterproofing.md) : comment garder l'électronique au sec en extérieur.
-4. [Assemblage](assembly.md) : impression, soudure, réglage de la mise au point, configuration du Wi-Fi, fixation et liste de contrôle finale.
+Lisez les pages dans cet ordre :
 
-La personne qui reçoit la mangeoire n'a besoin de rien de tout cela. Son guide est court et non technique :
+1. [Matériel](hardware.md) : pièces, prix et dimensions.
+2. [Câblage](wiring.md) : branchements et avertissements de sécurité.
+3. [Étanchéité](waterproofing.md) : règles pour garder l'électronique au sec.
+4. [Assemblage](assembly.md) : imprimer, souder, flasher, configurer et installer.
 
-- [Guide de l'utilisateur](../guide/fr/installation.md) : installation, au quotidien, dépannage.
+La personne qui reçoit la mangeoire n'a pas besoin de ces pages. Son guide est court et non technique :
 
-Les autres parties du projet ont leur propre documentation :
+- [Guide de l'utilisateur](../guide/fr/installation.md)
 
-- [Firmware](../../firmware/README.md) (en anglais) : le programme qui tourne sur la carte caméra.
-- [Application web](../../web-app/README.md) (en anglais) : le serveur qui reçoit les photos et les publie.
+Les autres parties du projet :
+
+- [Firmware](../../firmware/README.md) (en anglais) : le programme de la carte caméra.
+- [Application web](../../web-app/README.md) (en anglais) : le serveur qui reçoit et publie les photos.
 - [Modèle 3D](../../3d-model/README.md) (en anglais) : la mangeoire à imprimer.

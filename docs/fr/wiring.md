@@ -1,26 +1,8 @@
 # Câblage
 
-Cette page montre comment relier les pièces de la [liste du matériel](hardware.md).
+Chaîne d'alimentation : panneau solaire → TP4056 → MT3608 → ESP32-CAM. La batterie se branche sur le TP4056.
 
-## Schéma
-
-```text
-Panneau solaire 6 V     --> TP4056 (IN+ / IN-)
-Batterie 18650          --> TP4056 (B+ / B-)
-TP4056 (OUT+ / OUT-)    --> MT3608 (VIN+ / VIN-)
-MT3608 (VOUT+ / VOUT-)  --> ESP32-CAM (5V / GND)    régler sur 5 V d'abord
-AM312 (VCC / GND / OUT) --> ESP32-CAM (3.3V / GND / GPIO13)
-```
-
-Le courant circule de gauche à droite :
-
-1. Le panneau solaire charge la batterie à travers le module de charge TP4056.
-2. Le TP4056 protège la batterie contre la surcharge et la décharge profonde.
-3. Le convertisseur élévateur MT3608 élève la tension de la batterie (environ 3,7 V) à 5 V.
-4. L'ESP32-CAM reçoit 5 V sur sa broche 5V.
-5. Le détecteur de mouvement AM312 reçoit 3,3 V de l'ESP32-CAM. Sa sortie réveille la carte.
-
-## Tableau des broches
+## Branchements
 
 | De | Broche | Vers | Broche |
 | --- | --- | --- | --- |
@@ -38,34 +20,32 @@ Le courant circule de gauche à droite :
 
 ## Avertissements
 
-### Réglez le MT3608 sur 5 V avant de brancher l'ESP32-CAM
+### Réglez d'abord le MT3608 sur 5 V
 
-Un MT3608 neuf peut fournir beaucoup plus que 5 V. Cette tension peut détruire l'ESP32-CAM.
+Un MT3608 neuf peut fournir beaucoup plus que 5 V. Cette tension détruit l'ESP32-CAM.
 
-1. Reliez la sortie du TP4056 (avec la batterie) à l'entrée du MT3608.
+1. Reliez la sortie du TP4056 à l'entrée du MT3608. La batterie doit être en place.
 2. Branchez un multimètre sur la sortie du MT3608.
-3. Tournez la petite vis du potentiomètre du MT3608 jusqu'à lire 5,0 V sur le multimètre.
+3. Tournez la vis du potentiomètre du MT3608 jusqu'à lire 5,0 V sur le multimètre.
 4. Débranchez le multimètre.
 5. Reliez la sortie du MT3608 à l'ESP32-CAM.
 
-### Pourquoi le convertisseur élévateur est nécessaire
+Ne supprimez pas le MT3608. Avec la tension brute de la batterie (3,7 V), l'ESP32-CAM redémarre quand le Wi-Fi et la caméra fonctionnent ensemble. Un petit régulateur 3,3 V, comme le HT7333 (250 mA au maximum), ne suffit pas.
 
-L'ESP32-CAM n'est pas stable avec les 3,7 V bruts de la batterie. Elle redémarre quand la tension baisse (une « chute de tension », en anglais « brownout »). Les petits régulateurs 3,3 V, comme le HT7333, fournissent 250 mA au maximum. Ce n'est pas suffisant quand la radio Wi-Fi et la caméra fonctionnent en même temps. Le MT3608 fournit 5 V stables au régulateur intégré de l'ESP32-CAM.
+### GPIO13 est libre seulement sans carte SD
 
-### Utilisez des fils assez épais dans les connecteurs Wago
+Seules les broches RTC (broches de l'horloge temps réel) peuvent sortir l'ESP32 de la veille profonde. Le détecteur de mouvement doit utiliser l'une d'elles. GPIO13 est une broche RTC. Elle est libre seulement quand le lecteur de carte SD n'est pas utilisé. Le projet n'utilise pas de carte SD. Les clones peuvent être différents : vérifiez le schéma de votre carte.
 
-Les fils de liaison Dupont sont souvent trop fins pour les connecteurs à levier Wago. La série Wago 221 demande une section minimale de 0,14 mm². Pour les liaisons d'alimentation, utilisez des fils plus épais ou soudez les fils.
+### Les fils Dupont sont trop fins pour les connecteurs Wago
 
-### Vérifiez que GPIO13 est libre sur votre carte
-
-Le détecteur de mouvement doit être relié à une broche GPIO (entrée/sortie à usage général, de l'anglais « general-purpose input/output ») de type RTC (horloge temps réel, de l'anglais « real-time clock »). Seules les broches RTC peuvent sortir l'ESP32 de la veille profonde. GPIO13 est libre quand vous n'utilisez pas le lecteur de carte SD. Le projet n'utilise pas la carte SD. Vérifiez le schéma de la carte que vous avez reçue, car les clones peuvent être différents.
+Les connecteurs Wago 221 demandent des fils de 0,14 mm² ou plus. Les fils de liaison Dupont sont souvent plus fins. Pour les liaisons d'alimentation, utilisez des fils plus épais ou soudez-les.
 
 ### Gardez les fils courts
 
-Les fils fournis avec les modules (15 à 30 cm) suffisent pour une mangeoire d'environ 15 cm. N'ajoutez pas de rallonges. Les fils longs augmentent la chute de tension et prennent de la place dans le boîtier.
+Les fils fournis avec les modules (15 à 30 cm) suffisent pour la mangeoire de 15 cm. N'ajoutez pas de rallonges. Les fils longs causent une chute de tension et prennent de la place dans le boîtier.
 
-### Autonomie de la batterie et hiver
+### Hiver : rechargez par USB-C
 
-Le MT3608 consomme un petit courant en permanence. L'ESP32-CAM consomme aussi plus de courant en veille profonde que les cartes récentes. En hiver, le panneau solaire fournit peu d'énergie. La batterie peut se vider.
+En hiver, le panneau solaire fournit peu d'énergie. Le MT3608 et l'ESP32-CAM consomment du courant même en veille profonde. La batterie peut se vider.
 
-Gardez le port USB-C du TP4056 accessible depuis l'extérieur du boîtier. Vous pouvez alors recharger la batterie avec un câble USB-C si nécessaire. Le [modèle 3D](../../3d-model/README.md) (en anglais) a un trou avec un bouchon pour ce port.
+Gardez le port USB-C du TP4056 accessible depuis l'extérieur du boîtier. Rechargez la batterie avec un câble USB-C si nécessaire. Le [modèle 3D](../../3d-model/README.md) (en anglais) a un trou avec un bouchon pour ce port.

@@ -1,54 +1,44 @@
-# Contributing to chirp-shot
+# Contributing
 
-Thank you for helping. This guide explains how to set up the project, how to check your change, and how to send it.
+## Rules
 
-## Ground rules
+- Be kind.
+- One pull request does one thing.
+- Never commit a secret. Edit the `*.example` files, not `web-app/.env` or `firmware/include/config.h`.
 
-- Be kind. Assume good intent.
-- One pull request does one thing. Small pull requests get reviewed faster.
-- Never commit a secret. Real config lives in `web-app/.env` and `firmware/include/config.h`, which Git ignores. Change the `*.example` files instead.
+## Tools and checks
 
-## Set up
+Run the check of each part you change before you push. The CI runs all of them.
 
-1. Fork the repository and clone your fork.
-2. Install the tools for the part you change:
+| Part | Tools | Check |
+| --- | --- | --- |
+| `web-app/` | Node.js 24+ (see `.nvmrc`) | `npm ci && npm run check` |
+| `docs/` | Node.js 24+ | `npm ci && npm test` |
+| `firmware/` | [PlatformIO](https://platformio.org/) | `pio test -e native`, then `cp include/config.example.h include/config.h && pio run -e esp32cam` |
+| `3d-model/` | [OpenSCAD](https://openscad.org/) 2021.01+ | `scripts/test.sh` |
+| Blender model | [Blender](https://www.blender.org/) 4.2+ | `blender -b -P 3d-model/blender/build_scene.py` |
+| Docker image | Docker | `docker build -f web-app/Dockerfile .` |
 
-   | Part | Tools |
-   | --- | --- |
-   | `web-app/`, `docs/` | Node.js 24 or later (see `.nvmrc`) |
-   | `firmware/` | PlatformIO |
-   | `3d-model/` | OpenSCAD 2021.01 or later, and Blender for the web model |
+On macOS with Homebrew:
 
-   On macOS with Homebrew: `brew install node platformio blender` and `brew install --cask openscad@snapshot`.
+```sh
+brew install node platformio blender
+brew install --cask openscad@snapshot
+```
 
-3. Install the dependencies of the part you change, for example:
-
-   ```sh
-   cd web-app && npm ci
-   ```
-
-## Check your change
-
-Run the same checks as the CI before you push.
-
-| Part | Command |
-| --- | --- |
-| `web-app/` | `npm run check` (typecheck, lint, tests, build) |
-| `docs/` | `npm test` (Markdown lint and link check) |
-| `firmware/` | `pio test -e native`, then `cp include/config.example.h include/config.h && pio run -e esp32cam` |
-| `3d-model/` | `scripts/test.sh` |
-| Docker | `docker build -f web-app/Dockerfile .` |
+Without Homebrew, install PlatformIO with `pip install platformio`.
 
 ## Conventions
 
-- **Tests first.** A change in behaviour comes with a test that fails without it. Keep tests deterministic: inject the clock, seed the random, use local fixtures.
-- **Strict checks stay strict.** Do not add `any`, `@ts-ignore`, or disabled lint rules. Fix the code instead.
-- **Docs are plain English.** Short sentences, one idea per sentence, active voice, numbered steps for instructions. The `docs/` pages are also shown in the web app, so use plain GitHub Markdown and relative links.
-- **3D model.** Change dimensions in `3d-model/src/params.scad`. Then run `scripts/export-stl.sh`, `blender/export-parts.sh` and `blender -b -P 3d-model/blender/build_scene.py`, and commit the updated STL and GLB files.
+- **Tests first.** A behaviour change comes with a test that fails without it.
+- **Deterministic tests.** Inject the clock, seed the random, use local fixtures.
+- **Strict checks.** Do not add `any`, `@ts-ignore` or disabled lint rules.
+- **Plain English docs.** Short sentences, active voice, numbered steps. The web app also shows `docs/`, so use plain GitHub Markdown and relative links.
+- **3D model.** See [3d-model/README.md](3d-model/README.md). Commit the updated STL and GLB files.
 
 ## Commit messages
 
-Use [Conventional Commits](https://www.conventionalcommits.org/), in English:
+Use [Conventional Commits](https://www.conventionalcommits.org/) in English. Use the folder as the scope.
 
 ```text
 feat(web-app): show the last visit time on the settings page
@@ -56,16 +46,17 @@ fix(firmware): retry the upload once after a TLS timeout
 docs: explain how to set the MT3608 output voltage
 ```
 
-Common types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `build`. Use the folder as the scope: `web-app`, `firmware`, `3d-model`, `docs`.
+Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `build`.
 
 ## Pull requests
 
-1. Create a branch from `main`.
-2. Make your change and run the checks above.
-3. Open a pull request. Say what changes, why, and how you tested it. Add a screenshot for a visible change.
-4. The CI must be green before review.
+1. Fork the repository and create a branch from `main`.
+2. Make your change and run the checks.
+3. Open a pull request. Say what changes, why, and how you tested it.
+4. Add a screenshot for a visible change.
+5. Wait for a green CI before review.
 
-## Report a bug or a security issue
+## Report a problem
 
-- Bugs and ideas: open an issue with the steps to reproduce, what you expected, and what happened.
-- Security problems: do not open a public issue. Use GitHub's private vulnerability reporting on the repository (Security tab).
+- **Bug or idea:** open an issue. Give the steps, the expected result and the actual result.
+- **Security problem:** do not open a public issue. Use GitHub private vulnerability reporting (Security tab).

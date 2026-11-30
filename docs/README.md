@@ -1,19 +1,21 @@
 # Documentation
 
-This folder explains how to build a chirp-shot bird feeder. [Version française](fr/README.md). Read the pages in this order:
+How to build a chirp-shot bird feeder. [Version française](fr/README.md).
 
-1. [Hardware](hardware.md): the parts to buy, their prices and their dimensions.
-2. [Wiring](wiring.md): how to connect the solar panel, the battery, the power modules, the camera board and the motion sensor.
-3. [Waterproofing](waterproofing.md): how to keep the electronics dry outdoors.
-4. [Assembly](assembly.md): printing, soldering, focus tuning, Wi-Fi setup, mounting and the final checklist.
+Read the pages in this order:
 
-The feeder's owner does not need any of this. Their guide is short and non-technical, in two languages:
+1. [Hardware](hardware.md): parts, prices and dimensions.
+2. [Wiring](wiring.md): connections and safety warnings.
+3. [Waterproofing](waterproofing.md): rules to keep the electronics dry.
+4. [Assembly](assembly.md): print, solder, flash, set up and install.
 
-- [Owner's guide in English](guide/en/setup.md): set up, every day, troubleshooting.
-- [Guide de l'utilisateur en français](guide/fr/installation.md) : installation, au quotidien, dépannage.
+The feeder owner does not need these pages. The owner guide is short and non-technical:
 
-The other parts of the project have their own documentation:
+- [Owner's guide in English](guide/en/setup.md)
+- [Guide de l'utilisateur en français](guide/fr/installation.md)
 
-- [Firmware](../firmware/README.md): the code that runs on the camera board.
-- [Web app](../web-app/README.md): the server that receives the photos and posts them.
+Other parts of the project:
+
+- [Firmware](../firmware/README.md): the code on the camera board.
+- [Web app](../web-app/README.md): the server that receives and posts the photos.
 - [3D model](../3d-model/README.md): the printable feeder.

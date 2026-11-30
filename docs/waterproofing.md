@@ -1,16 +1,14 @@
 # Waterproofing
 
-The feeder stays outdoors all year. Rain, dew and condensation can destroy the electronics. Apply all the rules on this page.
+The feeder stays outdoors all year. Apply every rule.
 
-## Rules
-
-1. **Put the electronics in a closed compartment, separate from the seeds.** Seeds hold moisture. Moisture near the boards causes corrosion and short circuits.
-2. **Use a roof that extends at least 2 cm past each side.** The overhang keeps rain away from the box, the camera window and the motion sensor.
-3. **Seal the lid of the electronics box.** The lid has a groove. Put a bead of silicone or a foam gasket in the groove. Without a seal, water enters through the joint.
-4. **Put a clear acrylic window in front of the camera, with silicone all around it.** The camera needs a clear view. The window keeps water out, and the silicone closes the gap at its edges.
-5. **Run the wires out through the bottom of the box.** Make a small loop in the wire below the hole (a drip loop). Water runs along the wire to the lowest point of the loop and drops off there. It does not run into the hole. Seal the hole with silicone.
-6. **Put 1 or 2 silica gel sachets in the box.** They absorb the moisture that enters anyway. Replace them 1 or 2 times per year.
-7. **Print in PETG (polyethylene terephthalate glycol), with 4 walls and a high infill.** PETG resists sun and water better than PLA (polylactic acid). Thick walls and dense infill stop water from going through the print.
-8. **Optional: apply conformal coating to the boards.** This varnish protects the boards against moisture. Do not put it on the camera lens, the connectors or the motion sensor dome.
-
-After assembly, test the feeder outdoors for several days. Look for fog inside the camera window. Refer to [assembly](assembly.md).
+| # | Rule | Reason |
+| --- | --- | --- |
+| 1 | Put the electronics in a closed compartment, separate from the seeds. | Seeds hold moisture. Moisture causes corrosion and short circuits. |
+| 2 | Use a roof that extends at least 2 cm past each side. | The roof keeps rain off the box, the camera window and the motion sensor. |
+| 3 | Put a bead of silicone or a foam gasket in the lid groove. | Water enters through a joint without a seal. |
+| 4 | Put a clear acrylic window in front of the camera. Seal its edges with silicone. | The camera keeps a clear view. Water stays out. |
+| 5 | Run the wires out through the bottom of the box. Make a drip loop below the hole. Seal the hole with silicone. | Water drops off at the lowest point of the loop, not into the hole. |
+| 6 | Put 1 or 2 silica gel sachets in the box. Replace them 1 or 2 times per year. | The sachets absorb the moisture that enters anyway. |
+| 7 | Print in PETG, with 4 walls and a high infill. | PETG resists sun and water better than PLA. A dense print stops water. |
+| 8 | Optional: apply conformal coating (protective varnish) to the boards. Keep it off the lens, the connectors and the sensor dome. | The coating protects the boards against moisture. |
