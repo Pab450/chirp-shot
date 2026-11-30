@@ -56,7 +56,10 @@ export function TestPanel({ language, now = () => new Date() }: { language: Guid
         <span>{text.lastContact}</span>
         <strong>{status?.lastHeardAt ? timeAgo(text, new Date(status.lastHeardAt), now()) : text.never}</strong>
       </p>
-      <p className="test-panel__state">{testRunning ? text.testRunsUntil(clock(testUntil)) : text.testOff}</p>
+      <p className="test-panel__state">
+        {testRunning && <span className="listening-dot" aria-hidden="true" />}
+        {testRunning ? text.testRunsUntil(clock(testUntil)) : text.testOff}
+      </p>
       <button className={`button ${testRunning ? "button--line" : "button--ink"} button--large`} type="button" onClick={() => void toggle()} disabled={busy}>
         {testRunning ? text.stopTest : text.startTest}
       </button>

@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../../src/client/App.js";
+import { LanguageProvider } from "../../src/client/i18n/language.js";
 
 // three.js needs WebGL, which jsdom does not have: the 3D viewer is replaced by a stub.
 vi.mock("../../src/client/components/FeederWindow.js", () => ({ FeederWindow: () => <div data-testid="feeder-window" /> }));
@@ -31,14 +32,40 @@ afterEach(() => {
 
 const renderAt = (path: string) =>
   render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
+    <LanguageProvider>
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+      </MemoryRouter>
+    </LanguageProvider>,
   );
 
 const settings = { whatsappGroupId: "", cooldownMinutes: 10, detectionEnabled: true, minBirdScore: 0.6, captionTemplate: "Bird at {time}", timeZone: "UTC" };
 
 describe("home page", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it("speaks the browser's language, and remembers the visitor's choice", () => {
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["fr-FR"]);
+    renderAt("/");
+    expect(screen.getByRole("link", { name: /J'ai une mangeoire/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "English" }));
+    expect(screen.getByRole("link", { name: /I have a feeder/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "English" }).getAttribute("aria-pressed")).toBe("true");
+    cleanup();
+    renderAt("/");
+    expect(screen.getByRole("link", { name: /I have a feeder/ })).toBeTruthy();
+  });
+
+  it("survives blocked storage", () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    renderAt("/");
+    expect(screen.getByRole("heading", { level: 1, name: /chirp.shot/ })).toBeTruthy();
+  });
+
   it("shows the promise, the price and the two doors without signing in", () => {
     renderAt("/");
     expect(screen.getByRole("heading", { level: 1, name: /chirp.shot/ })).toBeTruthy();

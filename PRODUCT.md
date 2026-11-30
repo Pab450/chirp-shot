@@ -14,6 +14,7 @@ Vite + React (client) served by Express through `vite-express` (one Node process
 
 - **Makers** who find the repository and want to build their own feeder. They read the hardware docs, print the parts, flash the firmware and self-host the server.
 - **The owner of one feeder**, who signs in to the settings page to link WhatsApp, pick the group and tune detection.
+- **The person who receives a finished feeder** (a gift or a sale, often older and non-technical). They follow the owner guide on their phone: sun, Wi-Fi, seeds, test. The builder keeps the server and WhatsApp.
 - **Friends and family in the WhatsApp group**, who only see the bird photos. They never open the web app.
 
 ## Product Purpose
@@ -41,7 +42,8 @@ A complete, documented, cheap build (hardware, firmware, 3D model, server) inste
 
 ## Brand Commitments
 
-- Name: chirp-shot. MIT licence. All public text in English.
+- Name: chirp-shot. MIT licence.
+- Languages: the home page, the site chrome and the owner guide are in French and English, auto-detected from the browser, with a FR | EN switch in the fold strip. The build docs, the settings page and the repository are in English.
 
 ## Evidence on Hand
 

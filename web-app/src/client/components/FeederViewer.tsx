@@ -17,7 +17,7 @@ function Feeder() {
  */
 export default function FeederViewer() {
   // The square window on small screens needs more room around the tilted roof.
-  const margin = window.matchMedia("(max-width: 960px)").matches ? 1.45 : 1.15;
+  const margin = window.matchMedia("(max-width: 960px)").matches ? 1.3 : 0.95;
   return (
     <Canvas camera={{ position: [0.42, 0.22, 0.42], fov: 32, near: 0.01, far: 20 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
       <hemisphereLight args={["#ffffff", "#2f6b3f", 1.6]} />

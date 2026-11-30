@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../../src/client/App.js";
+import { LanguageProvider } from "../../src/client/i18n/language.js";
 import { FeederPanel, describeResult } from "../../src/client/components/FeederPanel.js";
 import { GUIDE_FILES, GUIDE_LANGUAGES, guideMarkdown, preferredLanguage, resolveGuideLink, splitGuide } from "../../src/client/guide/guidePages.js";
 import { GUIDE_TEXT, timeAgo } from "../../src/client/guide/guideText.js";
@@ -35,9 +36,11 @@ afterEach(() => {
 
 const renderAt = (path: string) =>
   render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
+    <LanguageProvider>
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+      </MemoryRouter>
+    </LanguageProvider>,
   );
 
 describe("guide content", () => {
@@ -96,12 +99,25 @@ describe("guide content", () => {
 });
 
 describe("guide page", () => {
+  it("follows the language of a shared guide link", () => {
+    renderAt("/guide/fr/installation");
+    expect(screen.getByRole("link", { name: "Construire" })).toBeTruthy();
+    expect(document.documentElement.lang).toBe("fr");
+  });
+
   it("shows the setup steps with a rail, in the chosen language", () => {
     renderAt(`/guide/fr/${GUIDE_FILES.fr.setup}`);
     expect(screen.getByRole("heading", { level: 1, name: "Installer votre mangeoire" })).toBeTruthy();
     const rail = screen.getByRole("navigation", { name: "Étapes de l'installation" });
     expect(within(rail).getAllByRole("link").length).toBeGreaterThanOrEqual(8);
-    expect(screen.getByRole("link", { name: "English" }).getAttribute("href")).toBe("/guide/en/setup");
+  });
+
+  it("switches the guide and the whole site to the other language", () => {
+    renderAt("/guide/fr/aide");
+    fireEvent.click(screen.getByRole("button", { name: "English" }));
+    expect(screen.getByRole("heading", { level: 1, name: "It does not work" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Build" })).toBeTruthy();
+    expect(localStorage.getItem("chirp-shot.language")).toBe("en");
   });
 
   it("ticks a step, remembers it, and lets the reader undo it", () => {

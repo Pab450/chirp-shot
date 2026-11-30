@@ -10,7 +10,6 @@ import {
   GUIDE_LANGUAGES,
   guideMarkdown,
   pageKeyFromSlug,
-  preferredLanguage,
   resolveGuideLink,
   splitGuide,
   type GuideLanguage,
@@ -18,6 +17,7 @@ import {
 } from "../guide/guidePages.js";
 import { GUIDE_TEXT } from "../guide/guideText.js";
 import { useStepProgress } from "../guide/useStepProgress.js";
+import { useLanguage } from "../i18n/language.js";
 import { NotFoundPage } from "./NotFoundPage.js";
 
 const PAGE_ORDER: GuidePageKey[] = ["setup", "everyday", "help"];
@@ -35,9 +35,9 @@ function isGuideLanguage(value: string | undefined): value is GuideLanguage {
   return GUIDE_LANGUAGES.some((language) => language === value);
 }
 
-/** /guide: send the reader to the guide in their browser's language. */
+/** /guide: send the reader to the guide in the site language (saved choice, else the browser's). */
 export function GuideRedirect() {
-  const language = preferredLanguage(navigator.languages.length > 0 ? navigator.languages : [navigator.language]);
+  const { language } = useLanguage();
   return <Navigate to={`/guide/${language}/${GUIDE_FILES[language].setup}`} replace />;
 }
 
@@ -47,6 +47,12 @@ export function GuidePage() {
   const pageKey = isGuideLanguage(language) && fileSlug ? pageKeyFromSlug(language, fileSlug) : undefined;
   const markdown = isGuideLanguage(language) && pageKey ? guideMarkdown(language, pageKey) : undefined;
   const document_ = markdown ? splitGuide(markdown) : undefined;
+  const site = useLanguage();
+
+  // A guide link shared in one language switches the whole site to it.
+  useEffect(() => {
+    if (isGuideLanguage(language) && language !== site.language) site.setLanguage(language);
+  }, [language, site]);
 
   useEffect(() => {
     if (!document_) return;
@@ -57,7 +63,6 @@ export function GuidePage() {
   if (!isGuideLanguage(language) || !pageKey || !document_) return <NotFoundPage />;
 
   const text = GUIDE_TEXT[language];
-  const otherLanguage: GuideLanguage = language === "fr" ? "en" : "fr";
   const components = markdownComponents(language);
 
   return (
@@ -70,9 +75,6 @@ export function GuidePage() {
             </NavLink>
           ))}
         </nav>
-        <Link className="guide__language" to={`/guide/${otherLanguage}/${GUIDE_FILES[otherLanguage][pageKey]}`} lang={otherLanguage}>
-          {text.otherLanguage}
-        </Link>
       </header>
 
       <h1 className="guide__title">{document_.title}</h1>

@@ -22,7 +22,6 @@ type GuideText = {
   testOff: string;
   serverUnreachable: string;
   tooManyTries: string;
-  otherLanguage: string;
 };
 
 export const GUIDE_TEXT: Record<GuideLanguage, GuideText> = {
@@ -48,7 +47,6 @@ export const GUIDE_TEXT: Record<GuideLanguage, GuideText> = {
     testOff: "Le test est arrêté.",
     serverUnreachable: "Le site ne répond pas. Réessayez dans un moment.",
     tooManyTries: "Trop d'essais. Attendez une minute.",
-    otherLanguage: "English",
   },
   en: {
     tabs: { setup: "Setup", everyday: "Every day", help: "It does not work" },
@@ -72,7 +70,6 @@ export const GUIDE_TEXT: Record<GuideLanguage, GuideText> = {
     testOff: "The test is off.",
     serverUnreachable: "The website does not answer. Try again in a moment.",
     tooManyTries: "Too many tries. Wait one minute.",
-    otherLanguage: "Français",
   },
 };
 
