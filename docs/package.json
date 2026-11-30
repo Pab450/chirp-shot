@@ -1,0 +1,12 @@
+{
+  "name": "chirp-shot-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "markdownlint-cli2 \"*.md\"",
+    "test": "npm run lint && node --test tests/"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "0.24.2"
+  }
+}

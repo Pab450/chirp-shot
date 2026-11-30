@@ -1,0 +1,7 @@
+{
+  // Default rules, except line length: prose is written one paragraph per line.
+  "config": {
+    "default": true,
+    "MD013": false
+  }
+}
