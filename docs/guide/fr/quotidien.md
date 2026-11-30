@@ -33,6 +33,6 @@ Refaites les étapes [Réveillez-la](installation.md#réveillez-la) et [Connecte
 
 ## Une fois par an
 
-Demandez à la personne qui vous a offert la mangeoire de changer les sachets anti-humidité du boîtier.
+Changez le sachet anti-humidité.
 
 Un problème ? Lisez [Ça ne marche pas](aide.md).

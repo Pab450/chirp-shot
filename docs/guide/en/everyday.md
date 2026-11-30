@@ -33,6 +33,6 @@ Do the steps [Wake it up](setup.md#wake-it-up) and [Connect it to Wi-Fi](setup.m
 
 ## Once a year
 
-Ask the person who gave you the feeder to change the anti-moisture bags in the box.
+Change the anti-moisture bag.
 
 A problem? Read [It does not work](help.md).
