@@ -65,7 +65,7 @@ jobs:
           cp include/config.example.h include/config.h
           pio run -e esp32cam
 
-  3d-model:
+  model-3d:
     name: 3D model (OpenSCAD fit checks, STL export)
     runs-on: ubuntu-latest
     steps:
