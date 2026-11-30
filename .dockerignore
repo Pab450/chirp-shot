@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.example
+web-app/data
+firmware
+3d-model
+.git
+.github
+.claude
+.impeccable
+**/.DS_Store

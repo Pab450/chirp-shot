@@ -1,0 +1,19 @@
+# Run the chirp-shot web app:
+#   cp web-app/.env.example web-app/.env   # then fill in the secrets
+#   docker compose up -d
+services:
+  web-app:
+    build:
+      context: .
+      dockerfile: web-app/Dockerfile
+    image: chirp-shot-web-app
+    restart: unless-stopped
+    env_file: web-app/.env
+    ports:
+      - "${CHIRP_SHOT_PORT:-3000}:3000"
+    volumes:
+      # WhatsApp session, settings and the downloaded detection model survive restarts.
+      - chirp-shot-data:/app/data
+
+volumes:
+  chirp-shot-data:
