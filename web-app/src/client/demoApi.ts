@@ -1,29 +1,37 @@
-import { GROUP_MESSAGES } from "../shared/groupMessages.js";
+import { GROUP_MESSAGES, type MessageLanguage } from "../shared/groupMessages.js";
 import type { Api } from "./api.js";
 import { ApiError, type FeederStatus, type Settings, type Sighting, type WhatsAppGroup } from "./apiTypes.js";
 
 const TEST_MODE_MINUTES = 10;
 const LAST_VISIT_MINUTES_AGO = 12;
 
-const DEMO_GROUPS: WhatsAppGroup[] = [
-  { id: "demo-family@g.us", name: "Family" },
-  { id: "demo-garden@g.us", name: "Garden birds" },
-];
+const DEMO_GROUPS: Record<MessageLanguage, WhatsAppGroup[]> = {
+  en: [
+    { id: "demo-family@g.us", name: "Family" },
+    { id: "demo-garden@g.us", name: "Garden birds" },
+  ],
+  fr: [
+    { id: "demo-family@g.us", name: "Famille" },
+    { id: "demo-garden@g.us", name: "Oiseaux du jardin" },
+  ],
+};
 
 /**
  * A stand-in for the server, for the static demo on GitHub Pages.
  * Any password signs in. Nothing leaves the browser, and a reload resets everything.
+ * The sample data speaks the visitor's language at the time the demo opens.
  */
-export function createDemoApi(now: () => Date = () => new Date()): Api {
+export function createDemoApi(language: MessageLanguage, now: () => Date = () => new Date()): Api {
+  const groups = DEMO_GROUPS[language];
   let signedIn = false;
   let testModeUntil: string | null = null;
   let settings: Settings = {
-    whatsappGroupId: DEMO_GROUPS[0]?.id ?? "",
+    whatsappGroupId: groups[0]?.id ?? "",
     cooldownMinutes: 10,
     detectionEnabled: true,
     minBirdScore: 0.5,
-    messageLanguage: "en",
-    captionTemplate: GROUP_MESSAGES.en.defaultCaption,
+    messageLanguage: language,
+    captionTemplate: GROUP_MESSAGES[language].defaultCaption,
     timeZone: "Europe/Paris",
   };
 
@@ -55,7 +63,7 @@ export function createDemoApi(now: () => Date = () => new Date()): Api {
         return { ...settings };
       }),
     whatsapp: () => asAdmin(() => ({ state: "connected" as const, qrImage: null })),
-    groups: () => asAdmin(() => DEMO_GROUPS.map((group) => ({ ...group }))),
+    groups: () => asAdmin(() => groups.map((group) => ({ ...group }))),
     feederStatus: () => {
       const visit = lastVisit();
       const status: FeederStatus = { lastHeardAt: visit.receivedAt, testModeUntil };

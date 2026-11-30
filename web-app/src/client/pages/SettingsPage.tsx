@@ -2,14 +2,22 @@ import { useCallback, useEffect, useState, type SubmitEvent } from "react";
 import { GROUP_MESSAGES, type MessageLanguage } from "../../shared/groupMessages.js";
 import { FeederPanel } from "../components/FeederPanel.js";
 import { api, ApiError, IS_DEMO, type Settings, type WhatsAppGroup, type WhatsAppStatus } from "../api.js";
+import { useLanguage } from "../i18n/language.js";
+import { SETTINGS_TEXT } from "../i18n/settingsText.js";
+
+type Text = (typeof SETTINGS_TEXT)["en"];
 
 type SessionState = "checking" | "signed-out" | "signed-in" | "unreachable";
 
 export function SettingsPage() {
   const [session, setSession] = useState<SessionState>("checking");
+  const text = SETTINGS_TEXT[useLanguage().language];
 
   useEffect(() => {
-    document.title = "Settings · chirp-shot";
+    document.title = `${text.title} · chirp-shot`;
+  }, [text]);
+
+  useEffect(() => {
     api.session().then(
       ({ signedIn }) => {
         setSession(signedIn ? "signed-in" : "signed-out");
@@ -22,20 +30,21 @@ export function SettingsPage() {
 
   return (
     <section className="sheet">
-      <h1>Settings</h1>
+      <h1>{text.title}</h1>
       {IS_DEMO && (
         <p className="notice" role="note">
-          {session === "signed-in" ? "Demo: nothing is saved. Reload to start again." : "Demo: any password works."}
+          {session === "signed-in" ? text.demoSignedIn : text.demoSignedOut}
         </p>
       )}
-      {session === "checking" && <p aria-live="polite">Checking your session…</p>}
+      {session === "checking" && <p aria-live="polite">{text.checking}</p>}
       {session === "unreachable" && (
         <p className="notice notice--error" role="alert">
-          No answer from the server. Start it, then reload.
+          {text.unreachable}
         </p>
       )}
       {session === "signed-out" && (
         <LoginForm
+          text={text}
           onSignedIn={() => {
             setSession("signed-in");
           }}
@@ -43,6 +52,7 @@ export function SettingsPage() {
       )}
       {session === "signed-in" && (
         <AdminPanels
+          text={text}
           onSignedOut={() => {
             setSession("signed-out");
           }}
@@ -52,7 +62,7 @@ export function SettingsPage() {
   );
 }
 
-function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
+function LoginForm({ text, onSignedIn }: { text: Text; onSignedIn: () => void }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -67,10 +77,10 @@ function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
     } catch (caught) {
       setError(
         caught instanceof ApiError && caught.status === 429
-          ? "Too many attempts. Wait 15 minutes."
+          ? text.login.tooMany
           : caught instanceof ApiError && caught.status === 401
-            ? "Wrong password. Try again."
-            : "No answer from the server. Try again.",
+            ? text.login.wrong
+            : text.login.noAnswer,
       );
     } finally {
       setBusy(false);
@@ -79,8 +89,8 @@ function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
 
   return (
     <form className="panel-form login" onSubmit={(event) => void submit(event)}>
-      <p>Sign in to link WhatsApp and change the settings.</p>
-      <label htmlFor="password">Admin password</label>
+      <p>{text.login.intro}</p>
+      <label htmlFor="password">{text.login.password}</label>
       <input
         id="password"
         type="password"
@@ -99,20 +109,17 @@ function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
         </p>
       )}
       <button className="button button--ink" type="submit" disabled={busy}>
-        {busy ? "Signing in…" : "Sign in"}
+        {busy ? text.login.submitting : text.login.submit}
       </button>
     </form>
   );
 }
 
-const STATE_TEXT: Record<WhatsAppStatus["state"], { label: string; next: string }> = {
-  connecting: { label: "Connecting", next: "Wait a few seconds." },
-  "waiting-for-scan": { label: "Not linked", next: "In WhatsApp: Settings → Linked devices → Link a device. Scan this code." },
-  connected: { label: "Linked", next: "Pick the group." },
-  disconnected: { label: "Disconnected", next: "The server reconnects by itself." },
-};
+function isSettingsField(field: string): field is keyof Settings {
+  return field in SETTINGS_TEXT.en.fieldErrors;
+}
 
-function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
+function AdminPanels({ text, onSignedOut }: { text: Text; onSignedOut: () => void }) {
   const [settings, setSettings] = useState<Settings | null>(null);
   const [whatsapp, setWhatsapp] = useState<WhatsAppStatus | null>(null);
   const [groups, setGroups] = useState<WhatsAppGroup[]>([]);
@@ -125,8 +132,9 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
       onSignedOut();
       return;
     }
-    setMessage({ kind: "error", text: caught instanceof Error ? caught.message : "Something went wrong." });
-  }, [onSignedOut]);
+    // Server messages are in English: show our own text in the visitor's language.
+    setMessage({ kind: "error", text: caught instanceof ApiError && caught.status === 409 ? text.whatsapp.linkFirst : text.genericError });
+  }, [onSignedOut, text]);
 
   useEffect(() => {
     api.settings().then(setSettings, failed);
@@ -150,7 +158,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
     };
   }, [failed]);
 
-  if (!settings) return <p aria-live="polite">Loading settings…</p>;
+  if (!settings) return <p aria-live="polite">{text.loading}</p>;
 
   const update = <K extends keyof Settings>(key: K, value: Settings[K]) => {
     setSettings({ ...settings, [key]: value });
@@ -164,11 +172,11 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
     try {
       setSettings(await api.saveSettings(settings));
       setFieldErrors({});
-      setMessage({ kind: "ok", text: "Settings saved." });
+      setMessage({ kind: "ok", text: text.saved });
     } catch (caught) {
       if (caught instanceof ApiError && caught.issues.length > 0) {
-        setFieldErrors(Object.fromEntries(caught.issues.map((issue) => [issue.field, issue.message])));
-        setMessage({ kind: "error", text: "Some values are wrong. See the marked fields." });
+        setFieldErrors(Object.fromEntries(caught.issues.map(({ field }) => [field, isSettingsField(field) ? text.fieldErrors[field] : text.genericError])));
+        setMessage({ kind: "error", text: text.invalid });
       } else failed(caught);
     } finally {
       setSaving(false);
@@ -178,7 +186,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
   const sendTest = () => {
     setMessage(null);
     api.sendTestMessage().then(() => {
-      setMessage({ kind: "ok", text: "Test message sent." });
+      setMessage({ kind: "ok", text: text.whatsapp.testSent });
     }, failed);
   };
 
@@ -186,7 +194,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
     api.logout().then(onSignedOut, failed);
   };
 
-  const state = whatsapp ? STATE_TEXT[whatsapp.state] : null;
+  const state = whatsapp ? text.whatsapp.states[whatsapp.state] : null;
 
   return (
     <form className="panel-form admin" onSubmit={(event) => void save(event)} noValidate>
@@ -199,13 +207,13 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
       <FeederPanel />
 
       <fieldset>
-        <legend>WhatsApp</legend>
+        <legend>{text.whatsapp.legend}</legend>
         <p className="status-line" aria-live="polite">
           <span className={`status-dot status-dot--${whatsapp?.state ?? "connecting"}`} aria-hidden="true" />
-          <strong>{state?.label ?? "Checking"}</strong> {state?.next}
+          <strong>{state?.label ?? text.whatsapp.checking}</strong> {state?.next}
         </p>
-        {whatsapp?.qrImage && <img className="qr" src={whatsapp.qrImage} width={240} height={240} alt="QR code to link the feeder to WhatsApp" />}
-        <label htmlFor="group">Group that receives the photos</label>
+        {whatsapp?.qrImage && <img className="qr" src={whatsapp.qrImage} width={240} height={240} alt={text.whatsapp.qrAlt} />}
+        <label htmlFor="group">{text.whatsapp.group}</label>
         <select
           id="group"
           value={settings.whatsappGroupId}
@@ -215,9 +223,9 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           }}
           aria-describedby="group-hint"
         >
-          <option value="">No group selected</option>
+          <option value="">{text.whatsapp.noGroup}</option>
           {settings.whatsappGroupId && !groups.some((group) => group.id === settings.whatsappGroupId) && (
-            <option value={settings.whatsappGroupId}>Saved group ({settings.whatsappGroupId})</option>
+            <option value={settings.whatsappGroupId}>{text.whatsapp.savedGroup(settings.whatsappGroupId)}</option>
           )}
           {groups.map((group) => (
             <option key={group.id} value={group.id}>
@@ -226,16 +234,16 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           ))}
         </select>
         <p id="group-hint" className="hint">
-          The linked number must be in the group.
+          {text.whatsapp.groupHint}
         </p>
         <FieldError message={fieldErrors["whatsappGroupId"]} />
         <button className="button button--line" type="button" onClick={sendTest} disabled={whatsapp?.state !== "connected" || !settings.whatsappGroupId}>
-          Send a test message
+          {text.whatsapp.sendTest}
         </button>
       </fieldset>
 
       <fieldset>
-        <legend>Bird detection</legend>
+        <legend>{text.detection.legend}</legend>
         <label className="check">
           <input
             type="checkbox"
@@ -244,10 +252,10 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
               update("detectionEnabled", event.target.checked);
             }}
           />
-          Post only photos with a bird
+          {text.detection.enabled}
         </label>
         <label htmlFor="score">
-          Minimum confidence: <output htmlFor="score">{Math.round(settings.minBirdScore * 100)} %</output>
+          {text.detection.minScore} <output htmlFor="score">{Math.round(settings.minBirdScore * 100)} %</output>
         </label>
         <input
           id="score"
@@ -263,14 +271,14 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           aria-describedby="score-hint"
         />
         <p id="score-hint" className="hint">
-          Lower: more photos, more mistakes. Higher: fewer mistakes, missed birds.
+          {text.detection.hint}
         </p>
         <FieldError message={fieldErrors["minBirdScore"]} />
       </fieldset>
 
       <fieldset>
-        <legend>Posting</legend>
-        <label htmlFor="cooldown">Minutes between two posts</label>
+        <legend>{text.posting.legend}</legend>
+        <label htmlFor="cooldown">{text.posting.cooldown}</label>
         <input
           id="cooldown"
           type="number"
@@ -284,7 +292,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           aria-invalid={fieldErrors["cooldownMinutes"] ? true : undefined}
         />
         <FieldError message={fieldErrors["cooldownMinutes"]} />
-        <label htmlFor="message-language">Message language</label>
+        <label htmlFor="message-language">{text.posting.language}</label>
         <select
           id="message-language"
           value={settings.messageLanguage}
@@ -298,7 +306,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           <option value="fr">Français</option>
           <option value="en">English</option>
         </select>
-        <label htmlFor="caption">Caption</label>
+        <label htmlFor="caption">{text.posting.caption}</label>
         <input
           id="caption"
           type="text"
@@ -311,10 +319,11 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           aria-invalid={fieldErrors["captionTemplate"] ? true : undefined}
         />
         <p id="caption-hint" className="hint">
-          <code>{"{time}"}</code> becomes the visit time, e.g. 10:42.
+          <code>{text.posting.captionHint[0]}</code>
+          {text.posting.captionHint[1]}
         </p>
         <FieldError message={fieldErrors["captionTemplate"]} />
-        <label htmlFor="timezone">Time zone</label>
+        <label htmlFor="timezone">{text.posting.timeZone}</label>
         <input
           id="timezone"
           type="text"
@@ -326,17 +335,17 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           aria-invalid={fieldErrors["timeZone"] ? true : undefined}
         />
         <p id="timezone-hint" className="hint">
-          E.g. Europe/Paris. Yours: {Intl.DateTimeFormat().resolvedOptions().timeZone}.
+          {text.posting.timeZoneHint(Intl.DateTimeFormat().resolvedOptions().timeZone)}
         </p>
         <FieldError message={fieldErrors["timeZone"]} />
       </fieldset>
 
       <div className="admin__actions">
         <button className="button button--ink" type="submit" disabled={saving}>
-          {saving ? "Saving…" : "Save settings"}
+          {saving ? text.saving : text.save}
         </button>
         <button className="button button--quiet" type="button" onClick={signOut}>
-          Sign out
+          {text.signOut}
         </button>
       </div>
     </form>

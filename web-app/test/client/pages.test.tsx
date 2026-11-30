@@ -176,7 +176,7 @@ describe("settings page", () => {
     renderAt("/settings");
     expect(await screen.findByRole("option", { name: "Garden" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
-    expect(await screen.findByText("must be an IANA time zone")).toBeTruthy();
+    expect(await screen.findByText("Unknown time zone. Use a name like Europe/Paris.")).toBeTruthy();
     expect(screen.getByLabelText("Time zone").getAttribute("aria-invalid")).toBe("true");
   });
 
@@ -202,5 +202,46 @@ describe("settings page", () => {
     await waitFor(() => {
       expect(screen.getByLabelText("Admin password")).toBeTruthy();
     });
+  });
+});
+
+describe("French", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["fr-FR"]);
+  });
+
+  it("shows the settings in French, server errors included", async () => {
+    let signedIn = false;
+    routes["GET /api/auth/session"] = () => ({ status: 200, body: { signedIn } });
+    routes["POST /api/auth/login"] = () => {
+      signedIn = true;
+      return { status: 204 };
+    };
+    routes["GET /api/admin/settings"] = { status: 200, body: settings };
+    routes["GET /api/admin/whatsapp"] = { status: 200, body: { state: "connected", qrImage: null } };
+    routes["GET /api/admin/whatsapp/groups"] = { status: 200, body: [{ id: "1-2@g.us", name: "Jardin" }] };
+    routes["GET /api/feeder/status"] = { status: 200, body: { lastHeardAt: null, testModeUntil: null, lastSighting: null } };
+    routes["PUT /api/admin/settings"] = { status: 400, body: { error: "Invalid settings", issues: [{ field: "timeZone", message: "must be an IANA time zone" }] } };
+
+    renderAt("/settings");
+    expect(await screen.findByRole("heading", { name: "Réglages" })).toBeTruthy();
+    fireEvent.change(await screen.findByLabelText("Mot de passe administrateur"), { target: { value: "secret" } });
+    fireEvent.click(screen.getByRole("button", { name: "Se connecter" }));
+
+    expect(await screen.findByText("Relié")).toBeTruthy();
+    expect(screen.getByText("Mangeoire")).toBeTruthy();
+    expect(screen.getByText("Lancer le test")).toBeTruthy();
+    expect(screen.getByText("Détection des oiseaux")).toBeTruthy();
+    expect(screen.getByLabelText("Minutes entre deux publications")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Enregistrer les réglages" }));
+    expect(await screen.findByText("Fuseau horaire inconnu. Utilisez un nom comme Europe/Paris.")).toBeTruthy();
+    expect(document.title).toBe("Réglages · chirp-shot");
+  });
+
+  it("shows the missing page in French", () => {
+    renderAt("/nulle-part");
+    expect(screen.getByRole("heading", { name: "Rien n'a poussé ici" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Retour à la mangeoire" })).toBeTruthy();
   });
 });

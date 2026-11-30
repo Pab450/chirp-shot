@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createDemoApi } from "../../src/client/demoApi.js";
 
 const NOW = new Date("2026-05-01T08:00:00.000Z");
-const demo = () => createDemoApi(() => NOW);
+const demo = () => createDemoApi("en", () => NOW);
 
 describe("demo api", () => {
   it("signs in with any password and signs out", async () => {
@@ -58,6 +58,15 @@ describe("demo api", () => {
     expect((await api.feederStatus()).testModeUntil).toBe(testModeUntil);
     await api.stopTestMode();
     expect((await api.feederStatus()).testModeUntil).toBeNull();
+  });
+});
+
+describe("demo api in French", () => {
+  it("speaks French: groups, caption and message language", async () => {
+    const api = createDemoApi("fr", () => NOW);
+    await api.login("x");
+    expect((await api.groups()).map((group) => group.name)).toEqual(["Famille", "Oiseaux du jardin"]);
+    expect(await api.settings()).toMatchObject({ messageLanguage: "fr", captionTemplate: "Nouveau visiteur à la mangeoire, {time}" });
   });
 });
 

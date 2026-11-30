@@ -27,6 +27,7 @@ type SiteText = {
   packed: string;
   licence: [string, string, string];
   selfHosted: string;
+  notFound: { title: string; text: string; back: string };
 };
 
 export const SITE_TEXT: Record<SiteLanguage, SiteText> = {
@@ -91,6 +92,7 @@ export const SITE_TEXT: Record<SiteLanguage, SiteText> = {
     packed: "Packed for the 2026 season.",
     licence: ["Free and open source under the ", "MIT licence", "."],
     selfHosted: "Your photos stay with you.",
+    notFound: { title: "Nothing grew here", text: "This page does not exist. It may have moved.", back: "Back to the feeder" },
   },
   fr: {
     title: "chirp-shot · la mangeoire solaire qui envoie ses visiteurs sur WhatsApp",
@@ -153,5 +155,6 @@ export const SITE_TEXT: Record<SiteLanguage, SiteText> = {
     packed: "Emballée pour la saison 2026.",
     licence: ["Libre et open source, sous ", "licence MIT", "."],
     selfHosted: "Vos photos restent chez vous.",
+    notFound: { title: "Rien n'a poussé ici", text: "Cette page n'existe pas. Elle a peut-être changé d'adresse.", back: "Retour à la mangeoire" },
   },
 };

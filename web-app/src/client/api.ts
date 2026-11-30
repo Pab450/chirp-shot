@@ -1,5 +1,6 @@
 import { ApiError, type FeederStatus, type Settings, type WhatsAppGroup, type WhatsAppStatus } from "./apiTypes.js";
 import { createDemoApi } from "./demoApi.js";
+import { initialLanguage } from "./i18n/language.js";
 
 export * from "./apiTypes.js";
 
@@ -36,4 +37,4 @@ export type Api = typeof serverApi;
 /** The GitHub Pages build (`npm run build:demo`) has no server: it talks to an in-memory one. */
 export const IS_DEMO = import.meta.env.MODE === "demo";
 
-export const api: Api = IS_DEMO ? createDemoApi() : serverApi;
+export const api: Api = IS_DEMO ? createDemoApi(initialLanguage()) : serverApi;

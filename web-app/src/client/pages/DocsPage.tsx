@@ -7,9 +7,9 @@ import { docPagesFor, readingOrder } from "../docs/docPages.js";
 import { useLanguage, type SiteLanguage } from "../i18n/language.js";
 import { NotFoundPage } from "./NotFoundPage.js";
 
-const DOCS_TEXT: Record<SiteLanguage, { index: string; next: string; suffix: string; nav: string }> = {
-  en: { index: "Instructions", next: "Next:", suffix: "chirp-shot docs", nav: "Documentation" },
-  fr: { index: "Notice", next: "Suite :", suffix: "doc chirp-shot", nav: "Documentation" },
+const DOCS_TEXT: Record<SiteLanguage, { index: string; next: string; suffix: string; nav: string; table: string }> = {
+  en: { index: "Instructions", next: "Next:", suffix: "chirp-shot docs", nav: "Documentation", table: "Table, scrolls sideways" },
+  fr: { index: "Notice", next: "Suite :", suffix: "doc chirp-shot", nav: "Documentation", table: "Tableau, défile sur le côté" },
 };
 
 const markdownComponentsFor = (language: SiteLanguage): Components => ({
@@ -27,7 +27,7 @@ const markdownComponentsFor = (language: SiteLanguage): Components => ({
   table({ children }) {
     // Wide tables scroll inside their own box instead of stretching the page on phones.
     return (
-      <div className="table-scroll" tabIndex={0} role="region" aria-label="Table">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={DOCS_TEXT[language].table}>
         <table>{children}</table>
       </div>
     );

@@ -9,7 +9,7 @@ import { LanguageProvider } from "../../src/client/i18n/language.js";
 vi.mock("../../src/client/api.js", async (importOriginal) => {
   const real = await importOriginal<typeof import("../../src/client/api.js")>();
   const { createDemoApi } = await import("../../src/client/demoApi.js");
-  return { ...real, IS_DEMO: true, api: createDemoApi() };
+  return { ...real, IS_DEMO: true, api: createDemoApi("en") };
 });
 vi.mock("../../src/client/components/FeederWindow.js", () => ({ FeederWindow: () => <div data-testid="feeder-window" /> }));
 

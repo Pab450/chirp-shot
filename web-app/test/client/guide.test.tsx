@@ -4,7 +4,8 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../../src/client/App.js";
 import { LanguageProvider } from "../../src/client/i18n/language.js";
-import { FeederPanel, describeResult } from "../../src/client/components/FeederPanel.js";
+import { FeederPanel } from "../../src/client/components/FeederPanel.js";
+import { SETTINGS_TEXT } from "../../src/client/i18n/settingsText.js";
 import { GUIDE_FILES, GUIDE_LANGUAGES, guideMarkdown, preferredLanguage, resolveGuideLink, splitGuide } from "../../src/client/guide/guidePages.js";
 import { GUIDE_TEXT, timeAgo } from "../../src/client/guide/guideText.js";
 
@@ -162,9 +163,15 @@ describe("guide page", () => {
     expect(screen.getByRole("link", { name: "It does not work" }).getAttribute("aria-current")).toBe("page");
   });
 
-  it.each(["/guide/de/setup", "/guide/en/nope", "/guide/fr/setup"])("shows not found for %s", (path) => {
+  it.each([
+    ["/guide/de/setup", "Nothing grew here"],
+    ["/guide/en/nope", "Nothing grew here"],
+    // The address is French, so the missing page is too.
+    ["/guide/fr/setup", "Rien n'a poussé ici"],
+  ])("shows not found for %s", (path, heading) => {
+    localStorage.setItem("chirp-shot.language", "en");
     renderAt(path);
-    expect(screen.getByRole("heading", { name: "Nothing grew here" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: heading })).toBeTruthy();
   });
 });
 
@@ -175,7 +182,14 @@ describe("feeder panel", () => {
     [{ status: "skipped", reason: "no-bird" }, "Not posted: no bird."],
     [{ status: "failed", error: "boom" }, "Error: boom. See the server logs."],
   ] as const)("describes %o", (result, text) => {
-    expect(describeResult(result)).toBe(text);
+    expect(SETTINGS_TEXT.en.feeder.result(result)).toBe(text);
+  });
+
+  it.each([
+    [{ status: "sent", birdScore: 0.82 }, "Publiée (oiseau, 82 %)."],
+    [{ status: "skipped", reason: "cooldown" }, "Pas publiée : délai entre deux publications."],
+  ] as const)("describes %o in French", (result, text) => {
+    expect(SETTINGS_TEXT.fr.feeder.result(result)).toBe(text);
   });
 
   it("shows the last photo and warns when the feeder is quiet", async () => {
@@ -187,12 +201,15 @@ describe("feeder panel", () => {
         lastSighting: { receivedAt: "2026-01-01T08:00:00.000Z", photoCount: 3, testMode: false, result: { status: "skipped", reason: "cooldown" } },
       },
     };
+    localStorage.setItem("chirp-shot.language", "en");
     render(
-      <MemoryRouter>
-        <Routes>
-          <Route path="*" element={<FeederPanel now={() => new Date("2026-01-05T08:00:00.000Z")} />} />
-        </Routes>
-      </MemoryRouter>,
+      <LanguageProvider>
+        <MemoryRouter>
+          <Routes>
+            <Route path="*" element={<FeederPanel now={() => new Date("2026-01-05T08:00:00.000Z")} />} />
+          </Routes>
+        </MemoryRouter>
+      </LanguageProvider>,
     );
     expect((await screen.findByAltText("Sharpest photo of the last visit")).getAttribute("src")).toContain("/api/feeder/last-photo");
     expect(screen.getByText(/cooldown/)).toBeTruthy();
