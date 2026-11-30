@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T18:13:51+00:00",
+  "title": "Design System: chirp-shot",
+  "extensions": {
+    "colorMeta": {
+      "millet": {
+        "role": "primary",
+        "displayName": "Millet Yellow",
+        "canonical": "#f2c230",
+        "cssVar": "--millet",
+        "tonalRamp": [
+          "#180600",
+          "#371e00",
+          "#593900",
+          "#7e5600",
+          "#a47900",
+          "#c4a03b",
+          "#e5c87c",
+          "#ffedb3"
+        ]
+      },
+      "leaf": {
+        "role": "secondary",
+        "displayName": "Leaf Green",
+        "canonical": "#2f6b3f",
+        "cssVar": "--leaf",
+        "tonalRamp": [
+          "#001002",
+          "#092c14",
+          "#1f4a2a",
+          "#366b43",
+          "#588f64",
+          "#83b28c",
+          "#b0d6b6",
+          "#d9f8df"
+        ]
+      },
+      "sky": {
+        "role": "tertiary",
+        "displayName": "Window Sky",
+        "canonical": "#9cc7e0",
+        "cssVar": "--sky",
+        "tonalRamp": [
+          "#010d15",
+          "#102733",
+          "#274454",
+          "#3f6377",
+          "#60869c",
+          "#89aabd",
+          "#b4cfdf",
+          "#ddf2ff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink Navy",
+        "canonical": "#172235",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "#070b13",
+          "#1d2430",
+          "#374050",
+          "#525e72",
+          "#748197",
+          "#9aa5b9",
+          "#c1cbdb",
+          "#e7effc"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Packet White",
+        "canonical": "#fbf8ef",
+        "cssVar": "--paper",
+        "tonalRamp": [
+          "#0c0b08",
+          "#252420",
+          "#41403a",
+          "#605d57",
+          "#838079",
+          "#a7a49e",
+          "#cccac5",
+          "#f0eeea"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "color-mix(in oklab, var(--ink) 78%, var(--paper))",
+        "cssVar": "--ink-soft",
+        "tonalRamp": [
+          "#070b13",
+          "#1d2430",
+          "#374050",
+          "#525e72",
+          "#748197",
+          "#9aa5b9",
+          "#c1cbdb",
+          "#e7effc"
+        ]
+      },
+      "ink-rule": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "color-mix(in oklab, var(--ink) 22%, var(--paper))",
+        "cssVar": "--ink-rule",
+        "tonalRamp": [
+          "#070b13",
+          "#1d2430",
+          "#374050",
+          "#525e72",
+          "#748197",
+          "#9aa5b9",
+          "#c1cbdb",
+          "#e7effc"
+        ]
+      },
+      "millet-pale": {
+        "role": "neutral",
+        "displayName": "Pale Millet",
+        "canonical": "color-mix(in oklab, var(--millet) 22%, var(--paper))",
+        "cssVar": "--millet-pale",
+        "tonalRamp": [
+          "#180600",
+          "#371e00",
+          "#593900",
+          "#7e5600",
+          "#a47900",
+          "#c4a03b",
+          "#e5c87c",
+          "#ffedb3"
+        ]
+      },
+      "leaf-pale": {
+        "role": "neutral",
+        "displayName": "Pale Leaf",
+        "canonical": "color-mix(in oklab, var(--leaf) 12%, var(--paper))",
+        "cssVar": "--leaf-pale",
+        "tonalRamp": [
+          "#001002",
+          "#092c14",
+          "#1f4a2a",
+          "#366b43",
+          "#588f64",
+          "#83b28c",
+          "#b0d6b6",
+          "#d9f8df"
+        ]
+      },
+      "signal-red": {
+        "role": "error",
+        "displayName": "Signal Red",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#260000",
+          "#4d0000",
+          "#78110c",
+          "#a62921",
+          "#d14f42",
+          "#ef8071",
+          "#ffaea1",
+          "#ffd9cd"
+        ]
+      },
+      "signal-red-pale": {
+        "role": "error",
+        "displayName": "Pale Signal Red",
+        "canonical": "#fbe3df",
+        "tonalRamp": [
+          "#260000",
+          "#4d0000",
+          "#78110c",
+          "#a62921",
+          "#d14f42",
+          "#ef8071",
+          "#ffaea1",
+          "#ffd9cd"
+        ]
+      },
+      "signal-red-deep": {
+        "role": "error",
+        "displayName": "Deep Signal Red",
+        "canonical": "#8c1d16",
+        "tonalRamp": [
+          "#260000",
+          "#4d0000",
+          "#78110c",
+          "#a62921",
+          "#d14f42",
+          "#ef8071",
+          "#ffaea1",
+          "#ffd9cd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Wordmark",
+        "purpose": "The chirp-shot wordmark on the packet front only. One line, no font-stretch."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles in docs, settings and not-found (sheets use clamp(2.5rem, 6vw, 4rem))."
+      },
+      "promise": {
+        "displayName": "Promise",
+        "purpose": "The one-line promise beside the die-cut window, max 22ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step titles, docs section heads, fieldset legends."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All prose, tabular figures. Docs at 70ch, steps at 52ch."
+      },
+      "label": {
+        "displayName": "Stamp Label",
+        "purpose": "Uppercase stamped panel labels that are the section headings."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Window caption and net-weight line."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code, folder names."
+      }
+    },
+    "shadows": [
+      {
+        "name": "window-frame",
+        "value": "inset 0 0 0 6px var(--ink)",
+        "purpose": "Printed ink frame inside the die-cut window. The only shadow in the system; it is a border, not elevation."
+      }
+    ],
+    "focus": [
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid var(--leaf); outline-offset: 3px; border-radius: 4px",
+        "purpose": "Global focus-visible ring. On ink and leaf bands the outline colour is var(--millet)."
+      }
+    ],
+    "rules": [
+      {
+        "name": "perforation",
+        "value": "2px dashed color-mix(in oklab, var(--millet) 70%, var(--ink))",
+        "purpose": "Bottom edge of the fold strip only."
+      },
+      {
+        "name": "hairline",
+        "value": "1px solid var(--ink-rule)",
+        "purpose": "Table rows."
+      },
+      {
+        "name": "ink-rule",
+        "value": "2px solid var(--ink)",
+        "purpose": "Controls, fieldsets, price band, table heads, docs next link."
+      },
+      {
+        "name": "millet-rule",
+        "value": "3px solid var(--millet)",
+        "purpose": "Above docs h2 sections; 2px on the leaf repository strip folders."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions and the window entrance."
+      },
+      {
+        "name": "window-open",
+        "value": "900ms clip-path inset(46% round 40%) to inset(0)",
+        "purpose": "The one entrance: the die-cut window opens on load. Reduced motion shows it open."
+      },
+      {
+        "name": "button-state",
+        "value": "160ms",
+        "purpose": "Button colour and 1px press transitions."
+      },
+      {
+        "name": "model",
+        "value": "none",
+        "purpose": "The 3D feeder does not auto-rotate; it turns only on drag."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "960px",
+        "purpose": "Two-column grids collapse; window becomes 1 / 1; docs index stops sticking."
+      },
+      {
+        "name": "narrow",
+        "value": "560px",
+        "purpose": "Fold shows the bird mark only; folders go to one column; step numerals shrink."
+      }
+    ],
+    "containers": [
+      {
+        "name": "landing",
+        "value": "88rem"
+      },
+      {
+        "name": "docs",
+        "value": "76rem"
+      },
+      {
+        "name": "docs-article",
+        "value": "70ch"
+      },
+      {
+        "name": "sheet",
+        "value": "44rem"
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Bricolage Grotesque",
+        "files": [
+          "/fonts/bricolage-grotesque-latin.woff2",
+          "/fonts/bricolage-grotesque-latin-ext.woff2"
+        ],
+        "weights": "200 800",
+        "preload": "/fonts/bricolage-grotesque-latin.woff2"
+      },
+      {
+        "family": "Figtree",
+        "files": [
+          "/fonts/figtree-latin.woff2",
+          "/fonts/figtree-latin-ext.woff2",
+          "/fonts/figtree-italic-latin.woff2"
+        ],
+        "weights": "300 900"
+      }
+    ],
+    "themeColor": "#F2C230"
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action, e.g. \"Build one\" and \"Save settings\".",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-btn ds-btn-ink\">Build one</button> <button class=\"ds-btn ds-btn-ink\" disabled>Saving…</button></div>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--millet); padding:1.5rem; display:flex; gap:0.75rem; } .ds-btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.5rem; border:2px solid var(--ink); border-radius:999px; font:700 1rem/1 var(--text); text-decoration:none; cursor:pointer; transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out); } .ds-btn:active:not(:disabled) { transform:translateY(1px); } .ds-btn:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; } .ds-btn:disabled { cursor:not-allowed; border-color:var(--ink-rule); background:transparent; color:var(--ink-soft); } .ds-btn-ink { background:var(--ink); color:var(--millet); } .ds-btn-ink:hover:not(:disabled) { background:var(--leaf); border-color:var(--leaf); color:var(--paper); }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action, e.g. \"Source on GitHub\" and \"Send a test message\".",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-btn ds-btn-line\">Source on GitHub</button></div>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--millet); padding:1.5rem; } .ds-btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.5rem; border:2px solid var(--ink); border-radius:999px; font:700 1rem/1 var(--text); text-decoration:none; cursor:pointer; transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out); } .ds-btn:active:not(:disabled) { transform:translateY(1px); } .ds-btn:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; } .ds-btn:disabled { cursor:not-allowed; border-color:var(--ink-rule); background:transparent; color:var(--ink-soft); } .ds-btn-line { background:transparent; color:var(--ink); } .ds-btn-line:hover:not(:disabled) { background:var(--ink); color:var(--paper); }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Low-stakes action such as sign out.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Sign out</button>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.5rem; border:2px solid var(--ink); border-radius:999px; font:700 1rem/1 var(--text); text-decoration:none; cursor:pointer; transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out); } .ds-btn:active:not(:disabled) { transform:translateY(1px); } .ds-btn:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; } .ds-btn:disabled { cursor:not-allowed; border-color:var(--ink-rule); background:transparent; color:var(--ink-soft); } .ds-btn-quiet { border-color:transparent; background:transparent; color:var(--ink); text-decoration:underline; text-underline-offset:0.2em; } .ds-btn-quiet:hover { text-decoration-thickness:0.16em; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Settings text, number, password and select fields, with hint and disabled state.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-cap\">Caption</label><input id=\"ds-cap\" class=\"ds-input\" type=\"text\" value=\"New visitor at the feeder, {time}\"><p class=\"ds-hint\">{time} becomes the time of the visit.</p><input class=\"ds-input\" type=\"text\" value=\"Disabled\" disabled></div>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-field { display:grid; gap:0.5rem; max-width:26rem; padding:1rem; background:var(--paper); font-family:var(--text); color:var(--ink); } .ds-label { font-weight:600; } .ds-input { width:100%; min-height:46px; padding:0 0.75rem; border:2px solid var(--ink); border-radius:10px; background:var(--paper); color:var(--ink); font:inherit; } .ds-input:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; } .ds-input[aria-invalid='true'] { border-color:#b3261e; } .ds-input:disabled { border-color:var(--ink-rule); color:var(--ink-soft); opacity:1; } .ds-hint { margin:0; font-size:0.875rem; color:var(--ink-soft); }"
+    },
+    {
+      "name": "Fold Strip",
+      "kind": "nav",
+      "refersTo": "fold",
+      "description": "Top navigation drawn as the packet top fold with a perforated edge.",
+      "html": "<header class=\"ds-fold\"><a class=\"ds-fold-brand\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M8 19c0-5 3.6-9 8.5-9 3.1 0 5.4 1.6 6.5 4l3 1-3 1.4c-.6 4.3-4.2 7.6-8.7 7.6H8z\" fill=\"currentColor\"/><circle cx=\"19.5\" cy=\"14.2\" r=\"1.3\" fill=\"#172235\"/><path d=\"M13 23.2v3.3M17 23.2v3.3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span>chirp-shot</span></a><ul class=\"ds-fold-links\"><li><a href=\"#\" aria-current=\"page\">Docs</a></li><li><a href=\"#\">Settings</a></li><li><a href=\"#\">GitHub</a></li></ul></header>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-fold { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.75rem clamp(1rem, 4vw, 3rem); background:var(--ink); color:var(--paper); border-bottom:2px dashed color-mix(in oklab, var(--millet) 70%, var(--ink)); font-family:var(--text); } .ds-fold-brand { display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--display); font-weight:800; font-size:1.125rem; text-decoration:none; color:var(--millet); } .ds-fold-links { display:flex; gap:clamp(0.75rem, 3vw, 2rem); margin:0; padding:0; list-style:none; font-weight:600; font-size:0.95rem; } .ds-fold-links a { color:inherit; text-decoration:none; padding-block:0.25rem; border-bottom:2px solid transparent; } .ds-fold-links a:hover, .ds-fold-links a[aria-current='page'] { border-bottom-color:var(--millet); } .ds-fold a:focus-visible { outline:3px solid var(--millet); outline-offset:3px; border-radius:4px; }"
+    },
+    {
+      "name": "Stamp",
+      "kind": "chip",
+      "refersTo": "stamp",
+      "description": "Outlined uppercase panel label that is the panel heading itself.",
+      "html": "<div class=\"ds-ground\"><h2 class=\"ds-stamp ds-stamp-leaf\">How it works</h2> <h2 class=\"ds-stamp\">Contents</h2></div>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--paper); padding:1.5rem; display:flex; gap:1rem; color:var(--ink); } .ds-stamp { display:inline-block; margin:0; padding:0.25rem 0.75rem; border:2px solid currentColor; border-radius:6px; font:800 0.875rem/1.6 var(--text); letter-spacing:0.08em; text-transform:uppercase; } .ds-stamp-leaf { color:var(--leaf); }"
+    },
+    {
+      "name": "Contents Panel",
+      "kind": "card",
+      "refersTo": "contents-panel",
+      "description": "Pale millet back-of-packet panel holding the ruled parts list.",
+      "html": "<div class=\"ds-contents\"><h2 class=\"ds-stamp\">Contents</h2><table class=\"ds-table\"><tbody><tr><th scope=\"row\">ESP32-CAM camera board</th><td>≈ 10 €</td></tr><tr><th scope=\"row\">AM312 motion sensor</th><td>≈ 3 €</td></tr><tr><th scope=\"row\">PETG print, at a fablab</th><td>5–15 €</td></tr></tbody></table><p class=\"ds-weight\">Net weight ≈ 300 g · Prices indicative only</p><a class=\"ds-link\" href=\"#\">Full parts list with links</a></div>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-contents { max-width:24rem; padding:2rem; background:var(--millet-pale); border-radius:var(--radius); color:var(--ink); font-family:var(--text); font-variant-numeric:tabular-nums; } .ds-stamp { display:inline-block; margin:0 0 2rem; padding:0.25rem 0.75rem; border:2px solid currentColor; border-radius:6px; font-size:0.875rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; } .ds-table { width:100%; border-collapse:collapse; font-size:0.95rem; } .ds-table th, .ds-table td { padding:0.5rem 0; border-bottom:1px solid var(--ink-rule); } .ds-table th { font-weight:500; text-align:left; padding-right:1rem; } .ds-table td { font-weight:700; text-align:right; white-space:nowrap; } .ds-weight { margin:1rem 0; font-size:0.8125rem; font-weight:600; color:var(--ink-soft); } .ds-link { font-weight:700; color:var(--leaf); text-underline-offset:0.2em; } .ds-link:hover { text-decoration-thickness:0.16em; } .ds-link:focus-visible { outline:3px solid var(--leaf); outline-offset:3px; border-radius:4px; }"
+    },
+    {
+      "name": "Die-Cut Window",
+      "kind": "custom",
+      "refersTo": "window",
+      "description": "Arched sky window on the packet front holding the draggable 3D feeder; opens once with a clip-path reveal.",
+      "html": "<div class=\"ds-ground\"><figure class=\"ds-window\"><div class=\"ds-window-stage\" role=\"img\" aria-label=\"3D model of the feeder. Drag to turn it.\"><p class=\"ds-window-note\">Loading the feeder…</p></div><figcaption class=\"ds-window-caption\">The printable model from the repository. Drag to turn it.</figcaption></figure></div>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--millet); padding:1.5rem; color:var(--ink); font-family:var(--text); } .ds-window { margin:0; max-width:32rem; } .ds-window-stage { position:relative; aspect-ratio:16 / 10; width:100%; border-radius:40% 40% var(--radius) var(--radius) / 46% 46% var(--radius) var(--radius); background:var(--sky); box-shadow:inset 0 0 0 6px var(--ink); overflow:hidden; cursor:grab; animation:ds-window-open 900ms var(--ease-out) both; } .ds-window-stage:active { cursor:grabbing; } .ds-window-note { position:absolute; inset:0; display:grid; place-items:center; margin:0; padding:2rem; text-align:center; font-weight:600; } .ds-window-caption { margin-top:0.5rem; font-size:0.8125rem; font-weight:600; letter-spacing:0.02em; } @keyframes ds-window-open { from { clip-path:inset(46% 46% 46% 46% round 40%); } to { clip-path:inset(0 0 0 0 round 0); } } @media (prefers-reduced-motion: reduce) { .ds-window-stage { animation-duration:1ms; } }"
+    },
+    {
+      "name": "Price Band",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The cost between two ink rules on the packet front.",
+      "html": "<div class=\"ds-ground\"><p class=\"ds-price\"><span class=\"ds-price-value\">≈ 50 €</span><span class=\"ds-price-label\">of parts, plus printing</span></p></div>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-ground { background:var(--millet); padding:1.5rem; color:var(--ink); font-family:var(--text); } .ds-price { display:flex; align-items:baseline; gap:0.75rem; margin:0; padding-block:0.75rem; border-block:2px solid var(--ink); } .ds-price-value { font-family:var(--display); font-weight:800; font-size:clamp(2rem, 3.6vw, 2.75rem); line-height:1; } .ds-price-label { font-weight:600; }"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice-ok",
+      "description": "Success and error feedback on the settings page, with status dots.",
+      "html": "<div class=\"ds-stack\"><p class=\"ds-notice ds-notice-ok\">Settings saved.</p><p class=\"ds-notice ds-notice-error\">Could not reach the server.</p><p class=\"ds-status\"><span class=\"ds-dot ds-dot-connected\"></span><strong>Linked</strong></p></div>",
+      "css": ":host, :root { --millet:#f2c230; --ink:#172235; --leaf:#2f6b3f; --sky:#9cc7e0; --paper:#fbf8ef; --ink-soft:color-mix(in oklab, var(--ink) 78%, var(--paper)); --ink-rule:color-mix(in oklab, var(--ink) 22%, var(--paper)); --millet-pale:color-mix(in oklab, var(--millet) 22%, var(--paper)); --leaf-pale:color-mix(in oklab, var(--leaf) 12%, var(--paper)); --display:'Bricolage Grotesque','Figtree',sans-serif; --text:'Figtree',system-ui,sans-serif; --radius:14px; --ease-out:cubic-bezier(0.16, 1, 0.3, 1); } .ds-stack { display:grid; gap:0.75rem; padding:1rem; background:var(--paper); color:var(--ink); font-family:var(--text); } .ds-notice { margin:0; padding:0.75rem 1rem; border-radius:10px; font-weight:600; } .ds-notice-ok { background:var(--leaf-pale); color:var(--leaf); } .ds-notice-error { background:#fbe3df; color:#8c1d16; } .ds-status { margin:0; } .ds-dot { display:inline-block; width:0.75rem; height:0.75rem; margin-right:0.5rem; border-radius:50%; background:var(--millet); border:2px solid var(--ink); } .ds-dot-connected { background:var(--leaf); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Seed Packet",
+    "overview": "**Creative North Star: \"The Seed Packet\"**\n\nchirp-shot is printed, not rendered. Every surface reads like a packet of seeds from a garden shop: flat spot-colour lithography, four inks on packet white, a die-cut window on the front and plain instructions on the back. The front promises the bird. The back tells you how to grow it. The landing page, the docs and the settings page all live in this one world: docs are the back-of-packet instructions, settings are the order form.\n\nDensity follows the packet. The front is loud and sparse: one enormous wordmark, one window, one promise, one price. The back is calm and dense: numbered steps, a contents list with ruled lines, stamped panel labels. Hierarchy comes from scale contrast alone. Nothing glows, floats or blurs. Depth is ink weight, not light.\n\nThe system refuses the dark maker landing with a spinning model beside a headline and three feature cards. The 3D model sits still in its window until the visitor drags it.",
+    "keyCharacteristics": [
+      "Four spot inks (millet, ink, leaf, sky) on packet white. Every other tone is a tint mixed from those inks.",
+      "Scale contrast only: a wordmark up to 17rem against 13px utility labels.",
+      "Printed rules (1px, 2px, 3px solid; 2px dashed perforation) carry structure instead of shadows.",
+      "Stamped, outlined, uppercase panel labels that are themselves the section headings.",
+      "One die-cut window, arched at the top, holding the draggable feeder on flat sky.",
+      "One entrance motion: the window opens with a clip-path reveal."
+    ],
+    "rules": [
+      {
+        "name": "The Four Inks Rule",
+        "body": "Millet, ink, leaf and sky are the only pigments. Any other tone is a `color-mix(in oklab, …)` of those inks into paper or into each other. No neutral greys, no new hues. Signal red is the one exception, and only for errors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Window Sky Rule",
+        "body": "Sky blue belongs to the die-cut window. Use it nowhere else, so the window stays the one place you look through the packet.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tints Not Opacity Rule",
+        "body": "Disabled and quiet states use ink tints (Faded Ink, Ink Rule), never `opacity`. A printed packet cannot be half-transparent.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Giant Rule",
+        "body": "One element per page is enormous, and on the landing page it is the wordmark. Everything else steps down hard to labels and body. Scale contrast does the hierarchy, not colour or weight noise.",
+        "section": "typography"
+      },
+      {
+        "name": "The Bricolage Is Printed Rule",
+        "body": "Headings, the wordmark, numerals, prices, legends and the docs index title use Bricolage. Body, buttons, labels and table cells use Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Litho Rule",
+        "body": "Nothing floats. Separate things with ink rules, tint panels and colour bands. No `box-shadow` for elevation, no blur, no gradients.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Perforation Rule",
+        "body": "The fold strip ends in a 2px dashed rule (millet mixed 70% into ink), the line you tear to open the packet. Dashed rules belong to that edge only.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build every tone from the four inks: millet (#f2c230), ink (#172235), leaf (#2f6b3f), sky (#9cc7e0), on paper (#fbf8ef), with `color-mix(in oklab, …)` for tints.",
+      "**Do** keep sky for the die-cut window only.",
+      "**Do** separate content with printed rules (1px Ink Rule hairlines, 2px ink rules, 3px millet rules above docs sections) and tint panels instead of shadows.",
+      "**Do** label back-of-packet panels with stamps: outlined, uppercase, 0.08em tracked, as the real section heading.",
+      "**Do** show disabled controls with ink tints (Faded Ink text, Ink Rule borders and range thumb), with opacity left at 1.",
+      "**Do** use leaf for focus rings (3px, 3px offset) on paper and millet, and millet for focus rings on ink and leaf bands.",
+      "**Do** keep motion to one entrance per page and honour reduced motion."
+    ],
+    "donts": [
+      "**Don't** add neutral greys or new hues. Signal red (#b3261e) is for errors only.",
+      "**Don't** use `box-shadow` for elevation, blur, glass or gradients. The window's inset frame is the only shadow.",
+      "**Don't** auto-rotate or animate the 3D model. It moves only when dragged.",
+      "**Don't** draw shapes inside the window. It is flat sky behind the model.",
+      "**Don't** stretch or condense the wordmark with font-stretch. Size it with clamp() only.",
+      "**Don't** use opacity to fade disabled or secondary content.",
+      "**Don't** invent photos, users, testimonials or press. The real 3D model, docs and parts list are the proof."
+    ]
+  }
+}
