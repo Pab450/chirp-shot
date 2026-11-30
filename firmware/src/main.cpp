@@ -14,6 +14,8 @@
 #include <esp_random.h>
 #include <esp_sleep.h>
 
+#include <time.h>
+
 #include <string>
 
 // The Xtensa toolchain ships its own "config.h". When ours is missing, that one is
@@ -134,17 +136,37 @@ void freePhotos(Photo (&photos)[PHOTO_COUNT]) {
   }
 }
 
+// RTC memory survives deep sleep and is cleared at power-on. The system clock keeps
+// running in deep sleep, so time() measures how long ago the last portal closed.
+RTC_DATA_ATTR bool lastPortalUnused = false;
+RTC_DATA_ATTR time_t lastPortalClosedAt = 0;
+
 // Credentials are saved in flash by the Wi-Fi stack. The portal only opens when
 // the saved network cannot be joined, and closes after WIFI_PORTAL_TIMEOUT_S.
+// After a portal nobody used, it pauses for chirp::kSetupPortalPauseS (see chirp_upload.h).
 bool connectWifi() {
+  WiFi.mode(WIFI_STA);  // Starts the Wi-Fi stack, so the saved network can be read.
   WiFiManager wifiManager;
   wifiManager.setConnectTimeout(WIFI_CONNECT_TIMEOUT_S);
   wifiManager.setConfigPortalTimeout(WIFI_PORTAL_TIMEOUT_S);
+
+  const uint32_t sinceLastPortal = static_cast<uint32_t>(time(nullptr) - lastPortalClosedAt);
+  const bool portalAllowed =
+      chirp::shouldOpenSetupPortal(wifiManager.getWiFiIsSaved(), lastPortalUnused, sinceLastPortal);
+  wifiManager.setEnableConfigPortal(portalAllowed);
+  bool formSent = false;
+  wifiManager.setPreSaveConfigCallback([&formSent]() { formSent = true; });
+
   const bool connected = wifiManager.autoConnect(WIFI_SETUP_SSID);
   if (connected) {
+    lastPortalUnused = false;
     Serial.printf("[wifi] connected, IP %s\n", WiFi.localIP().toString().c_str());
-  } else {
+  } else if (portalAllowed) {
+    lastPortalUnused = !formSent;
+    lastPortalClosedAt = time(nullptr);
     Serial.println("[wifi] not connected (portal timed out)");
+  } else {
+    Serial.println("[wifi] not connected (setup portal paused after an unused one)");
   }
   return connected;
 }

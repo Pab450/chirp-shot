@@ -64,4 +64,12 @@ enum class WakeReason {
 
 bool shouldCapture(WakeReason reason);
 
+// After a setup portal that nobody used, the next ones stay closed for this long.
+const uint32_t kSetupPortalPauseS = 3600;
+
+// Whether to open the "ChirpShot-Setup" network when the saved Wi-Fi cannot be joined.
+// With no saved Wi-Fi it always opens. Otherwise it pauses after an unused portal, so a
+// Wi-Fi box that is off for a weekend does not keep the radio on at every bird visit.
+bool shouldOpenSetupPortal(bool wifiSaved, bool lastPortalUnused, uint32_t secondsSinceLastPortal);
+
 }  // namespace chirp

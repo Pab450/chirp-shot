@@ -251,8 +251,27 @@ static void test_capture_only_on_motion_or_power_on() {
   TEST_ASSERT_FALSE(chirp::shouldCapture(chirp::WakeReason::PirRecheck));
 }
 
+static void test_setup_portal_always_opens_with_no_saved_wifi() {
+  TEST_ASSERT_TRUE(chirp::shouldOpenSetupPortal(false, false, 0));
+  TEST_ASSERT_TRUE(chirp::shouldOpenSetupPortal(false, true, 0));
+}
+
+static void test_setup_portal_opens_when_the_last_one_was_used() {
+  TEST_ASSERT_TRUE(chirp::shouldOpenSetupPortal(true, false, 0));
+}
+
+static void test_setup_portal_pauses_one_hour_after_an_unused_one() {
+  // Wi-Fi box down and birds waking the feeder: do not drain the battery on empty portals.
+  TEST_ASSERT_FALSE(chirp::shouldOpenSetupPortal(true, true, 0));
+  TEST_ASSERT_FALSE(chirp::shouldOpenSetupPortal(true, true, chirp::kSetupPortalPauseS - 1));
+  TEST_ASSERT_TRUE(chirp::shouldOpenSetupPortal(true, true, chirp::kSetupPortalPauseS));
+}
+
 int main() {
   UNITY_BEGIN();
+  RUN_TEST(test_setup_portal_always_opens_with_no_saved_wifi);
+  RUN_TEST(test_setup_portal_opens_when_the_last_one_was_used);
+  RUN_TEST(test_setup_portal_pauses_one_hour_after_an_unused_one);
   RUN_TEST(test_upload_url_appends_endpoint);
   RUN_TEST(test_upload_url_strips_trailing_slashes);
   RUN_TEST(test_upload_url_keeps_base_path);

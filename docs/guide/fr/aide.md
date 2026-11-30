@@ -5,6 +5,7 @@
 1. Passez la main devant le petit dôme blanc. Le réseau apparaît pendant 3 minutes.
 2. Approchez-vous à moins de 5 mètres de la mangeoire.
 3. Rechargez la mangeoire. Lisez [Chargez-la](installation.md#chargez-la).
+4. Toujours rien ? Attendez une heure, puis passez de nouveau la main. Après 3 minutes sans visite, le réseau se repose une heure pour garder la batterie.
 
 La mangeoire est peut-être déjà connectée à votre Wi-Fi. Dans ce cas, le réseau n'apparaît plus.
 

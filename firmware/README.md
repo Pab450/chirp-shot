@@ -96,7 +96,7 @@ pio run -e esp32cam
 3. Join it with a phone. If the setup page does not open, go to `192.168.4.1`.
 4. Pick the Wi-Fi and type its password.
 
-The board saves the credentials in flash. They survive a flat battery. The setup network closes after 180 s. It opens again at the next wake-up if the saved Wi-Fi still fails.
+The board saves the credentials in flash. They survive a flat battery. The setup network closes after 180 s. It opens again at the next wake-up if the saved Wi-Fi still fails. If nobody used it, it stays closed for 1 hour: a Wi-Fi box that is off does not drain the battery at each bird visit. A power cut of the board clears this pause.
 
 ## Focus
 

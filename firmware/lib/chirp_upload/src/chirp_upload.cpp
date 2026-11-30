@@ -145,4 +145,9 @@ const char* describeStatus(int status) {
 
 bool shouldCapture(WakeReason reason) { return reason != WakeReason::PirRecheck; }
 
+bool shouldOpenSetupPortal(bool wifiSaved, bool lastPortalUnused, uint32_t secondsSinceLastPortal) {
+  if (!wifiSaved || !lastPortalUnused) return true;
+  return secondsSinceLastPortal >= kSetupPortalPauseS;
+}
+
 }  // namespace chirp

@@ -5,6 +5,7 @@
 1. Wave your hand in front of the small white dome. The network shows for 3 minutes.
 2. Move less than 5 metres from the feeder.
 3. Charge the feeder. Read [Charge it](setup.md#charge-it).
+4. Still nothing? Wait one hour, then wave your hand again. After 3 minutes with no visit, the network rests for one hour to save the battery.
 
 The feeder may already be connected to your Wi-Fi. Then the network does not show any more.
 
