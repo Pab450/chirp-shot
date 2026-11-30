@@ -26,7 +26,8 @@ coverage/
 .impeccable/config.local.json
 
 # Local tooling
-.claude/
+.claude/*
+!.claude/CLAUDE.md
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
