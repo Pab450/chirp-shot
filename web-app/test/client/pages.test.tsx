@@ -1,0 +1,153 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { App } from "../../src/client/App.js";
+
+// three.js needs WebGL, which jsdom does not have: the 3D viewer is replaced by a stub.
+vi.mock("../../src/client/components/FeederWindow.js", () => ({ FeederWindow: () => <div data-testid="feeder-window" /> }));
+
+type Route = { status: number; body?: unknown };
+let routes: Record<string, Route | ((init?: RequestInit) => Route)>;
+let calls: { url: string; init?: RequestInit }[];
+
+beforeEach(() => {
+  calls = [];
+  routes = {};
+  vi.stubGlobal("fetch", (url: string, init?: RequestInit) => {
+    calls.push({ url, init });
+    const key = `${init?.method ?? "GET"} ${url}`;
+    const entry = routes[key];
+    if (!entry) return Promise.reject(new TypeError(`network error for ${key}`));
+    const { status, body } = typeof entry === "function" ? entry(init) : entry;
+    return Promise.resolve(new Response(status === 204 ? null : JSON.stringify(body ?? {}), { status, headers: { "Content-Type": "application/json" } }));
+  });
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+const renderAt = (path: string) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+
+const settings = { whatsappGroupId: "", cooldownMinutes: 10, detectionEnabled: true, minBirdScore: 0.6, captionTemplate: "Bird at {time}", timeZone: "UTC" };
+
+describe("home page", () => {
+  it("shows the promise, the price and both actions without signing in", () => {
+    renderAt("/");
+    expect(screen.getByRole("heading", { level: 1, name: /chirp.shot/ })).toBeTruthy();
+    expect(screen.getByText(/posts them to your WhatsApp group/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Build one" }).getAttribute("href")).toBe("/docs");
+    expect(screen.getByRole("link", { name: "Source on GitHub" }).getAttribute("href")).toBe("https://github.com/Pab450/chirp-shot");
+    expect(screen.getByTestId("feeder-window")).toBeTruthy();
+    expect(calls).toHaveLength(0);
+  });
+});
+
+describe("docs pages", () => {
+  it("renders the docs index and its pages in reading order", () => {
+    renderAt("/docs");
+    const index = screen.getByRole("navigation", { name: "Documentation" });
+    const links = [...index.querySelectorAll("ol a")].map((link) => link.textContent);
+    expect(links[0]).toBe("Hardware");
+    expect(links).toContain("Wiring");
+  });
+
+  it("keeps links between docs inside the app and sends repo links to GitHub", () => {
+    renderAt("/docs");
+    const article = document.querySelector("article");
+    const hrefs = [...(article?.querySelectorAll("a") ?? [])].map((link) => link.getAttribute("href"));
+    expect(hrefs).toContain("/docs/wiring");
+    expect(hrefs).toContain("https://github.com/Pab450/chirp-shot/blob/main/firmware/README.md");
+  });
+
+  it("shows a not-found page for an unknown doc", () => {
+    renderAt("/docs/../../etc/passwd");
+    expect(screen.getByRole("heading", { name: "Nothing grew here" })).toBeTruthy();
+  });
+});
+
+describe("settings page", () => {
+  it("asks for the password when signed out", async () => {
+    routes["GET /api/auth/session"] = { status: 200, body: { signedIn: false } };
+    renderAt("/settings");
+    expect(await screen.findByLabelText("Admin password")).toBeTruthy();
+  });
+
+  it("says when the password is wrong", async () => {
+    routes["GET /api/auth/session"] = { status: 200, body: { signedIn: false } };
+    routes["POST /api/auth/login"] = { status: 401, body: { error: "Wrong password" } };
+    renderAt("/settings");
+    fireEvent.change(await screen.findByLabelText("Admin password"), { target: { value: "nope" } });
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect((await screen.findByRole("alert")).textContent).toBe("Wrong password. Try again.");
+  });
+
+  it("explains the rate limit", async () => {
+    routes["GET /api/auth/session"] = { status: 200, body: { signedIn: false } };
+    routes["POST /api/auth/login"] = { status: 429, body: {} };
+    renderAt("/settings");
+    fireEvent.change(await screen.findByLabelText("Admin password"), { target: { value: "x" } });
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect((await screen.findByRole("alert")).textContent).toMatch(/Too many attempts/);
+  });
+
+  it("reports an unreachable server", async () => {
+    renderAt("/settings");
+    expect((await screen.findByRole("alert")).textContent).toMatch(/does not answer/);
+  });
+
+  it("signs in, shows the QR code, and saves settings", async () => {
+    let signedIn = false;
+    routes["GET /api/auth/session"] = () => ({ status: 200, body: { signedIn } });
+    routes["POST /api/auth/login"] = () => {
+      signedIn = true;
+      return { status: 204 };
+    };
+    routes["GET /api/admin/settings"] = { status: 200, body: settings };
+    routes["GET /api/admin/whatsapp"] = { status: 200, body: { state: "waiting-for-scan", qrImage: "data:image/png;base64,AAAA" } };
+    routes["PUT /api/admin/settings"] = (init) => ({ status: 200, body: JSON.parse(init?.body as string) as unknown });
+
+    renderAt("/settings");
+    fireEvent.change(await screen.findByLabelText("Admin password"), { target: { value: "secret" } });
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+
+    expect(await screen.findByAltText("QR code to link the feeder to WhatsApp")).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Minutes between two posts"), { target: { value: "25" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(await screen.findByText("Settings saved.")).toBeTruthy();
+    const saved = calls.find((call) => call.init?.method === "PUT");
+    expect(JSON.parse(saved?.init?.body as string)).toMatchObject({ cooldownMinutes: 25 });
+  });
+
+  it("marks the fields the server rejects", async () => {
+    routes["GET /api/auth/session"] = { status: 200, body: { signedIn: true } };
+    routes["GET /api/admin/settings"] = { status: 200, body: settings };
+    routes["GET /api/admin/whatsapp"] = { status: 200, body: { state: "connected", qrImage: null } };
+    routes["GET /api/admin/whatsapp/groups"] = { status: 200, body: [{ id: "1-2@g.us", name: "Garden" }] };
+    routes["PUT /api/admin/settings"] = { status: 400, body: { error: "Invalid settings", issues: [{ field: "timeZone", message: "must be an IANA time zone" }] } };
+
+    renderAt("/settings");
+    expect(await screen.findByRole("option", { name: "Garden" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
+    expect(await screen.findByText("must be an IANA time zone")).toBeTruthy();
+    expect(screen.getByLabelText("Time zone").getAttribute("aria-invalid")).toBe("true");
+  });
+
+  it("returns to the sign-in form when the session expires", async () => {
+    routes["GET /api/auth/session"] = { status: 200, body: { signedIn: true } };
+    routes["GET /api/admin/settings"] = { status: 401, body: { error: "Sign in required" } };
+    routes["GET /api/admin/whatsapp"] = { status: 401, body: { error: "Sign in required" } };
+    renderAt("/settings");
+    await waitFor(() => {
+      expect(screen.getByLabelText("Admin password")).toBeTruthy();
+    });
+  });
+});

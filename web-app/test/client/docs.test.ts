@@ -1,0 +1,51 @@
+import { describe, expect, it } from "vitest";
+import { resolveDocLink, slugFromFileName } from "../../src/client/docs/docLinks.js";
+import { buildDocPages, docPages, readingOrder, titleOf } from "../../src/client/docs/docPages.js";
+
+describe("resolveDocLink", () => {
+  it.each([
+    ["wiring.md", { kind: "internal", to: "/docs/wiring" }],
+    ["wiring.md#pins", { kind: "internal", to: "/docs/wiring#pins" }],
+    ["README.md", { kind: "internal", to: "/docs" }],
+    ["#checklist", { kind: "internal", to: "#checklist" }],
+    ["https://example.com/x", { kind: "external", href: "https://example.com/x" }],
+    ["../firmware/README.md", { kind: "external", href: "https://github.com/Pab450/chirp-shot/blob/main/firmware/README.md" }],
+    ["./img/board.png", { kind: "external", href: "https://github.com/Pab450/chirp-shot/blob/main/docs/img/board.png" }],
+  ])("maps %s", (href, expected) => {
+    expect(resolveDocLink(href)).toEqual(expected);
+  });
+
+  it("cannot climb above the repository root", () => {
+    expect(resolveDocLink("../../../../etc/passwd")).toEqual({ kind: "external", href: "https://github.com/Pab450/chirp-shot/blob/main/etc/passwd" });
+  });
+
+  it("never turns a script URL into a link target inside the app", () => {
+    expect(resolveDocLink("javascript:alert(1)")).toMatchObject({ kind: "external", href: expect.stringMatching(/^https:\/\/github\.com\//) as string });
+  });
+});
+
+describe("doc pages", () => {
+  it("slugs README as the index", () => {
+    expect(slugFromFileName("README.md")).toBe("");
+    expect(slugFromFileName("waterproofing.md")).toBe("waterproofing");
+  });
+
+  it("reads the H1 as title", () => {
+    expect(titleOf("intro\n# Wiring\n## Pins")).toBe("Wiring");
+    expect(titleOf("no heading")).toBe("Untitled");
+  });
+
+  it("bundles every page of the real docs folder", () => {
+    expect(docPages.map((page) => page.slug)).toEqual(expect.arrayContaining(["", "hardware", "wiring", "assembly", "waterproofing"]));
+    for (const page of docPages) expect(page.title).not.toBe("Untitled");
+  });
+
+  it("follows the reading order of the docs index", () => {
+    const pages = buildDocPages({
+      "/docs/README.md": "# Docs\n1. [B](b.md)\n2. [A](a.md)\n- [Ext](../x/README.md)",
+      "/docs/a.md": "# A",
+      "/docs/b.md": "# B",
+    });
+    expect(readingOrder(pages).map((page) => page.slug)).toEqual(["b", "a"]);
+  });
+});
