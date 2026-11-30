@@ -19,7 +19,7 @@ const markdownComponentsFor = (language: SiteLanguage): Components => ({
     return target.kind === "internal" ? (
       <Link to={target.to}>{children}</Link>
     ) : (
-      <a href={target.href} rel="noopener noreferrer">
+      <a href={target.href} target="_blank" rel="noopener noreferrer">
         {children}
       </a>
     );

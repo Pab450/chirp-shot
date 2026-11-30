@@ -39,7 +39,7 @@ export function HomePage() {
                 <span className="door__text">{text.doors.buildText}</span>
               </Link>
             </nav>
-            <a className="text-link text-link--ink" href={REPOSITORY_URL}>
+            <a className="text-link text-link--ink" href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer">
               {text.source}
             </a>
             <p className="variety">{text.variety}</p>
@@ -101,7 +101,7 @@ export function HomePage() {
         <ul className="folders">
           {FOLDERS.map((name) => (
             <li key={name}>
-              <a href={`${REPOSITORY_URL}/tree/main/${name}`}>
+              <a href={`${REPOSITORY_URL}/tree/main/${name}`} target="_blank" rel="noopener noreferrer">
                 <code>{name}/</code>
               </a>
               <p>{text.folders[name]}</p>

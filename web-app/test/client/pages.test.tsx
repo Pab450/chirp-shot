@@ -58,6 +58,16 @@ describe("home page", () => {
     expect(screen.getByRole("link", { name: /I have a feeder/ })).toBeTruthy();
   });
 
+  it("opens every external link in a new tab, without giving it access to this page", () => {
+    renderAt("/");
+    const external = [...document.querySelectorAll<HTMLAnchorElement>("a[href^='http']")];
+    expect(external.length).toBeGreaterThanOrEqual(6);
+    for (const link of external) {
+      expect(link.target, link.href).toBe("_blank");
+      expect(link.rel, link.href).toContain("noopener");
+    }
+  });
+
   it("survives blocked storage", () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("blocked");

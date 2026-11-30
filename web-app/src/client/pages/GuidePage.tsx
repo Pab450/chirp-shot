@@ -27,7 +27,9 @@ function markdownComponents(language: GuideLanguage): Components {
   return {
     a({ href = "", children }) {
       const target = resolveGuideLink(href, language);
-      return target.kind === "internal" ? <Link to={target.to}>{children}</Link> : <a href={target.href}>{children}</a>;
+      return target.kind === "internal" ? <Link to={target.to}>{children}</Link> : <a href={target.href} target="_blank" rel="noopener noreferrer">
+          {children}
+        </a>;
     },
   };
 }

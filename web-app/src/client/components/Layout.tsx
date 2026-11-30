@@ -30,7 +30,7 @@ export function Layout() {
               <NavLink to="/settings">{text.nav.settings}</NavLink>
             </li>
             <li className="fold__github">
-              <a href={REPOSITORY_URL}>GitHub</a>
+              <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
             </li>
           </ul>
         </nav>
@@ -50,7 +50,7 @@ export function Layout() {
         <div className="imprint__small">
           <p>
             {text.licence[0]}
-            <a href={`${REPOSITORY_URL}/blob/main/LICENSE`}>{text.licence[1]}</a>
+            <a href={`${REPOSITORY_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">{text.licence[1]}</a>
             {text.licence[2]}
           </p>
           <p>{text.selfHosted}</p>
