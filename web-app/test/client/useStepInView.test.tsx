@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, render } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { useStepInView } from "../../src/client/guide/useStepInView.js";
 
 const ids = ["one", "two", "three"];
@@ -18,6 +18,18 @@ function placeSections(tops: number[]) {
     document.body.append(section);
   });
 }
+
+function scrollTo(scrollY: number, pageHeight: number) {
+  Object.defineProperty(window, "scrollY", { value: scrollY, configurable: true });
+  Object.defineProperty(document.documentElement, "scrollHeight", {
+    value: pageHeight,
+    configurable: true,
+  });
+}
+
+beforeEach(() => {
+  scrollTo(0, 10_000);
+});
 
 afterEach(() => {
   cleanup();
@@ -52,5 +64,27 @@ describe("useStepInView", () => {
       window.dispatchEvent(new Event("scroll"));
     });
     expect(container.textContent).toBe("0");
+  });
+
+  it("selects the last step at the bottom of the page, even below the line", () => {
+    window.innerHeight = 1000;
+    placeSections([-1900, -200, 600]);
+    scrollTo(3000, 4000);
+    const { container } = render(<Probe />);
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(container.textContent).toBe("2");
+  });
+
+  it("keeps the line rule just above the bottom of the page", () => {
+    window.innerHeight = 1000;
+    placeSections([-1900, -200, 600]);
+    scrollTo(2900, 4000);
+    const { container } = render(<Probe />);
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(container.textContent).toBe("1");
   });
 });

@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 
 /**
  * Index of the step the reader is looking at: the last section whose top has passed
- * a line 40% down the screen. Falls back to `initial` until the first scroll event.
+ * a line 40% down the screen. At the bottom of the page the last step wins, because a
+ * short last section can never reach the line. Falls back to `initial` until the first
+ * scroll event.
  */
 export function useStepInView(ids: readonly string[], initial: number): number {
   const [index, setIndex] = useState(initial);
@@ -15,7 +17,9 @@ export function useStepInView(ids: readonly string[], initial: number): number {
         const top = document.getElementById(id)?.getBoundingClientRect().top;
         if (top !== undefined && top <= line) seen = position;
       });
-      setIndex(seen);
+      const atBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setIndex(atBottom ? ids.length - 1 : seen);
     };
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
