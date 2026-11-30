@@ -1,60 +1,50 @@
 # chirp-shot
 
-[![CI](https://github.com/Pab450/chirp-shot/actions/workflows/ci.yml/badge.svg)](https://github.com/Pab450/chirp-shot/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2f6b3f.svg)](LICENSE)
+The solar bird feeder that sends its birds to your WhatsApp.
 
-A solar-powered, 3D-printed bird feeder. It photographs each bird and posts the photo to a WhatsApp group.
+[![The chirp-shot website: a red feeder with a blue tit on its perch, and the two doors "I have a feeder" and "I want to build one"](docs/images/home-page.png)](https://pab450.github.io/chirp-shot/)
 
-Cost: about 50 EUR of parts, plus 5 to 15 EUR of PETG.
+**[Open the demo website](https://pab450.github.io/chirp-shot/)**. You can read the guide and the build docs. On the settings page, any password works.
 
-![The chirp-shot feeder with a blue tit on its perch, rendered in Blender from the OpenSCAD parts](3d-model/preview.png)
+## What it does
 
-## How it works
+1. A bird comes to eat.
+2. The feeder takes its photo.
+3. The photo arrives in your WhatsApp group, with the time of the visit.
 
-```text
-  PIR sensor ──wakes──▶ ESP32-CAM ──3 JPEG, HTTPS──▶ web-app (Node) ──photo + caption──▶ WhatsApp group
-  (motion)              deep sleep,                  sharpest photo,
-                        solar + 18650                bird detection, cooldown
-```
+## Why you will like it
 
-1. A motion sensor wakes the camera board.
-2. The board takes 3 photos and uploads them over Wi-Fi.
-3. The server keeps the sharpest photo. It drops the photo if it shows no bird.
-4. The server posts the photo to WhatsApp, at most once every 10 minutes.
+- **Solar.** No cable to the house. The sun charges the battery.
+- **Only birds.** The server checks each photo. It drops the photos with no bird.
+- **Your photos stay with you.** No account, no subscription, no cloud.
+- **About 50 €** of parts, plus 5 to 15 € of 3D printing.
+- **Free and open.** All files are here, under the MIT licence.
 
-The server also hosts the website: landing page, owner guide, build docs and settings. Only the settings page needs a password.
+## I have a feeder
 
-## Repository layout
+Follow the owner guide: 8 steps, about 20 minutes.
+
+- [Owner's guide in English](docs/guide/en/setup.md)
+- [Guide de l'utilisateur en français](docs/guide/fr/installation.md)
+
+## I want to build one
+
+You need a 3D printer, a soldering iron, and a computer that stays on to run the server.
+
+Start with the [build docs](docs/README.md) ([en français](docs/fr/README.md)). They list the parts, the wiring, the printing and the setup.
+
+## For developers
 
 | Folder | Content |
 | --- | --- |
-| [`firmware/`](firmware/README.md) | ESP32-CAM firmware (PlatformIO). |
-| [`web-app/`](web-app/README.md) | Server and website (Node, Express, React). |
+| [`firmware/`](firmware/README.md) | Code for the camera board (ESP32-CAM, PlatformIO). |
+| [`web-app/`](web-app/README.md) | Server and website (Node, Express, React), with Docker. |
 | [`3d-model/`](3d-model/README.md) | OpenSCAD sources, STL files, Blender scene. |
-| [`docs/`](docs/README.md) | Hardware, wiring, waterproofing, assembly, owner guide. |
+| [`docs/`](docs/README.md) | Build docs and owner guide. |
 
-## Build your own
+Read [CONTRIBUTING.md](CONTRIBUTING.md) to run the tests and send a change.
 
-1. Buy the parts: [docs/hardware.md](docs/hardware.md).
-2. Print the feeder in PETG: [3d-model/README.md](3d-model/README.md).
-3. Wire the electronics: [docs/wiring.md](docs/wiring.md).
-
-   > **Warning:** set the MT3608 booster to 5 V with a multimeter before you connect the camera board.
-
-4. Run the server: [web-app/README.md](web-app/README.md).
-5. Flash the firmware: [firmware/README.md](firmware/README.md).
-6. Seal and assemble: [docs/waterproofing.md](docs/waterproofing.md), [docs/assembly.md](docs/assembly.md).
-7. Give the feeder away. The owner follows the [owner guide](docs/guide/en/setup.md) ([en français](docs/guide/fr/installation.md)). The website also shows it at `/guide`.
-
-## Development
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Privacy and security
-
-- Everything is self-hosted. No third-party cloud receives the photos.
-- The repository contains no secrets. Git ignores `web-app/.env` and `firmware/include/config.h`. Only `*.example` files are committed.
-- WhatsApp access uses [Baileys](https://github.com/WhiskeySockets/Baileys), an unofficial WhatsApp Web client. Use an account you own. Read the [known limits](web-app/README.md#known-limits).
+[![CI](https://github.com/Pab450/chirp-shot/actions/workflows/ci.yml/badge.svg)](https://github.com/Pab450/chirp-shot/actions/workflows/ci.yml)
 
 ## License
 
