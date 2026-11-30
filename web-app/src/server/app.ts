@@ -4,7 +4,9 @@ import helmet from "helmet";
 import multer from "multer";
 import type { Logger } from "pino";
 import type { AppConfig } from "./config.js";
+import type { SightingJournal } from "./photos/sightingJournal.js";
 import type { SightingProcessor } from "./photos/sightingProcessor.js";
+import { feederRoutes } from "./routes/feederRoutes.js";
 import { authRoutes } from "./routes/authRoutes.js";
 import { photoRoutes } from "./routes/photoRoutes.js";
 import { settingsRoutes } from "./routes/settingsRoutes.js";
@@ -17,10 +19,11 @@ export type AppDependencies = {
   settings: SettingsStore;
   messenger: Messenger;
   processor: SightingProcessor;
+  journal: SightingJournal;
 };
 
 /** Builds the Express app without listening, so tests can drive it with supertest. */
-export function createApp({ config, logger, settings, messenger, processor }: AppDependencies): express.Express {
+export function createApp({ config, logger, settings, messenger, processor, journal }: AppDependencies): express.Express {
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", config.trustProxy);
@@ -51,6 +54,7 @@ export function createApp({ config, logger, settings, messenger, processor }: Ap
   });
   app.use("/api/photos", photoRoutes(config.deviceToken, processor, logger));
   app.use("/api/auth", authRoutes(config.adminPasswordHash));
+  app.use("/api/feeder", feederRoutes(processor, journal));
   app.use("/api/admin", settingsRoutes(settings, messenger));
   app.use("/api", (_request, response) => {
     response.status(404).json({ error: "Not found" });

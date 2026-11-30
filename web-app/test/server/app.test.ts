@@ -7,6 +7,7 @@ import type { AppConfig } from "../../src/server/config.js";
 import { SightingProcessor, type SightingResult } from "../../src/server/photos/sightingProcessor.js";
 import { defaultSettings } from "../../src/server/settings/settings.js";
 import { SettingsStore } from "../../src/server/settings/settingsStore.js";
+import { SightingJournal } from "../../src/server/photos/sightingJournal.js";
 import { FakeMessenger, fixedDetector, makeJpeg, silentLogger, temporaryDir } from "./helpers.js";
 
 const DEVICE_TOKEN = "t".repeat(40);
@@ -40,7 +41,8 @@ describe("HTTP API", () => {
     settings = new SettingsStore(config.dataDir);
     await settings.save({ ...defaultSettings, whatsappGroupId: "123-456@g.us" });
     messenger = new FakeMessenger();
-    const processor = new SightingProcessor({ detector: fixedDetector(0.9), messenger, settings, logger: silentLogger });
+    const journal = new SightingJournal(config.dataDir);
+    const processor = new SightingProcessor({ detector: fixedDetector(0.9), messenger, settings, journal, logger: silentLogger });
     processed = [];
     const enqueue = processor.enqueue.bind(processor);
     processor.enqueue = (photos) => {
@@ -48,7 +50,7 @@ describe("HTTP API", () => {
       processed.push(result);
       return result;
     };
-    app = createApp({ config, logger: silentLogger, settings, messenger, processor });
+    app = createApp({ config, logger: silentLogger, settings, messenger, processor, journal });
     jpeg = await makeJpeg();
   });
 
@@ -205,6 +207,43 @@ describe("HTTP API", () => {
       expect(messenger.sentTexts).toEqual([{ groupId: "123-456@g.us", text: expect.stringContaining("test message") as string }]);
       await settings.save({ ...settings.get(), whatsappGroupId: "" });
       await agent.post("/api/admin/whatsapp/test").expect(409);
+    });
+  });
+
+  describe("feeder status and test mode", () => {
+    it("says when the feeder was last heard from, without details for visitors", async () => {
+      await request(app).get("/api/feeder/status").expect(200, { lastHeardAt: null, testModeUntil: null });
+      await request(app).post("/api/photos").set("Authorization", `Bearer ${DEVICE_TOKEN}`).attach("photo", jpeg, "photo-1.jpg").expect(202);
+      await Promise.all(processed);
+      const visitor = (await request(app).get("/api/feeder/status").expect(200)).body as Record<string, unknown>;
+      expect(visitor["lastHeardAt"]).toEqual(expect.any(String));
+      expect(visitor).not.toHaveProperty("lastSighting");
+      const agent = await signIn();
+      const admin = (await agent.get("/api/feeder/status").expect(200)).body as { lastSighting: { result: { status: string } } };
+      expect(admin.lastSighting.result.status).toBe("sent");
+    });
+
+    it("serves the last photo to the admin only", async () => {
+      await request(app).get("/api/feeder/last-photo").expect(401);
+      const agent = await signIn();
+      await agent.get("/api/feeder/last-photo").expect(404);
+      await request(app).post("/api/photos").set("Authorization", `Bearer ${DEVICE_TOKEN}`).attach("photo", jpeg, "photo-1.jpg").expect(202);
+      await Promise.all(processed);
+      const photo = await agent.get("/api/feeder/last-photo").expect(200).expect("Content-Type", "image/jpeg");
+      expect(Buffer.from(photo.body as Buffer).equals(jpeg)).toBe(true);
+    });
+
+    it("starts and stops test mode without signing in", async () => {
+      const started = (await request(app).post("/api/feeder/test-mode").expect(200)).body as { testModeUntil: string };
+      expect(Date.parse(started.testModeUntil)).toBeGreaterThan(Date.now());
+      expect(((await request(app).get("/api/feeder/status")).body as { testModeUntil: string }).testModeUntil).toBe(started.testModeUntil);
+      await request(app).delete("/api/feeder/test-mode").expect(204);
+      expect(((await request(app).get("/api/feeder/status")).body as { testModeUntil: null }).testModeUntil).toBeNull();
+    });
+
+    it("rate limits the test button", async () => {
+      for (let attempt = 0; attempt < 3; attempt++) await request(app).post("/api/feeder/test-mode").expect(200);
+      await request(app).post("/api/feeder/test-mode").expect(429);
     });
   });
 });

@@ -4,6 +4,7 @@ import ViteExpress from "vite-express";
 import { createApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { createBirdDetector, createTransformersObjectDetector } from "./detection/birdDetector.js";
+import { SightingJournal } from "./photos/sightingJournal.js";
 import { SightingProcessor } from "./photos/sightingProcessor.js";
 import { SettingsStore } from "./settings/settingsStore.js";
 import { BaileysMessenger } from "./whatsapp/baileysMessenger.js";
@@ -26,8 +27,11 @@ objectDetector.warmUp().then(
 const messenger = new BaileysMessenger(config.dataDir, logger);
 await messenger.start();
 
-const processor = new SightingProcessor({ detector: createBirdDetector(objectDetector.detectObjects), messenger, settings, logger });
-const app = createApp({ config, logger, settings, messenger, processor });
+const journal = new SightingJournal(config.dataDir);
+await journal.load();
+
+const processor = new SightingProcessor({ detector: createBirdDetector(objectDetector.detectObjects), messenger, settings, journal, logger });
+const app = createApp({ config, logger, settings, messenger, processor, journal });
 
 const production = config.nodeEnv === "production";
 ViteExpress.config({
