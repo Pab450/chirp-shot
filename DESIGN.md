@@ -407,7 +407,7 @@ The packet's sealed back edge. An ink band crimped at the top, with a millet sea
 - **Status dot:** 0.75rem round dot with a 2px ink ring. Millet while connecting, leaf when connected, Signal Red when disconnected.
 
 ### Die-Cut Window (signature)
-The arched window on the packet front holds the live GLB feeder on flat sky. A 6px inset ink frame draws its printed edge. The model starts on a fixed front three-quarter view and does not auto-rotate. The visitor drags to turn it (grab and grabbing cursors). Vertical page scroll still works over it on touch. On load the window opens once: a 900ms clip-path reveal from a small rounded inset to full size, on the ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)). Reduced motion shows it open. A caption under the window says what it is and how to turn it. When WebGL or the model fails, a plain centred note replaces the model inside the same window.
+The arched window on the packet front holds the live GLB feeder on flat sky. A 6px inset ink frame draws its printed edge. The model starts on a front three-quarter view and turns slowly by itself until the visitor grabs it. The visitor drags to turn it (grab and grabbing cursors). Vertical page scroll still works over it on touch. On load the window opens once: a 900ms clip-path reveal from a small rounded inset to full size, on the ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)). Reduced motion shows it open. When WebGL or the model fails, a plain centred note replaces the model inside the same window.
 
 ### Motion
 Motion is a short list of printed gestures. Each has one meaning and one trigger. All of them use the ease-out curve (cubic-bezier(0.16, 1, 0.3, 1)) unless noted.
@@ -418,7 +418,7 @@ Motion is a short list of printed gestures. Each has one meaning and one trigger
 - **Listening ring:** a leaf ring breathes around the status dot (1.6s loop) only while test mode runs. The loop exists in no other state.
 - **Message card:** the tilted card straightens on hover (300ms).
 - **Reduced motion:** view transitions are off, the listening ring is hidden, and every other animation and transition runs in 1ms.
-- **The 3D model never auto-rotates.** It moves only when dragged.
+- **The 3D model turns slowly** (autoRotateSpeed 0.6). It stops for good when the visitor grabs it, and never turns under reduced motion.
 
 ### Price Band
 The price sits between two 2px ink rules: a Bricolage 800 value followed by a Figtree 600 label on the same baseline.
@@ -441,7 +441,7 @@ The price sits between two 2px ink rules: a Bricolage 800 value followed by a Fi
 ### Don't:
 - **Don't** add neutral greys or new hues. Signal red (#b3261e) is for errors only.
 - **Don't** use `box-shadow` for elevation, blur, glass or visible gradients. The window's inset frame is the only shadow. Gradients exist only as crimp masks.
-- **Don't** auto-rotate or animate the 3D model. It moves only when dragged.
+- **Don't** speed up the 3D model or animate its parts. It only turns slowly, and stops once grabbed.
 - **Don't** draw shapes inside the window. It is flat sky behind the model.
 - **Don't** stretch or condense the wordmark with font-stretch. Size it with clamp() only.
 - **Don't** use opacity to fade disabled or secondary content.

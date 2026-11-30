@@ -1,6 +1,6 @@
 import { Bounds, OrbitControls } from "@react-three/drei";
 import { Canvas, useLoader } from "@react-three/fiber";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 export const FEEDER_MODEL_URL = "/models/chirp-shot.glb";
@@ -18,6 +18,8 @@ function Feeder() {
 export default function FeederViewer() {
   // The square window on small screens needs more room around the tilted roof.
   const margin = window.matchMedia("(max-width: 960px)").matches ? 1.3 : 0.95;
+  // Turns slowly until the visitor grabs it; never moves for people who ask for less motion.
+  const [spinning, setSpinning] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   return (
     <Canvas camera={{ position: [0.42, 0.22, 0.42], fov: 32, near: 0.01, far: 20 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
       <hemisphereLight args={["#ffffff", "#2f6b3f", 1.6]} />
@@ -28,7 +30,18 @@ export default function FeederViewer() {
           <Feeder />
         </Bounds>
       </Suspense>
-      <OrbitControls makeDefault enableZoom={false} enablePan={false} minPolarAngle={0.6} maxPolarAngle={1.75} />
+      <OrbitControls
+        makeDefault
+        enableZoom={false}
+        enablePan={false}
+        minPolarAngle={0.6}
+        maxPolarAngle={1.75}
+        autoRotate={spinning}
+        autoRotateSpeed={0.6}
+        onStart={() => {
+          setSpinning(false);
+        }}
+      />
     </Canvas>
   );
 }

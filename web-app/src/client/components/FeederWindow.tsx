@@ -38,7 +38,6 @@ export function FeederWindow() {
           <p className="window__note">{text.noWebgl}</p>
         )}
       </div>
-      <figcaption className="window__caption">{text.caption}</figcaption>
     </figure>
   );
 }

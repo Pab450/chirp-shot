@@ -69,7 +69,7 @@ describe("home page", () => {
   it("shows the promise, the price and the two doors without signing in", () => {
     renderAt("/");
     expect(screen.getByRole("heading", { level: 1, name: /chirp.shot/ })).toBeTruthy();
-    expect(screen.getByText(/posts them to your WhatsApp group/)).toBeTruthy();
+    expect(screen.getByText(/sends its birds to your WhatsApp/)).toBeTruthy();
     expect(screen.getByRole("link", { name: /I have a feeder/ }).getAttribute("href")).toBe("/guide");
     expect(screen.getByRole("link", { name: /I want to build one/ }).getAttribute("href")).toBe("/docs");
     expect(screen.getByRole("link", { name: "Source on GitHub" }).getAttribute("href")).toBe("https://github.com/Pab450/chirp-shot");
@@ -128,7 +128,7 @@ describe("settings page", () => {
 
   it("reports an unreachable server", async () => {
     renderAt("/settings");
-    expect((await screen.findByRole("alert")).textContent).toMatch(/does not answer/);
+    expect((await screen.findByRole("alert")).textContent).toMatch(/No answer/);
   });
 
   it("signs in, shows the QR code, and saves settings", async () => {

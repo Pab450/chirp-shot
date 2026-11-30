@@ -134,7 +134,7 @@ describe("guide page", () => {
   it("survives a damaged progress value", () => {
     localStorage.setItem("chirp-shot.guide.setup.done", "{not json");
     renderAt("/guide/en/setup");
-    expect(screen.getAllByRole("button", { name: /^Done, (next step|all finished)$/ })).toHaveLength(8);
+    expect(screen.getAllByRole("button", { name: /^Done, (next step|finished)$/ })).toHaveLength(8);
   });
 
   it("starts the test from the guide, without signing in", async () => {
@@ -170,10 +170,10 @@ describe("guide page", () => {
 
 describe("feeder panel", () => {
   it.each([
-    [{ status: "sent", birdScore: 0.82 }, "Posted to the group (bird seen, 82 % sure)."],
-    [{ status: "sent", birdScore: null }, "Posted to the group."],
-    [{ status: "skipped", reason: "no-bird" }, "Not posted: the model saw no bird."],
-    [{ status: "failed", error: "boom" }, "Not posted: an error happened (boom). Check the server logs."],
+    [{ status: "sent", birdScore: 0.82 }, "Posted (bird, 82 %)."],
+    [{ status: "sent", birdScore: null }, "Posted."],
+    [{ status: "skipped", reason: "no-bird" }, "Not posted: no bird."],
+    [{ status: "failed", error: "boom" }, "Error: boom. See the server logs."],
   ] as const)("describes %o", (result, text) => {
     expect(describeResult(result)).toBe(text);
   });
@@ -196,6 +196,6 @@ describe("feeder panel", () => {
     );
     expect((await screen.findByAltText("Sharpest photo of the last visit")).getAttribute("src")).toContain("/api/feeder/last-photo");
     expect(screen.getByText(/cooldown/)).toBeTruthy();
-    expect(screen.getByText(/Quiet for more than 3 days/)).toBeTruthy();
+    expect(screen.getByText(/No news for 3 days/)).toBeTruthy();
   });
 });

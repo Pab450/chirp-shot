@@ -313,12 +313,6 @@ code {
   font-weight: 600;
 }
 
-.window__caption {
-  margin-top: var(--space-2);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
 
 @keyframes window-open {
   from {

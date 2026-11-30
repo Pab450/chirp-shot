@@ -327,7 +327,7 @@
       {
         "name": "model",
         "value": "none",
-        "purpose": "The 3D feeder does not auto-rotate; it turns only on drag."
+        "purpose": "The 3D feeder turns slowly by itself; it stops once grabbed and never turns under reduced motion."
       }
     ],
     "breakpoints": [
@@ -605,7 +605,7 @@
     "donts": [
       "**Don't** add neutral greys or new hues. Signal red (#b3261e) is for errors only.",
       "**Don't** use `box-shadow` for elevation, blur, glass or visible gradients. The window's inset frame is the only shadow. Gradients exist only as crimp masks.",
-      "**Don't** auto-rotate or animate the 3D model. It moves only when dragged.",
+      "**Don't** speed up the 3D model or animate its parts. It only turns slowly, and stops once grabbed.",
       "**Don't** draw shapes inside the window. It is flat sky behind the model.",
       "**Don't** stretch or condense the wordmark with font-stretch. Size it with clamp() only.",
       "**Don't** use opacity to fade disabled or secondary content.",

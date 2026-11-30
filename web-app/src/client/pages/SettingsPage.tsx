@@ -25,7 +25,7 @@ export function SettingsPage() {
       {session === "checking" && <p aria-live="polite">Checking your session…</p>}
       {session === "unreachable" && (
         <p className="notice notice--error" role="alert">
-          The server does not answer. Check that it runs, then reload the page.
+          No answer from the server. Start it, then reload.
         </p>
       )}
       {session === "signed-out" && (
@@ -61,10 +61,10 @@ function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
     } catch (caught) {
       setError(
         caught instanceof ApiError && caught.status === 429
-          ? "Too many attempts. Wait 15 minutes, then try again."
+          ? "Too many attempts. Wait 15 minutes."
           : caught instanceof ApiError && caught.status === 401
             ? "Wrong password. Try again."
-            : "The server does not answer. Try again in a moment.",
+            : "No answer from the server. Try again.",
       );
     } finally {
       setBusy(false);
@@ -73,7 +73,7 @@ function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
 
   return (
     <form className="panel-form login" onSubmit={(event) => void submit(event)}>
-      <p>Sign in to link WhatsApp and tune the feeder. The docs and the 3D model stay public.</p>
+      <p>Sign in to link WhatsApp and change the settings.</p>
       <label htmlFor="password">Admin password</label>
       <input
         id="password"
@@ -101,9 +101,9 @@ function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
 
 const STATE_TEXT: Record<WhatsAppStatus["state"], { label: string; next: string }> = {
   connecting: { label: "Connecting", next: "Wait a few seconds." },
-  "waiting-for-scan": { label: "Not linked", next: "On your phone, open WhatsApp → Settings → Linked devices → Link a device, then scan this code." },
-  connected: { label: "Linked", next: "Pick the group that receives the photos." },
-  disconnected: { label: "Disconnected", next: "The server reconnects by itself. If this lasts, check its logs." },
+  "waiting-for-scan": { label: "Not linked", next: "In WhatsApp: Settings → Linked devices → Link a device. Scan this code." },
+  connected: { label: "Linked", next: "Pick the group." },
+  disconnected: { label: "Disconnected", next: "The server reconnects by itself." },
 };
 
 function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
@@ -162,7 +162,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
     } catch (caught) {
       if (caught instanceof ApiError && caught.issues.length > 0) {
         setFieldErrors(Object.fromEntries(caught.issues.map((issue) => [issue.field, issue.message])));
-        setMessage({ kind: "error", text: "Some values are not valid. Check the fields marked below." });
+        setMessage({ kind: "error", text: "Some values are wrong. See the marked fields." });
       } else failed(caught);
     } finally {
       setSaving(false);
@@ -172,7 +172,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
   const sendTest = () => {
     setMessage(null);
     api.sendTestMessage().then(() => {
-      setMessage({ kind: "ok", text: "Test message sent. Check the group." });
+      setMessage({ kind: "ok", text: "Test message sent." });
     }, failed);
   };
 
@@ -220,7 +220,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           ))}
         </select>
         <p id="group-hint" className="hint">
-          The linked number must be a member of the group.
+          The linked number must be in the group.
         </p>
         <FieldError message={fieldErrors["whatsappGroupId"]} />
         <button className="button button--line" type="button" onClick={sendTest} disabled={whatsapp?.state !== "connected" || !settings.whatsappGroupId}>
@@ -238,7 +238,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
               update("detectionEnabled", event.target.checked);
             }}
           />
-          Post only photos where the model sees a bird
+          Post only photos with a bird
         </label>
         <label htmlFor="score">
           Minimum confidence: <output htmlFor="score">{Math.round(settings.minBirdScore * 100)} %</output>
@@ -257,7 +257,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           aria-describedby="score-hint"
         />
         <p id="score-hint" className="hint">
-          Lower lets more photos through, including false alarms. Higher can miss small or blurry birds.
+          Lower: more photos, more mistakes. Higher: fewer mistakes, missed birds.
         </p>
         <FieldError message={fieldErrors["minBirdScore"]} />
       </fieldset>
@@ -291,7 +291,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           aria-invalid={fieldErrors["captionTemplate"] ? true : undefined}
         />
         <p id="caption-hint" className="hint">
-          <code>{"{time}"}</code> becomes the time of the visit, for example 10:42.
+          <code>{"{time}"}</code> becomes the visit time, e.g. 10:42.
         </p>
         <FieldError message={fieldErrors["captionTemplate"]} />
         <label htmlFor="timezone">Time zone</label>
@@ -306,7 +306,7 @@ function AdminPanels({ onSignedOut }: { onSignedOut: () => void }) {
           aria-invalid={fieldErrors["timeZone"] ? true : undefined}
         />
         <p id="timezone-hint" className="hint">
-          For example Europe/Paris. Your browser says {Intl.DateTimeFormat().resolvedOptions().timeZone}.
+          E.g. Europe/Paris. Yours: {Intl.DateTimeFormat().resolvedOptions().timeZone}.
         </p>
         <FieldError message={fieldErrors["timeZone"]} />
       </fieldset>
